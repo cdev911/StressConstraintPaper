@@ -79,6 +79,11 @@ grestore
 % \journalname{myjournal}
 %
 \begin{document}
+	
+	
+	
+	%Folder for images - you should create a separate folder named Images to store all your graphics
+	\graphicspath{Images/}
 
 \title{Insert your title here%\thanks{Grants or other notes
 %about the article that should go on the front page should be
@@ -111,9 +116,8 @@ grestore
 \maketitle
 
 \begin{abstract}
-Insert your abstract here. Include keywords, PACS and mathematical
-subject classification numbers as needed.
-\keywords{First keyword \and Second keyword \and More}
+	We present a sequential topology and shape optimization framework to design compliant mechanisms with boundary stress constraints. In our approach, density based topology optimization method is used to generate the configuration of the mechanisms. Followed by a node based shape optimization with stress constraints on the boundary is used, to obtain an exact boundary representation of the mechanisms. In topology optimization, the shapes of the flexible segments of the mechanisms are restricted by the resolution of discritization, the filtering scheme and the design parameterization. This limitation is overcome by employing shape optimization to finalize the design of the compliant mechanism for a given topology. It is accomplished by generating a shape from the result of topology optimization and using node based shape optimization to further optimize the design to meet the design criteria. In the shape optimization phase local stress constraints on the boundaries are introduced to obtain a feasible design. Following this framework we are able to design compliant mechanism with exact boundary representation in which the stresses are within the allowable limit.
+\keywords{Compliant mechanisms \and Stress constraints \and Topology optimization \and Shape optimization}
 % \PACS{PACS code1 \and PACS code2 \and more}
 % \subclass{MSC code1 \and MSC code2 \and more}
 \end{abstract}
@@ -123,11 +127,14 @@ subject classification numbers as needed.
 \label{intro}
 Your text comes here. Separate text sections with
 %
+\section{Topology optimization}
+\label{sec:1}
+The first phase of the design of the compliant mechanism is to obtain the mechanism's topology(configuration) to generate the desired output motion when subjected to prescribed input force. This is achieved through traditional density based topology optimization \citep{sigmund2013topology}. Although, local stress constraints can be introduced in topology optimization[reference] the size of the members are restricted by the discritization, filter sheme and design parametrization. Further the stress constraints in topology optimization are evaluated on the centroid of the finite element cell rather than the boundary and
+%
 \section{Optimization strategy}
 \label{sec:1}
 %
 \subsection{Topology optimization}
-\subsection{Shape generator}
 \subsection{Shape optimization}
 \subsection{Optimizer}
 %
