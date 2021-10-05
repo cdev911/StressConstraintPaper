@@ -1,0 +1,49 @@
+\section{Compliant mechanism design}
+\label{sec:cm_design}
+Compliant mechanism design is a good examples to illustrate the benefits of the presented approach. The large shape update of the compliant mechanism will be hard to achieve with the traditional shape optimization algorithm. However the stess constraints are better to be implemented in shape optimization than topology optimization. The goal of the design problem is to maximize the deformation at the output port for a given input with a restrction on the amount of material while keeping the stress under a certain limit. The design problem is show in Figure \ref{fig:cmdesignprb}.
+\begin{figure}
+	\centering
+	\includegraphics[width=0.4\textwidth]{example-image-a}
+	\caption{Compliant mechanism design problem.} 
+	\label{fig:cmdesignprb}
+\end{figure}
+%
+\subsection{Topology optimization phase}
+In the topology optimization problem for compliant mechanism is defined as 
+\begin{equation}
+	\begin{aligned}
+		\min_\rho \quad &  -\Displacement \cdot \bL & \\
+		\text{st.} \quad & \int_{\Omega} \rho(\bx) dV - \overline{V} \leq 0 & \\
+		\quad & 0 \leq \rho_e \leq 1 & e = 1, \dots ,N_e,
+	\end{aligned}
+\label{eq:cmtopoprb}
+\end{equation}
+Here it is important to notice that the stress constraints are not considered here because it is better to handle then in shape optimization phase, \textcolor{red}{no approximation of stress and ...}. The sensitivity expression for the function are presented in \cite{bendsoe2013topology}.
+\subsection{Shape optimization phase}
+In the shape optimization phase we introduce the stress constraints. This stress constraints are based on von-mises stress. We introduce a global P-norm stress constraint in \ref{subsubsec:cmg} and a local stress constraints in \ref{subsubsec:cml}.
+%
+\subsubsection{Compliant mechanism with global stress constraint}
+\label{subsubsec:cmg}
+Compliant mechanism design problem with global P-norm stress constraint can be defined as:
+\begin{equation}
+	\begin{aligned}
+		\min_\Omega \quad & - \Displacement \cdot \bL  \\
+		\text{st.} \quad & \left[ \frac{1}{\IntB \dV} \ \IntB \left[\frac{\sigma_{VM}}{\sigma_{a}}\right]^p \dV \right]^{\frac{1}{p}} \leq 0 \\
+		\quad & \int_{\Omega} dV - \overline{V} \leq 0 
+	\end{aligned}
+\label{eq:cmgshapeprb}
+\end{equation}
+The shape sensitivity information is obtained on the continuum level and transformed into boundary integral form \citep{choi2004structural} . For a detailed account on this matter, see the supplementary material in section A.
+%
+\subsubsection{Compliant mechanism with local stress constraint}
+\label{subsubsec:cml}
+Compliant mechanism design problem with local stress constraint on the boundary is defined as:
+\begin{equation}
+\begin{aligned}
+\min_\Omega \quad &  - \Displacement \cdot \bL  &\\
+\text{st.} \quad & \frac{\left[\sigma_{VM} \right]_p}{\sigma_a} - 1 \leq 0 & p = 1,\dots ,N_p\\
+\quad & \int_{\Omega} dV - \overline{V} \leq 0 &
+\end{aligned}
+\label{eq:cmlshapeprb}
+\end{equation}
+The shape sensitivity information is obtained on the continuum level and transformed into boundary integral form \citep{choi2004structural} . For a detailed account on this matter, see the supplementary material in section A.

@@ -126,166 +126,17 @@ grestore
 % \subclass{MSC code1 \and MSC code2 \and more}
 \end{abstract}
 %
+\input{introduction}
 %
-\section{Introduction}
-\label{intro}
-Your text comes here. Separate text sections with
+\input{method}
 %
+\input{cmdesign}
 %
-\section{Method}
-\label{method}
-The proposed optimization framework follows a sequential topology and shape optimization stage to obtain a design with an exact geometry representation of the structure. The framework involves a density based topology optimization phase followed by shape generation then finally a node based shape optimization phase. The workflow in indicate in Fig. \ref{fig:optflowchart}. Each of these 3 phases are described in following sections \ref{subsec:topoopt}, \ref{subsec:shapegen} and \ref{subsec:shapeopt} respectively.\\
+\input{results}
 %
-\begin{figure}
-	\centering
-	\begin{tikzpicture}[node distance = 2.75cm, auto]
-		% Place nodes
-		\node [block] (topo) {Topology Optimization};
-		\node [block, right of=topo] (shapegen) {Shape Generation};
-		\node [block, right of=shapegen] (shapeopt) {Shape Optimization};
-		% Draw edges
-		\path [line] (topo) -- (shapegen);
-		\path [line] (shapegen) -- (shapeopt);
-	\end{tikzpicture}
-	\caption{Optimization flowchart} 
-	\label{fig:optflowchart}
-\end{figure}
+\input{conclusions}
 %
-\subsection{Topology Optimization}
-\label{subsec:topoopt}
-Topology optimization distributes material in a fixed design domain. A density based approach to topology optimization \citep{sigmund2013topology} is employed. In the density based approach the design domain is discretized into finite elements, and each element is associated with a relative density varying from 0 (represents void) to 1 (represents solid). A generic topology optimization problem with volume constraint can be defined as:
-\begin{equation}
-	\begin{aligned}
-		\min_\rho \quad &  f\of{\brho} & \\
-		\text{st.} \quad & g_i\of{\brho} \leq 0 & i = 1,\dots ,N_g\\
-		\quad & \int_{\Omega} \rho(\bx) dV - \overline{V} \leq 0 & \\
-		\quad & 0 \leq \rho_e \leq 1 & e = 1, \dots ,N_e,
-	\end{aligned}
-	\label{eq:gentopoprb}
-\end{equation}
-where $\brho$ is the vector of design variable, $f\of{\rho}$ is the objective function, $g_i\of{\rho}$ is the $i^\text{th}$ inequality constraint, $N_g$ is the number of inequality constraints, $\rho_e$ is the density corresponding to $e_\text{th}$ finite element and $N_e$ is the number of finite element(design variables). \\
-The original constrained optimization problem \eqref{eq:gentopoprb} can be solved using any appropriate optimization algorithm. In this work, we have used an augmented Lagrangian approach. This approach has been efficient in dealing with a large number of constraints \citep{de2018influence,da2019stress}. In the augmented Lagrangian method the original constrained optimization problem is transformed into a sequence of optimization subproblems. The augmented Lagrangian subproblem is defined as:
-\begin{equation}
-	\begin{aligned}
-		\min_\rho \quad &  \cL\of{\brho, \bmu, r} = f\of{\brho} + \frac{r}{2} \left\{ \sum_{i=1}^{N_g} \left\langle \frac{\mu_i}{r} + g_i\(\brho \) \right\rangle^2 \right\} \\
-		\text{st.} \quad & \int_{\Omega} \rho(\bx) dV - \overline{V} \leq 0 \\
-		\quad & 0 \leq \rho_e \leq 1 \qquad e = 1, \dots ,N_e,
-	\end{aligned}
-\label{eq:altopoprb}
-\end{equation}
-where, $\bmu$ are the Lagrange multipliers associated to the inequality constraints, r is a penalty parameter and $\left\langle \star \right\rangle$ is defined as $max(\star, 0)$.\\
-After solving the $j^{\text{th}}$ subproblem the Lagrange multipliers $\mu_i$ and the penalty $r$ are updated according to,
-\begin{equation}
-	\mu_i^{j+1} = \left\langle \mu_i^j + r^j g_i\of{\brho} \right\rangle
-	\label{eq:muupdate}
-\end{equation}
-\begin{equation}
-	r^{j+1} = \gamma r^j \ , \ \gamma > 1. 
-	\label{eq:rupdate}
-\end{equation} \\
-The subproblems are solved using the optimality criteria optimization algorithm, as outlined in \cite{bendsoe2013topology}. Further, to have a minimum feature size and to avoid mesh-dependency we perform sensitivity filter as explained in \cite{sigmund200199}.\\
-%
-\subsection{Shape Generation}
-\label{subsec:shapegen}
-In order to use node based shape optimization we need to have an exact geometry representation of the geometry. The results of the topology optimization are in a pixilated form. To obtain a geometry from the pixilated result of topology optimization we use the alpha shape generation algorithm \citep{akkiraju1995alpha}. We use the alpha shape generation implementation in CGAL library \citep{cgal:eb-21b,cgal:d-as2-21b}.\\
-\textcolor{red}{The CGAL library needs a set a points to generate the alpha shape. The points are the center of the cells which have density above a threshold. Once these points are provided the library gives us an alpha shape enlosing all the given points. As we can see the the obtained shape is not smooth. It is jaggered due the pixilated nature of the points given. We further smooth the suface by perfromaing a nodal averaging. Figure XX shows the steps involved in the shape generation.}
-\begin{figure}
-	\centering
-	\includegraphics[width=0.4\textwidth]{example-image-a}
-	\caption{Steps in shape generation: 1.Result of shape optimization 2.Collection of points for CGAL 3.Generate alpha shape 4.Final shape after node averaging} 
-	\label{fig:optflowchart}
-\end{figure}
-%
-\subsection{Shape Optimization}
-\label{subsec:shapeopt}
-We use the shape optimization method using an embedding domain technique, introduced by \cite{riehl2017structural}. In embedded domain method the physical domain boundary of the structure is embedded within a uniform finite element background mesh which is then used for the solution of the physical state problem. Then an adaptive mesh refinement based boundary tracking procedure is adapted to accurately represent the structure. After the boundary tracking the cells are categorized as interior, exterior and boundary cells based on the relative position with the physical domain boundary. Further while solving the BVP the exterior cells are excluded from the computation. The interior cells are treated as traditional finite element cells. For the boundary cells we use a gauss point oversampling integration rule, where each gauss point is checked if it is inside the shape. If it lies inside it is given a standard contribution. If the point is outside a weak contribution is added to the system. The Diichlet boundary conditions are imposed by a penalty function. The neumann boundary conditions are imposed by perfomring line integration over the shape. A detailed explination and implementation aspects of EDD is presented in \cite{riehl2017structural} and \cite{stankiewicz2021coupled}.\\ 
-In our shape optimization the design variables are the boundary vertices. By using the embedding domain discretization, the shape updates only require the deformation of the embedded boundary as opposed to classical shape optimization using an explicit mesh, in which mesh movement strategies are necessary for the update of dependent nodes. Therefore, larger shape design changes are easy to handle and, consequently, the regularization is simpler. At the end of the optimization run, the design is defined by an exact boundary. The generic shape optimization problem can be defined as:
-\begin{equation}
-	\begin{aligned}
-		\min_\Omega \quad &  f\of{\Omega} & \\
-		\text{st.} \quad & g_i\of{\Omega} \leq 0 & i = 1,\dots ,N_g\\
-		\quad & \int_{\Omega} dV - \overline{V} \leq 0 & 
-		\end{aligned}
-	\label{eq:genshapeprb}
-\end{equation}
-where $f\of{\Omega}$ is the objective function, $g_i\of{\Omega}$ is the $i^\text{th}$ inequality constraint, $N_g$ is the number of inequality constraints.\\
-The original constrained optimization problem \eqref{eq:genshapeprb} can be solved using any appropriate optimization algorithm. In this work, we have used an augmented Lagrangian approach similar to topology optimization. The augmented Lagrangian subproblem for shape optimization is defined as:
-\begin{equation}
-	\begin{aligned}
-		\min_\Omega \quad &  \cL\of{\Omega, \bmu, r} = f\of{\Omega} + \frac{r}{2} \left\{ \sum_{i=1}^{N_g} \left\langle \frac{\mu_i}{r} + g_i\(\brho \) \right\rangle^2 \right\} \\
-		\text{st.} \quad & \int_{\Omega} dV - \overline{V} \leq 0 
-	\end{aligned}
-	\label{eq:alshapeprb}
-\end{equation}
-where, $\bmu$ are the Lagrange multipliers associated to the inequality constraints, r is a penalty parameter and $\left\langle \star \right\rangle$ is defined as $max(\star, 0)$.\\
-After solving the $j^{\text{th}}$ subproblem the Lagrange multipliers $\mu_i$ and the penalty $r$ are updated according to equation \eqref{eq:muupdate} and \eqref{eq:rupdate}.
-%
-\subsubsection{Shape regularization and adaptive shape refinement}
-We use a combination of traction method and dual decent smoothing to ensure a smooth, mesh-independent design update. We use the traction method adapted for embedded body as presented in \cite{stankiewicz2021coupled}. Further to capture the details in our shape profile an adaptive shape refinement is implemented. In adaptive shape refinement the shape elements are refined based on length and curvature criteria. This helps us avoid sharp corners and elongated segments. For the implementation aspects refer \cite{stankiewicz2021coupled}.
-%
-\subsubsection{Shape OCM}
-To solve the augmented Lagrangian subproblem defined in \eqref{eq:alshapeprb} a optamility criteria method \textcolor{red}{(cite ocm literature)} is adopted for shape optimization.
-The Lagrangian function can be defined as 
-\begin{equation}
-\!\min \quad L = F\of{\bx} + \lambda G\of{\bx}
-\end{equation}
-%
-Update scheme to minimize $L$ can be defined as
-\begin{equation}
-\bx^{k+1} = \bx^k + \bnu
-\end{equation}
-We define a design update vector, 
-\begin{equation}
-\bnu = - s \Grad L
-\end{equation}
-we have used a constant step length in our implementation.\\
-In OCM update can be summarised as follows.
-\begin{algorithm}
-	\caption{Bisection line search to update the lambda value. }
-	\begin{algorithmic}[1]
-		\State \textbf{Data}: $\lambda_l=0,\ \lambda_u=1000,\ s=0.1,\ \bx_0$
-		\While{$\lambda_u - \lambda_l \geq 1e^{-4} $}
-			\State $\lambda_m = \frac{\lambda_l + \lambda_u }{2}$
-			\State $\bnu = - s \[\Grad F\of{\bx} + \lambda_m \Grad G\of{\bx}\] $
-			\State $\bx^{k+1} = \bx^k + \bnu$
-			\If {$G\of{\bx^{k+1}} \geq 0$}
-				\State $\lambda_l = \lambda_m$;
-			\Else
-				\State $\lambda_u = \lambda_m$;
-			\EndIf
-		\EndWhile
-		\State \textbf{Return}: $\bx$ 
-	\end{algorithmic}
-\end{algorithm} 
-%
-%
-\section{Compliant mechanism design}
-\label{sec:cm_design}
-Compliant mechanism design is a good examples to illustrate the benefits of the presented approach. The large shape update of the compliant mechanism will be hard to achieve with the traditional shape optimization algorithm. However the stess constraints are better to be implemented in shape optimization than topology optimization. The goal of the design problem is to maximize the deformation at the output port for a given input with a restrction on the amount of material while keeping the stress under a certain limit. The design problem is show in Figure \ref{fig:cmdesignprb}.
-\begin{figure}
-	\centering
-	\includegraphics[width=0.4\textwidth]{example-image-a}
-	\caption{Compliant mechanism design problem.} 
-	\label{fig:cmdesignprb}
-\end{figure}
-%
-\subsection{Topology optimization}
-In the topology optimization problem for complinat mechanism is defined as \\
-Here it is important to notice that the stress constraints are not considered here because it is better to handle then in shape optimization phase, \textcolor{red}{no approximation of stress and ...}. 
-\subsection{Shape optimization}
-\subsection{Optimizer}
-%
-\section{Compliant mechanism with global stress constraint}
-\label{sec:2}
-%
-\section{Compliant mechanism with local stress constraint}
-\label{sec:3}
-%
-\section{Results}
-\label{sec:4}
-%
-\section{Conclusion}
-\label{sec:5}
+\input{appendix}
 %
 \section{Notes}
 \label{sec:notes}
