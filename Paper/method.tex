@@ -24,7 +24,7 @@ Topology optimization distributes material in a fixed design domain. A density b
 	\begin{aligned}
 		\min_\rho \quad &  f\of{\brho} & \\
 		\text{st.} \quad & g_i\of{\brho} \leq 0 & i = 1,\dots ,N_g\\
-		\quad & \int_{\Omega} \rho(\bx) dV - \overline{V} \leq 0 & \\
+		\quad & g_{vol}:= \int_{\Omega} \rho(\bx) dV - \overline{V} \leq 0 & \\
 		\quad & 0 \leq \rho_e \leq 1 & e = 1, \dots ,N_e,
 	\end{aligned}
 	\label{eq:gentopoprb}
@@ -34,7 +34,7 @@ The original constrained optimization problem \eqref{eq:gentopoprb} can be solve
 \begin{equation}
 	\begin{aligned}
 		\min_\rho \quad &  \cL\of{\brho, \bmu, r} = f\of{\brho} + \frac{r}{2} \left\{ \sum_{i=1}^{N_g} \left\langle \frac{\mu_i}{r} + g_i\(\brho \) \right\rangle^2 \right\} \\
-		\text{st.} \quad & \int_{\Omega} \rho(\bx) dV - \overline{V} \leq 0 \\
+		\text{st.} \quad & g_{vol} \leq 0 \\
 		\quad & 0 \leq \rho_e \leq 1 \qquad e = 1, \dots ,N_e,
 	\end{aligned}
 \label{eq:altopoprb}
@@ -60,23 +60,23 @@ In order to use node based shape optimization we need to have an exact geometry 
 	\caption{Steps in shape generation: 1.Result of topology optimization 2.Collection of points for CGAL 3.Generate alpha shape 4.Final shape after node averaging} 
 	\label{fig:optflowchart}
 \end{figure}
-\begin{figure*}[tb!]
+\begin{figure*}
 	\centering
 	\subfloat[][Density distribution]{		
-		\includegraphics[width=56mm]{Images/simp-density}{}
+		\includegraphics[width=84mm]{Images/simp-density}{}
 		\label{fig:cantileverfilt4g2}
 	}
 	\subfloat[][Points for alpha shape generation]{
-		\includegraphics[width=56mm]{Images/shape-gen-points-cropped}{}
+		\includegraphics[width=75mm]{Images/shape-gen-points-cropped}{}
 		\label{fig:cantileverfilt4g1}
 	}
+
 	\subfloat[][Alpha shape]{
-		\includegraphics[width=56mm]{Images/shape-gen-1}{}
+		\includegraphics[width=84mm]{Images/shape-gen-1}{}
 		\label{fig:cantileverfilt4g02}
 	}
-	
 	\subfloat[][Shape after nodal averaging]{		
-		\includegraphics[width=56mm]{Images/shape-gen-2}{}
+		\includegraphics[width=84mm]{Images/shape-gen-2}{}
 		\label{fig:cantileverfilt3g2}
 	}
 	\caption{Steps involved in shape generation} 
@@ -91,7 +91,7 @@ In our shape optimization the design variables are the boundary vertices. By usi
 	\begin{aligned}
 		\min_\Omega \quad &  f\of{\Omega} & \\
 		\text{st.} \quad & g_i\of{\Omega} \leq 0 & i = 1,\dots ,N_g\\
-		\quad & \int_{\Omega} dV - \overline{V} \leq 0 & 
+		\quad & g_{vol}:= \int_{\Omega} dV - \overline{V} \leq 0 & 
 		\end{aligned}
 	\label{eq:genshapeprb}
 \end{equation}
@@ -100,7 +100,7 @@ The original constrained optimization problem \eqref{eq:genshapeprb} can be solv
 \begin{equation}
 	\begin{aligned}
 		\min_\Omega \quad &  \cL\of{\Omega, \bmu, r} = f\of{\Omega} + \frac{r}{2} \left\{ \sum_{i=1}^{N_g} \left\langle \frac{\mu_i}{r} + g_i\(\brho \) \right\rangle^2 \right\} \\
-		\text{st.} \quad & \int_{\Omega} dV - \overline{V} \leq 0 
+		\text{st.} \quad & g_{vol} \leq 0 
 	\end{aligned}
 	\label{eq:alshapeprb}
 \end{equation}
@@ -111,21 +111,28 @@ After solving the $j^{\text{th}}$ subproblem the Lagrange multipliers $\mu_i$ an
 We use a combination of traction method and dual decent smoothing to ensure a smooth, mesh-independent design update. We use the traction method adapted for embedded body as presented in \cite{stankiewicz2021coupled}. Further to capture the details in our shape profile an adaptive shape refinement is implemented. In adaptive shape refinement the shape elements are refined based on length and curvature criteria. This helps us avoid sharp corners and elongated segments. For the implementation aspects refer \cite{stankiewicz2021coupled}.
 %
 \subsubsection{Shape OCM}
-To solve the augmented Lagrangian subproblem defined in \eqref{eq:alshapeprb} a optamility criteria method \textcolor{red}{(cite ocm literature)} is adopted for shape optimization. To this end we start with defining a Lagrangian function 
+The sub-problem is solved using the Optimality Criteria method. For a detailed explanation of the Optimality Criteria method please refer \cite{rozvany1992shape} or \cite{rozvany2012structural}. Here we present the description necessary to implement for shape optimization. We start with defining the Lagrange function for the optimization problem in \ref{eq:alshapeprb}.
 \begin{equation}
-\!\min_\Omega \quad L = \cL\of{\Omega, \bmu, r} + \lambda \left[\int_{\Omega} dV - \overline{V}\right]
+	\!\min_\Omega \quad L = \cL\of{\Omega, \bmu, r} + \lambda g_{vol}
 \end{equation}
-%
-Update scheme to minimize $L$ can be defined as
+where $\lambda$ is the Lagrange multiplier for the volume constraint. The condition of optimality with respect to variations of domain are:
 \begin{equation}
-\bx^{k+1} = \bx^k + \bnu
+	\frac{\partial L}{\partial \tau} = \frac{\partial \cL}{\partial \tau} + \lambda \frac{\partial g_{vol}}{\partial \tau} = 0 \qquad \text{Stationary condition}
+	\label{eq:shapestatcond}
 \end{equation}
-We define a design update vector, 
 \begin{equation}
-\bnu = - s \Grad L
+	g_{vol} \geq 0 \qquad \text{Primal Feasibility condition}
+	\label{eq:shapeprifeascond}
 \end{equation}
-we have used a constant step length in our implementation.\\
-In OCM update can be summarised as follows.
+\begin{equation}
+	\lambda g_{vol} = 0 \qquad \text{Switching condition}
+	\label{eq:shapeswitchcond}
+\end{equation}
+\begin{equation}
+	\lambda \geq 0 \qquad \text{Dual Feasibility condition}
+	\label{eq:shapesduafeascond}
+\end{equation}
+The update scheme is formulated such that the above conditions are satisfied. The design variables are updated along the descent direction of the lagrange function i.e according to equation \ref{eq:shapestatcond}. However $\lambda$ is still an unknown in equation \ref{eq:shapestatcond}. The value of $\lambda$ is computed using the equation \ref{eq:shapeswitchcond}. When primal feasibility defined in equation \ref{eq:shapeprifeascond} is not satisfied then in order to satisfy the switching condition in \ref{eq:shapeswitchcond} the value of $\lambda$ should be zero. When the constraint is satisifed the value of $\lambda$ is greater than zero which is computed by line search. The update scheme is summarized in Algorithm \ref{alg:linesearch}.
 \begin{algorithm}
 	\caption{Bisection line search to update the lambda value. }
 	\begin{algorithmic}[1]
@@ -142,6 +149,7 @@ In OCM update can be summarised as follows.
 		\EndWhile
 		\State \textbf{Return}: $\bx$ 
 	\end{algorithmic}
+	\label{alg:linesearch}
 \end{algorithm} 
 %
 %
