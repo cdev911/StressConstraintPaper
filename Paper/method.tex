@@ -54,12 +54,6 @@ The subproblems are solved using the optimality criteria optimization algorithm,
 \subsection{Shape Generation}
 \label{subsec:shapegen}
 In order to use node based shape optimization we need to have an exact geometry representation of the geometry. The results of the topology optimization are in a pixilated form. To obtain a geometry from the pixilated result of topology optimization we use the alpha shape generation algorithm \citep{akkiraju1995alpha}. We use the alpha shape generation implementation in CGAL library \citep{cgal:eb-21b,cgal:d-as2-21b}. The CGAL library needs a set a points to generate the alpha shape. The points are the center of the cells which have density above a threshold. Once these points are provided the library gives us an alpha shape enclosing all the given points. As we can see the the obtained shape is not smooth. It is jaggered due the pixilated nature of the points given. We further smooth the surface by performing a nodal averaging. Figure XX shows the steps involved in the shape generation.
-\begin{figure}
-	\centering
-	\includegraphics[width=0.4\textwidth]{example-image-a}
-	\caption{Steps in shape generation: 1.Result of topology optimization 2.Collection of points for CGAL 3.Generate alpha shape 4.Final shape after node averaging} 
-	\label{fig:optflowchart}
-\end{figure}
 \begin{figure*}
 	\centering
 	\subfloat[][Density distribution]{		
