@@ -1,0 +1,46 @@
+\documentclass{standalone}
+\usepackage{amsmath,amssymb,amsfonts,amsbsy,bbm}
+\usepackage{mathptmx}
+\usepackage{setspace}
+\usepackage{bm}
+\usepackage{newtxtext,newtxmath}
+\usepackage{pgfplots}
+\usepackage{caption}
+
+\begin{document}
+  \begin{tikzpicture}[]
+    \begin{axis}[
+    %title={Load vs. Max deformation},
+    xlabel={Iteration },
+    ylabel={Objective $\mathcal{F}_{cm}$ },
+    xmin=-1, xmax=401,
+    ymin=-5.5, ymax=-4,
+    %xtick={0, 0.2, 0.4, 0.6, 0.8, 1.0},
+    %ytick={0,10,20,30,40},
+    legend style={at={(0.5,-0.18)},
+      anchor=north,legend columns=-1},
+    ymajorgrids=true,
+    xmajorgrids=true,
+    grid style=dashed,
+    cycle list name=linestyles,
+    line width=0.5mm
+    ]
+    
+    \addplot
+    coordinates {
+    	
+    };
+    \addplot
+    coordinates {
+    	(0,-4.3825)
+
+    };
+        \addplot
+    coordinates {
+
+    };
+    \legend{$\sigma_a=0.04 \quad $ , $\sigma_a=0.05 \quad $ ,  $\sigma_a=0.05$}
+    \end{axis}
+  \end{tikzpicture}
+
+\end{document}
