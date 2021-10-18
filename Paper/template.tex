@@ -120,7 +120,7 @@ grestore
 \maketitle
 
 \begin{abstract}
-	We present a sequential topology and shape optimization framework to design compliant mechanisms with boundary stress constraints. In our approach, density based topology optimization method is used to generate the configuration of the mechanisms. Followed by a node based shape optimization with stress constraints, to obtain an exact boundary representation of the mechanisms. A specialized optimality criteria based design update is formulated for the shape optimization. In the design of the compliant mechanism to avoid impractical hinges with point connection, stress constraints are imposed. The stress constraints are imposed using two strategies: Local stress constraints on the nodes of the boundary or global P-norm stress constraints in the domain. Further, an adaptive shape refinement strategy is adopted to increase the design space of shape optimization and capture the fine-scale details of the geometry. Finally, numerical experiments are presented, showing the proposed approach can be used to design the compliant mechanisms with stress levels under the prescribed limits. Additionally, in the resulting mechanisms, we end up with the exact, smooth geometry of the flexible hinges thanks to shape optimization with adaptive shape refinements.
+	We present a sequential topology and shape optimization framework to design compliant mechanisms with boundary stress constraints. In our approach, density based topology optimization method is used to generate the configuration of the mechanisms. Followed by a node based shape optimization with stress constraints, to obtain an exact boundary representation of the mechanisms. A specialized optimality criteria based design update is formulated for the shape optimization. In the design of the compliant mechanism to avoid impractical hinges with point connection, stress constraints are imposed. The stress constraints are imposed using two strategies: Local stress constraints on the nodes of the boundary or global P-norm stress constraints in the domain. Further, an adaptive shape refinement strategy is adopted to increase the design space of shape optimization and capture the fine-scale details of the geometry. Finally, numerical experiments are presented, showing the proposed approach can be used to design the compliant mechanisms with stress constraints.
 
 \keywords{Compliant mechanisms \and Stress constraints \and Topology optimization \and Shape optimization}
 % \PACS{PACS code1 \and PACS code2 \and more}
@@ -139,11 +139,11 @@ grestore
 %
 \input{appendix}
 %
-\section{Notes}
-\label{sec:notes}
-As observed in the combined topology and shape optimization presented by \cite{stankiewicz2021coupled} the initial phase of the optimization is dominated by topology optimization and the latter stage is dominated by shape optimization. So to save the effort of considering both at the same instance we have adopted a sequential approach. In addition by using this approach for problem involving boundary constraints such as stress constraint which is predominantly on the boundary. We have more accurate computation of the stress values and avoid the complication of interpolating the stress values for intermediate density. \\
-Traditionally hole insertion is tried in shape optimization. It makes more sense to use shape generation and perform shape optimization. As topology optimization is robust in generating design and shape optimization is good in finalizing the structure.\\
-A novel OCM update scheme for shape optimization.
+%\section{Notes}
+%\label{sec:notes}
+%As observed in the combined topology and shape optimization presented by \cite{stankiewicz2021coupled} the initial phase of the optimization is dominated by topology optimization and the latter stage is dominated by shape optimization. So to save the effort of considering both at the same instance we have adopted a sequential approach. In addition by using this approach for problem involving boundary constraints such as stress constraint which is predominantly on the boundary. We have more accurate computation of the stress values and avoid the complication of interpolating the stress values for intermediate density. \\
+%Traditionally hole insertion is tried in shape optimization. It makes more sense to use shape generation and perform shape optimization. As topology optimization is robust in generating design and shape optimization is good in finalizing the structure.\\
+%A novel OCM update scheme for shape optimization.
 %
 %
 \begin{acknowledgements}
