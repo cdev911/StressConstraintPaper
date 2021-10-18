@@ -86,7 +86,7 @@ A typical pixilated configuration after the topology optimization is shown in Fi
 		\includegraphics[width=84mm]{Images/shape-gen-2}{}
 		\label{fig:nodalaverage}
 	}
-	\caption{Steps involved in shape generation} 
+	\caption{Steps involved in shape generation (a) Density distribution after topology optimization (b) Centers of solid cells for alpha shape generation (c) Alpha shape enclosing the given points (d) Alpha shape after smoothing by nodal averaging.} 
 	\label{fig:cantilever5filt}
 \end{figure*}\\
 %
@@ -94,7 +94,7 @@ A typical pixilated configuration after the topology optimization is shown in Fi
 \label{subsec:shapeopt}
 We use the shape optimization method using an embedding domain technique, introduced by \cite{riehl2017structural}. In this approach the physical domain boundary represents the variable shape. The domain boundary is discritized in to segments. The nodes of these segments are the design variable for the shape optimization. \\
 %
-In embedded domain method the physical domain boundary of the structure is embedded within a uniform finite element background mesh which is then used for the solution of the physical state problem. An adaptive mesh refinement based boundary tracking procedure is adapted to accurately represent the structure. After the boundary tracking the cells are categorized as interior, exterior and boundary cells based on the relative position with the physical domain boundary. Further while solving the BVP the exterior cells are excluded from the computation. The interior cells are treated as traditional finite element cells. For the boundary cells we use a gauss point oversampling integration rule, where each gauss point is checked if it is inside the shape. If it is inside the shape it has a standard contribution to the system matrix. If the point is outside a weak contribution is added to the system. The Dirichlet boundary conditions are imposed by a penalty function. The neumann boundary conditions are imposed by performing line integration over the shape. A detailed explanation and implementation aspects of EDD is presented in \cite{riehl2017structural} and \cite{stankiewicz2021coupled}.\\
+In embedded domain method the physical domain boundary of the structure is embedded within a uniform finite element background mesh which is then used for the solution of the physical state problem. An adaptive mesh refinement based boundary tracking procedure is adapted to accurately represent the structure. After the boundary tracking the cells are categorized as interior, exterior and boundary cells based on the relative position with the physical domain boundary. Further while solving the BVP the exterior cells are excluded from the computation. The interior cells are treated as traditional finite element cells. For the boundary cells we use a Gauss point oversampling integration rule, where each Gauss point is checked if it is inside the shape. If it is inside the shape it has a standard contribution to the system matrix. If the point is outside a weak contribution is added to the system. The Dirichlet boundary conditions are imposed by a penalty function. The Neumann boundary conditions are imposed by performing line integration over the shape. A detailed explanation and implementation aspects of EDD is presented in \cite{riehl2017structural} and \cite{stankiewicz2021coupled}.\\
 %
 \subsection{Shape optimization strategy}
 Considering we are going to introduce local stress constraint to the design problem of compliant mechanism, a large number of constraints must be considered in the optimization problem. To deal with the large number of constraints we use the Augmented Lagrangian formulation \citep{emmendoerfer2014level,da2017stress,de2018influence}. To illustrate the Augmented Lagrangian formulation consider a generic shape optimizaition problem:
@@ -151,10 +151,10 @@ g_{vol} \geq 0 \qquad \text{Primal Feasibility condition}
 \lambda \geq 0 \qquad \text{Dual Feasibility condition}
 \label{eq:shapesduafeascond}
 \end{equation}
-The update scheme is formulated such that the above conditions are satisfied. The design variables i.e. vertex $\bx$ on the boundary is updated along the descent direction of the lagrange function, i.e. Eq. \ref{eq:shapestatcond}. To have a stable smooth design update a move limit on the design update is introduced through traction method. This controls how much a vertex is allowed to update in each step. The move limit is introduced as constraint in traction method, refer the supplementary material section \ref{sec:tractionmovelimit}) for detail. \\
+The update scheme is formulated such that the above conditions are satisfied. The design variables i.e. vertex $\bx$ on the boundary is updated along the descent direction of the lagrange function, i.e. Eq. \ref{eq:shapestatcond}. To have a stable smooth design update a move limit on the design update is introduced through traction method. This controls how much a vertex is allowed to update in each step. The move limit is introduced as constraint in traction method, refer the appendix section \ref{sec:tractionmovelimit}) for detail. \\
 However, $\lambda$ is still an unknown in Eq. \ref{eq:shapestatcond}. The value of $\lambda$ is computed using the Eq. \ref{eq:shapeprifeascond} and Eq. \ref{eq:shapeswitchcond}. So, using these two conditions a line search is performed along the search direction provided by \ref{eq:shapestatcond}. The update scheme is summarized in Algorithm \ref{alg:linesearch}. To perform the line search the BVP is not solved and the gradients are not computed again, this is a major advantage of this method.
 \begin{algorithm}
-	\caption{Bisection line search to update the lambda value. }
+	\caption{Bisection line search to update the lambda value in optimality criteria method. }
 	\begin{algorithmic}[1]
 		\State \textbf{Data}: $\lambda_l=0,\ \lambda_u=1e9,\ s=0.01,\ \bx_0$
 		\While{$\frac{\lambda_u - \lambda_l}{\lambda_u + \lambda_l} \geq 1e^{-4} $}
@@ -188,7 +188,7 @@ The Augmented Lagrangian formulation of the problem \ref{eq:cmlshapeprb} without
 	\cL = \cF_{cm} + \frac{r}{2}\left\{ \sum_{p=1}^{N_p} \left\langle \frac{\mu_p}{r} + \cG_{\sigma_{p}} \right\rangle^2 \right\}
 	\label{eq:alcmlshapeprb}
 \end{equation}
-The shape sensitivity is obtained on the continuum level and transformed into boundary integral form \citep{choi2004structural}. The computation of the sensitivity expression is presented in supplementary material in section \ref{sec:shapesensalcml}
+The shape sensitivity is obtained on the continuum level and transformed into boundary integral form \citep{choi2004structural}. The computation of the sensitivity expression is presented in appendix in section \ref{sec:shapesensalcml}
 %
 \subsection{Compliant mechanism with global stress constraint}
 Compliant mechanism design problem with global P-norm stress constraint in the domain is can be defined as:
@@ -200,12 +200,12 @@ Compliant mechanism design problem with global P-norm stress constraint in the d
 	\end{aligned}
 \label{eq:cmgshapeprb}
 \end{equation}
-The Augmented Lagrangian formulation of the problem \ref{eq:cmgshapeprb} without the volume constraint is 
+As before we define the Augmented Lagrangian formulation of the problem \ref{eq:cmgshapeprb} without the volume constraint, 
 \begin{equation}
 	\cL = \cF_{cm} + \frac{r}{2}\left\{ \left\langle \frac{\mu}{r} + \cG_{\sigma_{||P||}} \right\rangle^2 \right\}
 	\label{eq:alcmgshapeprb}
 \end{equation}
-The shape sensitivity is obtained on the continuum level and transformed into boundary integral form \citep{choi2004structural}. The computation of the sensitivity expression is presented in supplementary material in section \ref{sec:shapesensalcmg}
+The computation of the sensitivity expression is presented in appendix in section \ref{sec:shapesensalcmg}.
 %
 
 
