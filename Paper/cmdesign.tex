@@ -50,7 +50,7 @@ A possible goal of the compliant mechanism design problem is to maximize the dis
 %
 %
 \subsection{Topology optimization}
-Topology optimization distributes material in a fixed design domain to meet the design criteria. A density based approach to topology optimization is employed in this work. In the density based approach the design domain is discretized into finite elements, and each element is associated with a relative density varying from 0 (represents void) to 1 (represents solid).\\
+Topology optimization distributes material in a fixed design domain to meet the design criteria. A density based approach to topology optimization is employed in this work. In the density based approach the design domain is discretized into finite elements, and each element is associated with a relative density varying from 0 (represents void) to 1 (represents solid). In our implementation we use the modified SIMP approach \citep{sigmund2007morphology}.\\
 The problem definition for topology optimization of the compliant mechanism is given as:
 \begin{equation}
 	\begin{aligned}
@@ -60,13 +60,13 @@ The problem definition for topology optimization of the compliant mechanism is g
 	\end{aligned}
 \label{eq:cmtopoprb}
 \end{equation}
-here, $\rho$ is the variable pseudo density(design variable), $\Displacement$is the displacement field obtained by solving the linear elastic boundary value problem, $\bL$ is a unit vector, $\overline{V}$ is the restriction on the allowed volume of the material, $\rho_e$ is the density corresponding to $e^\text{th}$ finite element and $N_e$ is the number of finite elements(design variables). \\
-The problem in Eq. \ref{eq:cmtopoprb} is solved using the optimality criteria optimization algorithm, as outlined in \cite{bendsoe2013topology}. Further, to have a minimum feature size and to avoid mesh-dependency, we perform sensitivity filter as explained in \cite{sigmund200199}. \textcolor{red}{add senstense about modified SIMP rule.}
+here, $\rho$ is the variable pseudo density(design variable), $\Displacement$is the displacement field obtained by solving the linear elastic boundary value problem, $\bL$ is a unit vector, $\overline{V}$ is the restriction on the allowed volume of the material, $\rho_e$ is the density corresponding to $e^\text{th}$ finite element and $N_e$ is the number of finite elements(design variables).\\
+The problem in Eq. \ref{eq:cmtopoprb} is solved using the optimality criteria optimization algorithm, as outlined in \cite{bendsoe2013topology}. Further, to have a minimum feature size and to avoid mesh-dependency, we perform sensitivity filter as explained in \cite{sigmund200199}.
 %
 \subsection{Shape generation}
 \label{subsec:shapegen}
 After topology optimization the boundary of the optimized configuration has to be extracted. The results of the topology optimization are in a pixilated form. To obtain a geometry from the pixilated result of topology optimization we use the alpha shape generation algorithm \citep{akkiraju1995alpha}. In our implementation we resort to the alpha shape generation implementation from the CGAL library \citep{cgal:eb-21b,cgal:d-as2-21b}.\\
-A typical pixilated configuration after the topology optimization is shown in Fig. \ref{fig:densdist}. To generate a shape around the solid cells we first need to extract the centers of all the cells above a certain threshold as shown in Fig. \ref{fig:denspoints}. Next we generate an alpha shape enclosing these points as seen in Fig. \ref{fig:alphashape}. As we can see, the obtained shape is not smooth. It has jagged edges due the pixilated nature of the topology optimization results. We further smooth the surface by performing a \textcolor{red}{(need to explain what is nodal averagining) }nodal averaging as shown in Fig. \ref{fig:nodalaverage}.
+A typical pixilated configuration after the topology optimization is shown in Fig. \ref{fig:densdist}. To generate a shape around the solid cells we first need to extract the centers of all the cells above a certain threshold as shown in Fig. \ref{fig:denspoints}. Next we generate an alpha shape enclosing these points as seen in Fig. \ref{fig:alphashape}. As we can see, the obtained shape is not smooth. It has jagged edges due the pixilated nature of the topology optimization results. At this point we compute the nodal average vector, which is the average of the positions of adjacent nodes. We then move the shape by a step length of 0.5 along these nodal average vector to obtain a smooth surface as shown in Fig. \ref{fig:nodalaverage}.
 \begin{figure*}[h]
 	\centering
 	\subfloat[][Density distribution]{		
