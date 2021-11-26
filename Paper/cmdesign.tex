@@ -16,7 +16,7 @@
 %\begin{equation}
 %	\begin{aligned}
 %		\min_\Omega \quad & - \Displacement \cdot \bL  \\
-%		\text{st.} \quad & \left[ \frac{1}{\IntB \dV} \ \IntB \left[\frac{\sigma_{VM}}{\sigma_{a}}\right]^p \dV \right]^{\frac{1}{p}} \leq 0 \\
+%		\text{st.} \quad & \left[ \frac{1}{\int_{\Omega} \dV} \ \int_{\Omega} \left[\frac{\sigma_{\rm VM}}{\sigma_{a}}\right]^p \dV \right]^{\frac{1}{p}} \leq 0 \\
 %		\quad & \int_{\Omega} dV - \overline{V} \leq 0 
 %	\end{aligned}
 %\label{eq:cmgshapeprb}
@@ -29,7 +29,7 @@
 %\begin{equation}
 %\begin{aligned}
 %\min_\Omega \quad &  - \Displacement \cdot \bL  &\\
-%\text{st.} \quad & \frac{\left[\sigma_{VM} \right]_p}{\sigma_a} - 1 \leq 0 & p = 1,\dots ,N_p\\
+%\text{st.} \quad & \frac{\left[\sigma_{\rm VM} \right]_p}{\sigma_a} - 1 \leq 0 & p = 1,\dots ,N_p\\
 %\quad & \int_{\Omega} dV - \overline{V} \leq 0 &
 %\end{aligned}
 %\label{eq:cmlshapeprb}
@@ -54,8 +54,8 @@ Topology optimization distributes material in a fixed design domain to meet the 
 The problem definition for topology optimization of the compliant mechanism is given as:
 \begin{equation}
 	\begin{aligned}
-		\min_\rho \quad &  \cF_{cm}:= \int_{\Gamma_{\rm out}}-\Displacement\of{\rho} \cdot \bL dA& \\
-		\text{st.} \quad & \cG_{vol}:= \int_{\Omega} \rho(\bx) dV - \overline{V} \leq 0 & \\
+		\min_\rho \quad &  \cF_{\rm cm}:= \int_{\Gamma_{\rm out}}-\Displacement\of{\rho} \cdot \bL dA& \\
+		\text{st.} \quad & \cG_{\rm vol}:= \int_{\Omega} \rho(\bx) dV - \overline{V} \leq 0 & \\
 		\quad & 0 \leq \rho_e \leq 1 & e = 1, \dots ,N_e,
 	\end{aligned}
 \label{eq:cmtopoprb}
@@ -102,7 +102,7 @@ Based on the fact that a local stress constraint is introduced to the design pro
 	\begin{aligned}
 	\min_\Gamma \quad &  f\of{\Gamma} & \\
 	\text{st.} \quad & g_{\rm i}\of{\Gamma} \leq 0 & i = 1,\dots ,N_g\\
-	\quad & g_{\rm vol}:= \int_{\Omega} dV - \overline{V} \leq 0 & 
+	\quad & g_{\rm vol}:= \int_{\Omega} {\rm dV} - \overline{V} \leq 0 & 
 	\end{aligned}
 	\label{eq:genshapeprb}
 \end{equation}
@@ -111,7 +111,7 @@ The Augmented Lagrangian subproblem for the optimization problem in Eq. \ref{eq:
 \begin{equation}
 	\begin{aligned}
 	\min_\Gamma \quad &  \cL\of{\Gamma, \bmu, r} = f\of{\Gamma} + \frac{r}{2} \left\{ \sum_{i=1}^{N_g} \left\langle \frac{\mu_i}{r} + g_i\(\Gamma \) \right\rangle^2 \right\} \\
-	\text{st.} \quad & g_{vol} \leq 0 
+	\text{st.} \quad & g_{\rm vol} \leq 0 
 	\end{aligned}
 	\label{eq:alshapeprb}
 \end{equation}
@@ -132,19 +132,19 @@ body \citep{stankiewicz2021coupled} and geometric smoothing. Finally, to represe
 \subsubsection{Shape update by Optimality Criteria Method }
 The sub-problem in Eq. \ref{eq:alshapeprb} is solved using the Optimality Criteria Method(OCM). For the fundamentals of the OCM one can refer \cite{rozvany1992shape} or \cite{rozvany2012structural}. Here we present a brief description of our adaptation for shape optimization. We start with defining the Lagrange function for the optimization sub-problem in Eq. \ref{eq:alshapeprb}.
 \begin{equation}
-	\!\min_\Omega \quad L = \cL\of{\Gamma, \bmu, r} + \lambda g_{vol}
+	\!\min_\Omega \quad L = \cL\of{\Gamma, \bmu, r} + \lambda g_{\rm vol}
 \end{equation}
 where, $\lambda$ is the Lagrange multiplier for the volume constraint. The optimality condition with respect to variations of domain are:
 \begin{equation}
-	\frac{\partial L}{\partial \Gamma} = \frac{\partial \cL}{\partial \Gamma} + \lambda \frac{\partial g_{vol}}{\partial \Gamma} = 0 \qquad \text{Stationary condition}
+	\frac{\partial L}{\partial \Gamma} = \frac{\partial \cL}{\partial \Gamma} + \lambda \frac{\partial g_{\rm vol}}{\partial \Gamma} = 0 \qquad \text{Stationary condition}
 	\label{eq:shapestatcond}
 \end{equation}
 \begin{equation}
-g_{vol} \geq 0 \qquad \text{Primal Feasibility condition}
+g_{\rm vol} \geq 0 \qquad \text{Primal Feasibility condition}
 \label{eq:shapeprifeascond}
 \end{equation}
 \begin{equation}
-\lambda g_{vol} = 0 \qquad \text{Complementary condition}
+\lambda g_{\rm vol} = 0 \qquad \text{Complementary condition}
 \label{eq:shapeswitchcond}
 \end{equation}
 \begin{equation}
@@ -176,16 +176,16 @@ However, $\lambda$ is still unknown in Eq. \ref{eq:shapestatcond}. Hence, the va
 We are now ready to address compliant mechanism with local stress constraint on the boundary, which is defined as:
 \begin{equation}
 	\begin{aligned}
-	\min_\Gamma \quad &  \cF_{cm}:= \int_{\Gamma_{\rm out}} - \Displacement \cdot \bL dA &\\
-	\text{st.} \quad & \cG_{\sigma_{p}}:=\frac{\left[\sigma_{VM} \right]_p}{\sigma_a} - 1 \leq 0 & p = 1,\dots ,N_p\\
-	\quad & \cG_{vol}:= \int_{\Omega} dV - \overline{V} \leq 0 &
+	\min_\Gamma \quad &  \cF_{cm}:= \int_{\Gamma_{\rm out}} - \Displacement \cdot \bL {\rm dA} &\\
+	\text{st.} \quad & \cG_{\sigma_{p}}:=\frac{\left[\sigma_{\rm VM} \right]_p}{\sigma_a} - 1 \leq 0 & p = 1,\dots ,N_p\\
+	\quad & \cG_{\rm vol}:= \int_{\Omega} {\rm dV} - \overline{V} \leq 0 &
 	\end{aligned}
 	\label{eq:cmlshapeprb}
 \end{equation}
-here, $\left[\sigma_{VM} \right]_p$ is the von Mises stress at $p^\text{th}$ design node, $\sigma_a$ is the prescribed allowable stress and $N_p$ is the number of points.\\
+here, $\left[\sigma_{\rm VM} \right]_p$ is the von Mises stress at $p^\text{th}$ design node, $\sigma_a$ is the prescribed allowable stress and $N_p$ is the number of points.\\
 The Augmented Lagrangian formulation of the problem in Eq. \ref{eq:cmlshapeprb} without the volume constraint is 
 \begin{equation}
-	\cL = \cF_{cm} + \frac{r}{2}\left\{ \sum_{p=1}^{N_p} \left\langle \frac{\mu_p}{r} + \cG_{\sigma_{p}} \right\rangle^2 \right\}
+	\cL = \cF_{\rm cm} + \frac{r}{2}\left\{ \sum_{p=1}^{N_p} \left\langle \frac{\mu_p}{r} + \cG_{\sigma_{p}} \right\rangle^2 \right\}
 	\label{eq:alcmlshapeprb}
 \end{equation}
 The computation of the sensitivity expression is presented in appendix in section \ref{sec:shapesensalcml}
@@ -194,9 +194,9 @@ The computation of the sensitivity expression is presented in appendix in sectio
 Compliant mechanism design problem with global P-norm stress constraint in the domain is defined as:
 \begin{equation}
 	\begin{aligned}
-		\min_\Omega \quad & \cF_{cm}:= \int_{\Gamma_{\rm out}} - \Displacement \cdot \bL dA  \\
-		\text{st.} \quad & \cG_{\sigma_{||P||}}:=\left[ \frac{1}{\IntB \dV} \ \IntB \left[\frac{\sigma_{VM}}{\sigma_{a}}\right]^p \dV \right]^{\frac{1}{p}} \leq 0 \\
-		\quad & \cG_{vol}:= \int_{\Omega} dV - \overline{V} \leq 0 
+		\min_\Omega \quad & \cF_{\rm cm}:= - \int_{\Gamma_{\rm out}} \Displacement \cdot \bL {\rm dA}  \\
+		\text{st.} \quad & \cG_{\sigma_{||P||}}:=\left[ \frac{1}{\int_{\Omega} {\rm dV}} \ \int_{\Omega} \left[\frac{\sigma_{\rm VM}}{\sigma_{a}}\right]^p {\rm dV} \right]^{\frac{1}{p}} \leq 0 \\
+		\quad & \cG_{vol}:= \int_{\Omega} {\rm dV} - \overline{V} \leq 0 
 	\end{aligned}
 \label{eq:cmgshapeprb}
 \end{equation}
