@@ -1,10 +1,10 @@
 \section{Results}
 \label{sec:results}
-We present a numerical investigation performed over two benchmark examples\citep{de2015stress,da2019topology}: (a) the force inverter mechanism; see Fig. \ref{fig:fipbs}. (b) gripper mechanism; see Fig. \ref{fig:grippbs}. In both examples we start with topology optimization to maximize the displacement at the output port. Starting from the configuration obtained from topology optimization we perform shape optimization with stress constraints. The results are presented for different values of allowable stresses. \\
-The following input parameters are used throughout the result section: $L=100$ in Fig.~\ref{fig:fipbs} and Fig.~\ref{fig:grippbs}, Young’s Modulus $E=1$, Poisson’s ratio of $\nu=0.3$, applied load of $f_{in} = 1$, and input stiffness of $k_{in} = 1$. The output spring stiffness is considered as: (a) $k_{out} = 0.001$, for the inverter problem; and (b) $k_{out} = 0.005$, for the gripper problem. Both of the mechanism have a volume constraint of  $\overline{V}=0.25 V_0$.
+We present numerical investigations performed over two benchmark examples \citep{de2015stress,da2019topology}: (a) A force inverter mechanism; see Fig. \ref{fig:fipbs}. (b) A gripper mechanism; see Fig. \ref{fig:grippbs}. In both examples we start with topology optimization to maximize the displacement at the output port. Starting from the configuration obtained from topology optimization we subsequently perform shape optimization with stress constraints. The shape optimization is performed for different values of allowable stresses and the results are presented. \\
+The following input parameters are used throughout the result section: $L=100$ in Fig.~\ref{fig:fipbs} and Fig.~\ref{fig:grippbs}, Young’s Modulus $E=1$, Poisson’s ratio of $\nu=0.3$, applied load of $f_{in} = 1$, and input stiffness of $k_{in} = 1$. The output spring stiffness is considered as: (a) $k_{out} = 0.001$, for the inverter problem; and (b) $k_{out} = 0.005$, for the gripper problem. Both mechanism have a volume constraint of $\overline{V}=0.25 V_0$.
 %
 \subsection{Force Inverter}
-The first example is the force inverter. In this mechanism the output port is expected to move in the opposite direction to the force at the input port. The problem setup is shown in Fig. \ref{fig:fipbs}. We have used a mesh of $100\times50$ elements and a filter radius of $3.2$ to design the compliant mechanism. In the present sequential approach we can use a coarse mesh in the topology optimization phase, because the aim of is to only obtain a configuration of the mechanism. Further, we terminate the topology optimization once the percent of grey cells falls below $10\%$.
+The first example is a force inverter. In this mechanism the output port is expected to move in the opposite direction to the force at the input port. The problem setup is shown in Fig. \ref{fig:fipbs}. For topology optimization we have used a mesh of $100\times50$ elements and a filter radius of $3.2$ to design the compliant mechanism. In the present sequential approach we can use a coarse mesh in the topology optimization phase, because the aim of is to only obtain a configuration of the mechanism. Further, we terminate the topology optimization once the percent of grey cells falls below $10\%$.
 \begin{figure}[h]
 	\centering
 	\includegraphics[width=0.45\textwidth]{Images/ForceInverterProblemSetup}
@@ -13,7 +13,7 @@ The first example is the force inverter. In this mechanism the output port is ex
 \end{figure}
 %
 \subsubsection{Topology Optimization}
-The configuration of the mechanism after the topology optimization phase is shown in Fig.  \ref{fig:fitopo}. To generate the boundary of the optimized configuration the alpha shape generation algorithm is used. The alpha value in the alpha shape generation is set to the dimension of the element used in topology optimization. The generated shape is shown in figure Fig. \ref{fig:fishapegen}.
+The configuration of the mechanism after the topology optimization is shown in Fig.  \ref{fig:fitopo}. To generate the boundary of the optimized configuration the alpha shape generation algorithm is invoked. The alpha value in the alpha shape generation is set to the dimension of the element used in topology optimization. The generated shape is shown in figure Fig. \ref{fig:fishapegen}.
 \begin{figure}[h]
 	\centering
 	\includegraphics[width=0.45\textwidth]{Images/fi-density-dist}
@@ -28,7 +28,7 @@ The configuration of the mechanism after the topology optimization phase is show
 \end{figure}
 %
 \subsubsection{Local stress constraint}
-We have performed shape optimization of force inverter with local stress constraint on the boundary nodes. To evaluate the influence of the stress constraint three different allowable stresses are prescribed. The geometry of the optimized structure for different allowable stress is shown in Fig. \ref{fig:filocalshape}. It can be seen that as the allowable stress increases the thickness of the hinge decreases. Further, it is evident from the plot in, Fig. \ref{fig:filocobj}, that as the stress constraint is relaxed the objective is further minimized.\\
+We have performed shape optimization of force inverter with local stress constraint on the boundary nodes. To evaluate the influence of the stress constraint three different allowable stresses are prescribed. The resulting geometry of the optimized structure for different allowable stress is presented in Fig. \ref{fig:filocalshape}. It is observed that as the allowable stress increases the thickness of the hinge decreases. Further, it is evident from the plot in, Fig. \ref{fig:filocobj}, that there is inverse relation between output displacements and allowable von Mises stresses.\\
 \begin{figure*}[h]
 	\centering
 	\subfloat[][$\sigma_{a}=0.04$]{
@@ -43,7 +43,7 @@ We have performed shape optimization of force inverter with local stress constra
 		\includegraphics[width=60mm]{Images/fi-local-06-shape}{}
 		\label{fig:filocalshape05}
 	}
-	\caption{Optimized shape of force inverter with local stress constraints on the boundary. (a) Optimized for an allowable stress of 0.04 (b)Optimized for an allowable stress of 0.05 (c) Optimized for an allowable stress of 0.06.} 
+	\caption{Optimized shape of force inverter with local stress constraints on the boundary. (a) Optimized for an allowable stress of 0.04 (b) Optimized for an allowable stress of 0.05 (c) Optimized for an allowable stress of 0.06.} 
 	\label{fig:filocalshape}
 \end{figure*}
 %
@@ -54,14 +54,14 @@ We have performed shape optimization of force inverter with local stress constra
 	\label{fig:filocobj}
 \end{figure}
 %
-In Fig. \ref{fig:shapevertexdist}. the distribution of the shape vertices can be seen. We can clearly see the concentrated distribution of nodes at the regions of high curvature. The use of adaptive shape refinement scheme allows us to represent the shape precisely.\\
+In Fig. \ref{fig:shapevertexdist}. the distribution of the shape vertices can be seen. We can clearly see the concentrated distribution of nodes at the regions of high curvature of the shape. The use of the adaptive shape refinement scheme allows us to represent the shape precisely.\\
 \begin{figure}[h]
 	\centering
 	\includegraphics[width=0.45\textwidth]{Images/shape-point-clustering}
 	\caption{Distribution of shape vertices in the optimized design} 
 	\label{fig:shapevertexdist}
 \end{figure}
-Finally the distribution of stresses in the structure is shown in Fig. \ref{fig:filocalstress}. An even distribution of stresses is observed and they are within the allowable limits.
+Finally the distribution of stresses in the structure is shown in Fig. \ref{fig:filocalstress}. A homogeneous distribution of stresses is observed and they are within the allowable limits.
 \begin{figure*}[h]
 	\centering
 	\subfloat[][$\sigma_{a}=0.04$]{
@@ -81,7 +81,7 @@ Finally the distribution of stresses in the structure is shown in Fig. \ref{fig:
 \end{figure*}\\
 %
 \subsubsection{Global P-norm stress constraint}
-We have performed shape optimization of force inverter with a Global P-norm stress constraint in the domain. In the present example a $P=15$ is chosen. Similar to the local stress constraint case, to evaluate the influence of the stress constraint, three different allowable stresses are prescribed. The geometry of the optimized structure for different allowable stress is shown in Fig. \ref{fig:figlobalshape}. It can be seen that as the allowable stress increases the thickness of the hinge decreases. Further, it is evident from the plot in, Fig. \ref{fig:figlbobj}, that as the stress constraint is relaxed the objective is further minimized.\\
+We have performed shape optimization of force inverter with a global P-norm stress constraint in the domain. In the present example $P=15$ is chosen. Similar to the local stress constraint case, to evaluate the influence of the stress constraint, three different allowable stresses are prescribed. The resulting geometry of the optimized structure for different allowable stress is shown in Fig. \ref{fig:figlobalshape}. Similar to local stress constrained structure, it is observed that as the allowable stress increases the thickness of the hinge decreases. Additionally, it is evident from the plot in, Fig. \ref{fig:figlbobj}, that as the stress constraint is relaxed the objective is further minimized.\\
 \begin{figure*}[h]
 	\centering
 	\subfloat[][$\sigma_{a}=0.04$]{
@@ -110,11 +110,11 @@ In Fig. \ref{fig:shapecompare} the comparison of the shape designed with differe
 \begin{figure}[h]
 	\centering
 	\includegraphics[width=0.45\textwidth]{Images/fi-global-shape-compare}
-	\caption{Comparison of design evolved for different allowable stress values.} 
+	\caption{Comparison of design evolved for different allowable stress values with global stress constraint.} 
 	\label{fig:shapecompare}
 \end{figure}
 %
-Finally, the distribution of stress in the structure is shown in Fig. \ref{fig:figlobalstress}. An even distribution of stresses is observed and the stresses in the structure are within the allowable limits.\\
+Finally, the distribution of stress in the structure is shown in Fig. \ref{fig:figlobalstress}. It is evident that the stress are within the allowable limits.\\
 \begin{figure*}[h]
 	\centering
 	\subfloat[][$\sigma_{a}=0.04$]{
@@ -133,10 +133,10 @@ Finally, the distribution of stress in the structure is shown in Fig. \ref{fig:f
 	\label{fig:figlobalstress}
 \end{figure*}\\
 %
-At this point we compare the performance of local stress constraint vs global stress constraint. A summary of the comparison is presented in Table \ref{tab:filocalvglobal}. It can be observed that the mechanisms with global stress constraints have slightly higher stresses when compared to the mechanisms with local stress constraints. In both cases it is clear that as the allowable stresses increase the performance of the structure is better.
+At this point we compare the performance of local stress constraints vs a global stress constraint. A summary of the comparison is presented in Table \ref{tab:filocalvglobal}. It can be observed that the mechanisms with global stress constraints have slightly higher stresses when compared to the mechanisms with local stress constraints. In both cases it is clear that as the allowable stresses increase the performance of the structure is better.
 \begin{table*}[h]
 	\centering
-	\begin{tabular}{|p{0.18\textwidth}|p{0.18\textwidth}|p{0.10\textwidth}|p{0.15\textwidth}|p{0.18\textwidth}|}
+	\begin{tabular}{|p{0.10\textwidth}|p{0.12\textwidth}|p{0.10\textwidth}|p{0.10\textwidth}|p{0.10\textwidth}|}
 		\hline 
 		Allowable stress $\displaystyle \sigma _{a}$ & Type of stress constraint & Max $\displaystyle \sigma _{vm}$ & Objective $\cF_{cm}$ & \% decrease in objective \\
 		\hline 
@@ -159,7 +159,7 @@ At this point we compare the performance of local stress constraint vs global st
 %
 %
 \subsection{Gripper}
-The second example is the gripper mechanism. In this mechanism an input force in horizontal direction is transformed to an output force in vertical direction. The problem setup is shown in Fig. \ref{fig:grippbs}. We use a mesh of $100\times50$ elements and the filter radius of $3.2$ to design the gripper mechanism. We terminate the topology optimization once the percent of grey cells falls below $10\%$.
+The second example is a gripper mechanism. The intent of this mechanism is to transform an input force in horizontal direction to an output force in vertical direction. The problem setup is shown in Fig. \ref{fig:grippbs}. We use a mesh of $100\times50$ elements and the filter radius of $3.2$ to design the gripper mechanism. We terminate the topology optimization once the percent of grey cells falls below $10\%$.
 \begin{figure}[h]
 	\centering
 	\includegraphics[width=0.45\textwidth]{Images/GripperProblemSetup}
@@ -168,7 +168,7 @@ The second example is the gripper mechanism. In this mechanism an input force in
 \end{figure}
 %
 \subsubsection{Topology Optimization}
-The configuration of the mechanism after the topology optimization phase is shown in Fig.  \ref{fig:griptopo}. To generate the boundary of the optimized configuration the alpha shape generation algorithm is used. The alpha value in the alpha shape generation is set to the dimension of the element used in topology optimization. The generated shape is shown in Fig. \ref{fig:gripshapegen}.
+The configuration of the gripper after the topology optimization phase is depicted in Fig.  \ref{fig:griptopo}. The alpha shape generation algorithm is then invoked to generate the shape of the gripper. The generated shape is shown in Fig. \ref{fig:gripshapegen}.
 \begin{figure}[h]
 	\centering
 	\includegraphics[width=0.45\textwidth]{Images/grip-density-dist}
@@ -183,7 +183,7 @@ The configuration of the mechanism after the topology optimization phase is show
 \end{figure}
 %
 \subsubsection{Local stress constraint}
-We now perform shape optimization of gripper with local stress constraint on the boundary nodes. To evaluate the influence of the stress constraint three different allowable stresses are prescribed. The geometry of the optimized structure for different allowable stress is shown in Fig. \ref{fig:griplocalshape}. It can be seen that as the allowable stress increases the thickness of the hinge decrease. Further it is evident from the plot, Fig. \ref{fig:griplocobj}, that as the stress constraint is relaxed the objective is further minimized.\\
+Similar to the previous example, we now perform shape optimization of gripper with local stress constraint on the boundary nodes. To study the influence of the stress constraint three different allowable stresses are prescribed. The geometry of the optimized structure for different allowable stress is shown in Fig. \ref{fig:griplocalshape}. The inverse relation on the hinge thickness and the value of allowable stress can be observed in the figure. Also in the plot in, Fig. \ref{fig:griplocobj}, a compromise can be observed in the prescribed allowable stress and the objective.\\
 \begin{figure*}[h]
 	\centering
 	\subfloat[][$\sigma_{a}=0.03$]{
@@ -209,7 +209,7 @@ We now perform shape optimization of gripper with local stress constraint on the
 	\label{fig:griplocobj}
 \end{figure}
 %
-Finally the distribution of stress in the gripper is shown in the Fig. \ref{fig:griplocalstress}. A even distribution of stress is observed and the stress in the structure are within the allowable limits.
+The stress distribution in the gripper is shown in the Fig. \ref{fig:griplocalstress}. An even distribution of stress is observed and the stress in the structure are within the allowable limits.
 \begin{figure*}[h]
 	\centering
 	\subfloat[][$\sigma_{a}=0.03$]{
@@ -229,7 +229,7 @@ Finally the distribution of stress in the gripper is shown in the Fig. \ref{fig:
 \end{figure*}\\
 %
 \subsubsection{Global P-norm stress constraint}
-We now have performed shape optimization of gripper with a Global P-norm stress constraint in the domain. In the present example a $P=15$ is chosen. Similar to the local stress constraint case, to evaluate the influence of the stress constraint three different allowable stresses are prescribed. The geometry of the structure optimized for different allowable stress is shown in Fig. \ref{fig:gripglobalshape}. It can be see that as the allowable stress increases the thickness of the hinge decrease. Further it is evident from the plot, Fig. \ref{fig:figlbobj}, that as the stress constraint is relaxed the objective is further minimized.\\
+At this point shape optimization of gripper with a global P-norm stress constraint in the domain is performed. In the present example $P=15$ is chosen. Similar to the local stress constraint case, we prescribe three different allowable stresses to evaluate the influence of the stress constraint. The optimized structure for different allowable stress is captured in Fig. \ref{fig:gripglobalshape}. Further it is evident from the plot, Fig. \ref{fig:figlbobj}, that as the stress constraint is relaxed the objective is further minimized.\\
 \begin{figure*}[h]
 	\centering
 	\subfloat[][$\sigma_{a}=0.03$]{
@@ -255,10 +255,10 @@ We now have performed shape optimization of gripper with a Global P-norm stress 
 	\label{fig:gripglbobj}
 \end{figure}
 %
-At this point we can compare the performance of local stress constraint vs. global stress constraint. A summary of the comparison is presented in Table \ref{tab:griplocalvglobal}. It can be observed that mechanism with global stress constraints have voilated the allowable stress by a significant margin.
+Finally a comparison of the performance of local stress constraints vs. a global stress constraint is performed and a summary is presented in Table \ref{tab:griplocalvglobal}. In this case it can be observed that the mechanisms with global stress constraints have violated the allowable stress by a significant margin.
 \begin{table*}[h]
 	\centering
-	\begin{tabular}{|p{0.18\textwidth}|p{0.18\textwidth}|p{0.10\textwidth}|p{0.15\textwidth}|p{0.18\textwidth}|}
+	\begin{tabular}{|p{0.10\textwidth}|p{0.12\textwidth}|p{0.10\textwidth}|p{0.10\textwidth}|p{0.10\textwidth}|}
 		\hline 
 		Allowable stress $\displaystyle \sigma _{a}$ & Type of stress constraint & Max $\displaystyle \sigma _{vm}$ & Objective $\cF_{cm}$ & \% decrease in objective \\
 		\hline 

@@ -132,7 +132,7 @@ Finally the sensitivity expression is obtained by using Eq. \ref{eq:appalcmgshap
 \end{equation}
 %
 \section{Traction method with move limit}\label{sec:tractionmovelimit}
-We use the traction method presented by \cite{stankiewicz2021coupled}, which is adapted for embedding domain discretization. Briefly explained, the traction method is based upon solving an auxiliary BVP, in which the raw shape sensitivity is employed in form of external, nodal traction forces. The solution of such BVP yields a smooth, mesh-independent design update vector. To the traction method in the aforementioned work we have added an additional energy term to control the move limits. The new energy form with the penalty for move limit is given by,
+We use the traction method presented by \cite{stankiewicz2021coupled}, which is adapted for embedding domain discretization. Briefly explained, the traction method is based upon solving an auxiliary BVP, in which the raw shape sensitivity is employed in form of external, nodal traction forces. The solution of such BVP yields a smooth, mesh-independent design update vector. To the traction method in the aforementioned article we have added an additional energy term to control the move limits. The new energy form with the penalty for move limit is given by,
 %
 \begin{equation}
 	\Pi_t = \Pi_{\rm int} + \beta \[ \Pi_{\rm ext} \ + \cP + \cP_{\rm ml} \] \ \to \ \text{Min}

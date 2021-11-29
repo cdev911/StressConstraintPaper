@@ -39,7 +39,7 @@
 %The proposed optimization framework follows a sequential topology and shape optimization to obtain a structure with an exact geometry representation of the structure. The framework involves a density based topology optimization phase followed by shape generation then finally a node based shape optimization phase. The workflow in indicate in Fig. \ref{fig:optflowchart}. This framework allows us to terminate the topology optimization prematurely as soon as the configuration is coarsely defined. This configuration is then used as an input for shape optimization which helps us avoid large shape changes which would have been the case had we started from the initial configuration. Each of these 3 phases are described in following sections.
 
 \section{Method} \label{sec:method}
-A possible goal of the compliant mechanism design problem is to maximize the displacement at the output port, for a given input force, subjected to a restriction on the amount of material, while keeping the stress under a certain limit. Such a design problem is shown in Fig. \ref{fig:cmdesignprb}. The design domain is $\Omega$. Dirichlet boundary condition is prescribed on $\Gamma_D$. The input port $\Gamma_{\rm in}$ is subjected to an input force $\bs f_{\rm in}$. The output port is represented by $\Gamma_{\rm out}$ where the displacement should be maximized. The actuator stiffness at the input port is represented by the spring $k_{\rm in}$ and the workpiece stiffness is represented by the spring $k_{\rm out}$. The design framework involves 3 steps: (a) Topology optimization; (b) Shape generation; (c) Shape optimization. In this section, these three phases are presented.
+A possible goal of the compliant mechanism design problem is to maximize the displacement at the output port, for a given input force, subjected to a restriction on the amount of material, while keeping the stress under a certain limit. Such a design problem is shown in Fig. \ref{fig:cmdesignprb}. The design domain is $\Omega$. A Dirichlet boundary condition is prescribed on $\Gamma_D$. The input port $\Gamma_{\rm in}$ is subjected to an input force $\bs f_{\rm in}$. The output port is represented by $\Gamma_{\rm out}$ where the displacement should be maximized. The actuator stiffness at the input port is represented by the spring $k_{\rm in}$ and the workpiece stiffness is represented by the spring $k_{\rm out}$. The design framework involves three steps: (a) Topology optimization; (b) Shape generation; (c) Shape optimization. In this section, these three phases are presented.
 %
 \begin{figure}[h]
 	\centering
@@ -60,13 +60,13 @@ The problem definition for topology optimization of the compliant mechanism is g
 	\end{aligned}
 \label{eq:cmtopoprb}
 \end{equation}
-here, $\rho$ is the variable pseudo density(design variable), $\Displacement$is the displacement field obtained by solving the linear elastic boundary value problem, $\bL$ is a unit vector, $\overline{V}$ is the restriction on the allowed volume of the material, $\rho_e$ is the density corresponding to $e^\text{th}$ finite element and $N_e$ is the number of finite elements(design variables).\\
-The problem in Eq. \ref{eq:cmtopoprb} is solved using the optimality criteria optimization algorithm, as outlined in \cite{bendsoe2013topology}. Further, to have a minimum feature size and to avoid mesh-dependency, we perform sensitivity filter as explained in \cite{sigmund200199}.
+here, $\rho$ is the variable pseudo density(design variable), $\Displacement$is the displacement field obtained by solving the linear elastic boundary value problem, $\bL$ is a unit vector, $\overline{V}$ is the restriction on the allowed volume of the material, $\rho_e$ is the density corresponding to the $e^\text{th}$ finite element and $N_e$ is the number of finite elements (design variables).\\
+The problem in Eq. \ref{eq:cmtopoprb} is solved using the optimality criteria optimization algorithm, as outlined in \cite{bendsoe2013topology}. Further, to have a minimum feature size and to avoid mesh-dependency, we perform sensitivity filtering as explained in \cite{sigmund200199}.
 %
 \subsection{Shape generation}
 \label{subsec:shapegen}
 After topology optimization the boundary of the optimized configuration has to be extracted. The results of the topology optimization are in a pixilated form. To obtain a geometry from the pixilated result of topology optimization we use the alpha shape generation algorithm \citep{akkiraju1995alpha}. In our implementation we resort to the alpha shape generation implementation from the CGAL library \citep{cgal:eb-21b,cgal:d-as2-21b}.\\
-A typical pixilated configuration after the topology optimization is shown in Fig. \ref{fig:densdist}. To generate a shape around the solid cells we first need to extract the centers of all the cells above a certain threshold as shown in Fig. \ref{fig:denspoints}. Next we generate an alpha shape enclosing these points as seen in Fig. \ref{fig:alphashape}. As we can see, the obtained shape is not smooth. It has jagged edges due the pixilated nature of the topology optimization results. At this point we compute the nodal average vector, which is the average of the positions of adjacent nodes. We then move the shape by a step length of 0.5 along these nodal average vector to obtain a smooth surface as shown in Fig. \ref{fig:nodalaverage}.
+A typical pixilated configuration after the topology optimization is shown in Fig. \ref{fig:densdist}. To generate a shape around the solid cells we first need to extract the centers of all the cells above a certain density threshold as shown in Fig. \ref{fig:denspoints}. Next we generate an alpha shape enclosing these points as seen in Fig. \ref{fig:alphashape}. As we can see, the obtained shape is not smooth. It has jagged edges due the pixilated nature of the topology optimization results. At this point we compute the nodal average vector, which is the average of the positions of adjacent nodes. We then move the shape by a step length of 0.5 along these nodal average vector to obtain a smooth surface as shown in Fig. \ref{fig:nodalaverage}.
 \begin{figure*}[h]
 	\centering
 	\subfloat[][Density distribution]{		
@@ -94,7 +94,7 @@ A typical pixilated configuration after the topology optimization is shown in Fi
 \label{subsec:shapeopt}
 We incorporate the shape optimization method using an embedding domain technique, introduced by \cite{riehl2017structural}. In this approach, the physical domain boundary represents the variable shape. The domain boundary is discretized into segments. The nodes of these segments are the design variables for the shape optimization. \\
 %
-In embedding domain method the physical domain boundary of the structure is embedded within a uniform finite element background mesh which is then used for the solution of the physical state problem. An adaptive mesh refinement based boundary tracking procedure is adopted to accurately represent the structure. After the boundary tracking the cells are categorized as interior, exterior and boundary cells based on their relative position with respect to the physical domain boundary. Further, while solving the BVP, the exterior cells are excluded from the computation. The interior cells are treated as traditional finite element cells. For the boundary cells we use a Gauss point oversampling integration rule, where each Gauss point is checked whether it is inside or outside the shape. If it is inside the shape, it has a standard contribution to the system matrix. If the point is outside, a weak contribution is added to the system. The Dirichlet boundary conditions are imposed by a penalty function. The Neumann boundary conditions are imposed by performing line integration over the shape. A detailed explanation and implementation aspects of EDD is presented in \cite{riehl2017structural} and \cite{stankiewicz2021coupled}.\\
+In the embedding domain method the physical domain boundary of the structure is embedded within a uniform finite element background mesh which is then used for the solution of the physical state problem. An adaptive mesh refinement based boundary tracking procedure is adopted to accurately represent the structure. After the boundary tracking the cells are categorized as interior, exterior and boundary cells based on their relative position with respect to the physical domain boundary. Further, while solving the BVP, the exterior cells are excluded from the computation. The interior cells are treated as traditional finite element cells. For the boundary cells we use a Gauss point oversampling integration rule, where each Gauss point is checked whether it is inside or outside the shape. If it is inside the shape, it has a standard contribution to the system matrix. If the point is outside, only a weak contribution is added to the system. The Dirichlet boundary conditions are imposed by a penalty function. The Neumann boundary conditions are imposed by performing line integration over the shape. A detailed explanation and implementation aspects of EDD is presented in \cite{riehl2017structural} and \cite{stankiewicz2021coupled}.\\
 %
 \subsection{Shape optimization strategy}
 Based on the fact that a local stress constraint is introduced to the design problem of compliant mechanism, a large number of constraints must be considered in the optimization problem. To deal with it we employ the Augmented Lagrangian formulation \citep{emmendoerfer2014level,da2017stress,de2018influence}. To illustrate the Augmented Lagrangian formulation, consider a generic shape optimization problem:
@@ -115,7 +115,7 @@ The Augmented Lagrangian subproblem for the optimization problem in Eq. \ref{eq:
 	\end{aligned}
 	\label{eq:alshapeprb}
 \end{equation}
-where, $\mu_i$ is the Lagrange multipliers associated with the $g_i$ inequality constraint, r is a penalty parameter and $\left\langle \star \right\rangle$ is defined as $max(\star, 0)$.\\
+where, $\mu_i$ is the Lagrange multipliers associated with the $g_i$ inequality constraint, $r$ is a penalty parameter and the Macaulay brackets, $\left\langle \star \right\rangle$ is defined as $max(\star, 0)$.\\
 After solving the $j^{\text{th}}$ subproblem the Lagrange multipliers $\mu_i$ and the penalty $r$ are updated according to,
 \begin{equation}
 	\mu_i^{j+1} = \left\langle \mu_i^j + r^j g_i\of{\Gamma},0 \right\rangle
@@ -126,15 +126,15 @@ After solving the $j^{\text{th}}$ subproblem the Lagrange multipliers $\mu_i$ an
 	\label{eq:rupdate}
 \end{equation} \\
 %
-The shape sensitivity of the $\cL$ is obtained on the continuum level and transformed into boundary integral form \citep{choi2004structural}. To avoid jagged boundaries and mesh dependency we have adapted the traction method by \cite{azegami2006smoothing}. We use the traction method adapted for the embedded
-body \citep{stankiewicz2021coupled} and geometric smoothing. Finally, to represent the shape accurately, we use the adaptive shape refinement strategy proposed by \cite{stankiewicz2021coupled}. The adaptive shape refinement increases the design space of shape optimization and helps to capture fine scale detail of the geometry.
+The shape sensitivity of the augmented Lagrangian, $\cL$ is obtained on the continuum level and transformed into boundary integral form \citep{choi2004structural}. To avoid jagged boundaries and mesh dependency we have adapted the traction method by \cite{azegami2006smoothing}. We use the traction method adapted for the embedded
+body \citep{stankiewicz2021coupled} and geometric smoothing. Finally, to represent the shape accurately, we use the adaptive shape refinement strategy proposed by \cite{stankiewicz2021coupled}. The adaptive shape refinement increases the design space of shape optimization and helps to capture fine scale details of the geometry.
 %
 \subsubsection{Shape update by Optimality Criteria Method }
-The sub-problem in Eq. \ref{eq:alshapeprb} is solved using the Optimality Criteria Method(OCM). For the fundamentals of the OCM one can refer \cite{rozvany1992shape} or \cite{rozvany2012structural}. Here we present a brief description of our adaptation for shape optimization. We start with defining the Lagrange function for the optimization sub-problem in Eq. \ref{eq:alshapeprb}.
+The sub-problem in Eq. \ref{eq:alshapeprb} is solved using the Optimality Criteria Method (OCM). For the fundamentals of the OCM one can refer to \cite{rozvany1992shape,rozvany2012structural}. Here we present a brief description of our adaptation for shape optimization. We start with defining the Lagrange function for the optimization sub-problem in Eq. \ref{eq:alshapeprb}.
 \begin{equation}
 	\!\min_\Omega \quad L = \cL\of{\Gamma, \bmu, r} + \lambda g_{\rm vol}
 \end{equation}
-where, $\lambda$ is the Lagrange multiplier for the volume constraint. The optimality condition with respect to variations of domain are:
+where, $\lambda$ is the Lagrange multiplier for the volume constraint. The optimality condition with respect to variations of the domain are:
 \begin{equation}
 	\frac{\partial L}{\partial \Gamma} = \frac{\partial \cL}{\partial \Gamma} + \lambda \frac{\partial g_{\rm vol}}{\partial \Gamma} = 0 \qquad \text{Stationary condition}
 	\label{eq:shapestatcond}
@@ -151,8 +151,8 @@ g_{\rm vol} \geq 0 \qquad \text{Primal Feasibility condition}
 \lambda \geq 0 \qquad \text{Dual Feasibility condition}
 \label{eq:shapesduafeascond}
 \end{equation}
-The update scheme is formulated such that the above conditions are satisfied. The design variables, i.e. vertex $\bx$ on the boundary, is updated along the descent direction of the lagrange function, i.e. Eq. \ref{eq:shapestatcond}. To have a stable smooth design update a move limit on the design update is introduced through traction method. This controls how much a vertex is allowed to update in each step. The move limit is introduced as a constraint in traction method, refer the appendix section \ref{sec:tractionmovelimit}) for detail. \\
-However, $\lambda$ is still unknown in Eq. \ref{eq:shapestatcond}. Hence, the value of $\lambda$ is computed using the Eq. \ref{eq:shapeprifeascond} and Eq. \ref{eq:shapeswitchcond}. Using these two conditions a line search is performed along the search direction provided by Eq. \ref{eq:shapestatcond}. The update scheme is summarized in Algorithm \ref{alg:linesearch}. To perform the line search, the BVP is not solved and the gradients are not computed again, which is a major advantage of this method.
+The update scheme is formulated such that the above conditions are satisfied. The design variables, i.e. vertices $\bx$ on the boundary, are updated along the descent direction of the Lagrange function, i.e. Eq. \ref{eq:shapestatcond}. To have a stable smooth design update a move limit on the design update is introduced through the traction method. This controls how much a vertex is allowed to update in each step. The move limit is introduced as a constraint in the traction method, refer to the appendix section \ref{sec:tractionmovelimit}) for detail. \\
+However, $\lambda$ is still unknown in Eq. \ref{eq:shapestatcond}. Hence, the value of $\lambda$ is computed using Eqs. \ref{eq:shapeprifeascond} and \ref{eq:shapeswitchcond}. Using these two conditions a line search is performed along the search direction provided by Eq. \ref{eq:shapestatcond}. The update scheme is summarized in Algorithm \ref{alg:linesearch}. To perform the line search, the BVP is not solved and the gradients are not computed again, which is a major advantage of this method.
 \begin{algorithm}
 	\caption{Bisection line search to update the lambda value in optimality criteria method. }
 	\begin{algorithmic}[1]
@@ -173,7 +173,7 @@ However, $\lambda$ is still unknown in Eq. \ref{eq:shapestatcond}. Hence, the va
 \end{algorithm} \\ 
 %
 \subsection{Compliant mechanism with local stress constraint}
-We are now ready to address compliant mechanism with local stress constraint on the boundary, which is defined as:
+We are now ready to address compliant mechanisms with local stress constraints on the boundary, which are defined as:
 \begin{equation}
 	\begin{aligned}
 	\min_\Gamma \quad &  \cF_{cm}:= \int_{\Gamma_{\rm out}} - \Displacement \cdot \bL {\rm dA} &\\
@@ -182,16 +182,16 @@ We are now ready to address compliant mechanism with local stress constraint on 
 	\end{aligned}
 	\label{eq:cmlshapeprb}
 \end{equation}
-here, $\left[\sigma_{\rm VM} \right]_p$ is the von Mises stress at $p^\text{th}$ design node, $\sigma_a$ is the prescribed allowable stress and $N_p$ is the number of points.\\
-The Augmented Lagrangian formulation of the problem in Eq. \ref{eq:cmlshapeprb} without the volume constraint is 
+here, $\left[\sigma_{\rm VM} \right]_p$ is the von Mises stress at the $p^\text{th}$ design node, $\sigma_a$ is the prescribed allowable stress and $N_p$ is the number of points.\\
+The Augmented Lagrangian functional of the problem in Eq.~\ref{eq:cmlshapeprb} without the volume constraint is 
 \begin{equation}
 	\cL = \cF_{\rm cm} + \frac{r}{2}\left\{ \sum_{p=1}^{N_p} \left\langle \frac{\mu_p}{r} + \cG_{\sigma_{p}} \right\rangle^2 \right\}
 	\label{eq:alcmlshapeprb}
 \end{equation}
-The computation of the sensitivity expression is presented in appendix in section \ref{sec:shapesensalcml}
+The computation of the sensitivity of above expression is presented in the appendix in section \ref{sec:shapesensalcml}.
 %
 \subsection{Compliant mechanism with global stress constraint}
-Compliant mechanism design problem with global P-norm stress constraint in the domain is defined as:
+The Compliant mechanism design problem with global P-norm stress constraint in the domain can be defined as:
 \begin{equation}
 	\begin{aligned}
 		\min_\Omega \quad & \cF_{\rm cm}:= - \int_{\Gamma_{\rm out}} \Displacement \cdot \bL {\rm dA}  \\
@@ -205,7 +205,7 @@ As before we define the Augmented Lagrangian formulation of the problem in Eq.\r
 	\cL = \cF_{cm} + \frac{r}{2}\left\{ \left\langle \frac{\mu}{r} + \cG_{\sigma_{||P||}} \right\rangle^2 \right\}
 	\label{eq:alcmgshapeprb}
 \end{equation}
-The computation of the sensitivity expression is presented in appendix in section \ref{sec:shapesensalcmg}.
+The computation of the sensitivity expression is presented in appendix in the section \ref{sec:shapesensalcmg}.
 %
 
 
