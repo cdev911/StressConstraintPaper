@@ -92,9 +92,9 @@ A typical pixilated configuration after the topology optimization is shown in Fi
 %
 \subsection{Shape Optimization}
 \label{subsec:shapeopt}
-We incorporate the shape optimization method using an embedding domain technique, introduced by \cite{riehl2017structural}. In this approach, the physical domain boundary represents the variable shape. The domain boundary is discretized into segments. The nodes of these segments are the design variables for the shape optimization. \\
+We incorporate the shape optimization method using an embedding domain (EDD) technique, introduced by \cite{riehl2017structural}. In this approach, the physical domain boundary represents the variable shape. The domain boundary is discretized into segments. The nodes of these segments are the design variables for the shape optimization. \\
 %
-In the embedding domain method the physical domain boundary of the structure is embedded within a uniform finite element background mesh which is then used for the solution of the physical state problem. An adaptive mesh refinement based boundary tracking procedure is adopted to accurately represent the structure. After the boundary tracking the cells are categorized as interior, exterior and boundary cells based on their relative position with respect to the physical domain boundary. Further, while solving the BVP, the exterior cells are excluded from the computation. The interior cells are treated as traditional finite element cells. For the boundary cells we use a Gauss point oversampling integration rule, where each Gauss point is checked whether it is inside or outside the shape. If it is inside the shape, it has a standard contribution to the system matrix. If the point is outside, only a weak contribution is added to the system. The Dirichlet boundary conditions are imposed by a penalty function. The Neumann boundary conditions are imposed by performing line integration over the shape. A detailed explanation and implementation aspects of EDD is presented in \cite{riehl2017structural} and \cite{stankiewicz2021coupled}.\\
+In the EDD method the physical domain boundary of the structure is embedded within a uniform finite element background mesh which is then used for the solution of the physical state problem. An adaptive mesh refinement based boundary tracking procedure is adopted to accurately represent the structure. After the boundary tracking the cells are categorized as interior, exterior and boundary cells based on their relative position with respect to the physical domain boundary. Further, while solving the BVP, the exterior cells are excluded from the computation. The interior cells are treated as traditional finite element cells. For the boundary cells we use a Gauss point oversampling integration rule, where each Gauss point is checked whether it is inside or outside the shape. If it is inside the shape, it has a standard contribution to the system matrix. If the point is outside, only a weak contribution is added to the system. The Dirichlet boundary conditions are imposed by a penalty function. The Neumann boundary conditions are imposed by performing line integration over the shape. A detailed explanation and implementation aspects of EDD is presented in \cite{riehl2017structural} and \cite{stankiewicz2021coupled}.\\
 %
 \subsection{Shape optimization strategy}
 Based on the fact that a local stress constraint is introduced to the design problem of compliant mechanism, a large number of constraints must be considered in the optimization problem. To deal with it we employ the Augmented Lagrangian formulation \citep{emmendoerfer2014level,da2017stress,de2018influence}. To illustrate the Augmented Lagrangian formulation, consider a generic shape optimization problem:
@@ -127,7 +127,7 @@ After solving the $j^{\text{th}}$ subproblem the Lagrange multipliers $\mu_i$ an
 \end{equation} \\
 %
 The shape sensitivity of the augmented Lagrangian, $\cL$ is obtained on the continuum level and transformed into boundary integral form \citep{choi2004structural}. To avoid jagged boundaries and mesh dependency we have adapted the traction method by \cite{azegami2006smoothing}. We use the traction method adapted for the embedded
-body \citep{stankiewicz2021coupled} and geometric smoothing. Finally, to represent the shape accurately, we use the adaptive shape refinement strategy proposed by \cite{stankiewicz2021coupled}. The adaptive shape refinement increases the design space of shape optimization and helps to capture fine scale details of the geometry.
+body \citep{stankiewicz2021coupled} and geometric smoothing. Finally, to represent the shape accurately, we use the adaptive shape refinement strategy proposed by \cite{stankiewicz2021coupled}. The adaptive shape refinement increases the design space of shape optimization and helps to capture fine scale details of the geometry.\\
 %
 \subsubsection{Shape update by Optimality Criteria Method }
 The sub-problem in Eq. \ref{eq:alshapeprb} is solved using the Optimality Criteria Method (OCM). For the fundamentals of the OCM one can refer to \cite{rozvany1992shape,rozvany2012structural}. Here we present a brief description of our adaptation for shape optimization. We start with defining the Lagrange function for the optimization sub-problem in Eq. \ref{eq:alshapeprb}.
@@ -173,6 +173,28 @@ However, $\lambda$ is still unknown in Eq. \ref{eq:shapestatcond}. Hence, the va
 \end{algorithm} \\ 
 %
 \subsection{Compliant mechanism with local stress constraint}
+\subsubsection{Stress evaluation on the boundary}
+To impose the local stress constraints on the boundary nodes, we have to evaluate the stress values at these nodes. Due to EDD solution of the BVP, the stress values should not be interpolated from the shape function of the BVP. This is because, the accuracy of interpolation depends on the relative position of the boundary cell with the domain. To illustrate the dependency consider two scenarios presented in Fig. \ref{subfig:badcell}, \ref{subfig:goodcell}. In first case, when the cell is only partially inside the domain as shown in, Fig. \ref{subfig:badcell}. The solution field in this cell will have larger error due to its weak stiffness according to the EDD method. Hence, if we evaluate the stress based on shape function interpolation the stress values will not be accurate. Whereas in the second case, where a large area of the cell is within the domain as shown in Fig. \ref{subfig:goodcell}, the evaluation of the stress based on shape function interpolation will have better accuracy.\\
+A better way to evaluate the stress on the boundary is to use the $L_2$ projection \citep{zienkiewicz1987simple} of the stresses on the boundary. The $L_2$ projection system is formed on the $dim-1$ embedded domain. The right hand side of the projection system is formed by considering the contribution of all the embedding boundary cells cut by the embedded boundary element. As illustrate in Fig. \ref{subfig:lineinter}. Each $dim-1$ boundary element is further split into segments cut by the boundary cells, the nodes of the subsegments are indicated by the square nodes in Fig. \ref{subfig:lineinter}). On each of these segments two gauss points are considered and stress values are evaluated by shape function interpolation and the contributions are assembled at the respective nodes of the boundary elements. The stress values form the $L_2$ projection are then used to impose the local stress constraints on the boundary.
+\begin{figure}[h!]
+	\centering
+	\begin{tabular}{cc}
+		\adjustbox{valign=b}{
+			\begin{tabular}{@{}c@{}}
+				\subfloat[Case with larger error in stress evaluation by shape function interpolation \label{subfig:badcell}]{%
+					\includegraphics[width=.4\linewidth]{Images/stress-smoothing-bad-cell}} \\
+				\subfloat[Case with smaller error in stress evaluation by shape function interpolation \label{subfig:goodcell}]{%
+					\includegraphics[width=.4\linewidth]{Images/stress-smoothing-good-cell}}
+			\end{tabular}
+		}
+	&
+		\adjustbox{valign=b}{\subfloat[Boundary integration scheme for $L_2$ projection of stress. \label{subfig:lineinter}]{%
+				\includegraphics[width=.5\linewidth]{Images/stress-smoothing}}}
+	\end{tabular}
+	\caption{Stress evaluation on the boundary.}\label{fig:stresssmothing}
+\end{figure}
+%
+\subsubsection{Local stress constraint design problem}
 We are now ready to address compliant mechanisms with local stress constraints on the boundary, which are defined as:
 \begin{equation}
 	\begin{aligned}
