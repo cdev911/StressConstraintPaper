@@ -52,6 +52,7 @@ A possible goal of the compliant mechanism design problem is to maximize the dis
 \subsection{Topology optimization}
 Topology optimization distributes material in a fixed design domain to meet the design criteria. A density based approach for topology optimization is employed in this work. In the density based approach the design domain is discretized into finite elements, and each element is associated with a relative density varying from 0 (represents void) to 1 (represents solid). In our implementation we use the modified SIMP approach \citep{sigmund2007morphology}.\\
 The problem definition for topology optimization of the compliant mechanism is given as:
+
 \begin{equation}
 	\begin{aligned}
 		\min_\rho \quad &  \cF_{\rm cm}:= - \int_{\Gamma_{\rm out}}\Displacement\of{\rho} \cdot \bL {\rm\ dA}& \\
@@ -228,6 +229,13 @@ As before we define the Augmented Lagrangian formulation of the problem in Eq.\r
 	\label{eq:alcmgshapeprb}
 \end{equation}
 The computation of the sensitivity expression is presented in the appendix in section \ref{sec:shapesensalcmg}.
+%
+
+\subsection{\hl{Highlights of the method }}
+\hl{
+We have presented all the components involved in a sequential topology and shape optimization of compliant mechanism with stress constraints. The positive characteristic of this framework is the ability use the best features of each tool to obtain the final optimized design. The robust topology optimization is used to obtain an initial design. The alpha shape generation method is then used to obtain shape of the geometry. In the end shape optimization using embedding domain method finalizes the design.\\
+Subsequently, an adaptation of OCM to shape optimization is presented. Traditionally OCM is not used in shape optimization since it requires the volume constraint to be satisfied and in most traditional problems, we start with an initial configuration such the volume constraint is not satisfied. However, in our framework the topology optimization gives us a initial design with volume constraint satisfied. This enabled us to adapt the simple and efficient OCM to shape optimization.\\
+Finally, local stress constraint is considered in shape optimization. To handle the large number of stress constraints an Augmented Lagrange subproblem is defined. In addition the procedure to evaluate stress on the boundary was presented.}
 %
 
 
