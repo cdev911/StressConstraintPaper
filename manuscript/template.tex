@@ -1,0 +1,896 @@
+%%%%%%%%%%%%%%%%%%%%%%% file template.tex %%%%%%%%%%%%%%%%%%%%%%%%%
+%
+% This is a general template file for the LaTeX package SVJour3
+% for Springer journals.          Springer Heidelberg 2010/09/16
+%
+% Copy it to a new file with a new name and use it as the basis
+% for your article. Delete % signs as needed.
+%
+% This template includes a few options for different layouts and
+% content for various journals. Please consult a previous issue of
+% your journal as needed.
+%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%
+% First comes an example EPS file -- just ignore it and
+% proceed on the \documentclass line
+% your LaTeX will extract the file if required
+\begin{filecontents*}{}
+%!PS-Adobe-3.0 EPSF-3.0
+%%BoundingBox: 19 19 221 221
+%%CreationDate: Mon Sep 29 1997
+%%Creator: programmed by hand (JK)
+%%EndComments
+gsave
+newpath
+  20 20 moveto
+  20 220 lineto
+  220 220 lineto
+  220 20 lineto
+closepath
+2 setlinewidth
+gsave
+  .4 setgray fill
+grestore
+stroke
+grestore
+\end{filecontents*}
+%
+\RequirePackage{fix-cm}
+%
+%\documentclass{svjour3}                     % onecolumn (standard format)
+%\documentclass[smallcondensed]{svjour3}     % onecolumn (ditto)
+%\documentclass[smallextended]{svjour3}       % onecolumn (second format)
+\documentclass[twocolumn, natbib]{svjour3}          % twocolumn
+%
+\smartqed  % flush right qed marks, e.g. at end of proof
+%
+\usepackage{graphicx}
+%
+\usepackage{mathptmx}      % use Times fonts if available on your TeX system
+%
+% insert here the call for the packages your document requires
+%\usepackage{latexsym}
+% etc.
+\usepackage{amsmath,amssymb,amsfonts,amsbsy,bbm}
+\usepackage{bm}
+%\usepackage[backend=bibtex,style=numeric,bibstyle=numeric]{biblatex}
+\usepackage[english]{babel}             
+\usepackage[T1]{fontenc}             %EC-fonts
+\usepackage[latin1,utf8]{inputenc}  %Direct entry of german characters through keyboard
+\usepackage{lmodern}
+\usepackage{helvet}
+\usepackage[usenames]{color}
+\usepackage[svgnames,table,hyperref,table]{xcolor}
+\usepackage[absolute]{textpos}
+\usepackage{float}
+\usepackage{natbib}
+%\usepackage{pstool}
+\usepackage[lofdepth,lotdepth]{subfig}
+%\usepackage[ruled,vlined]{algorithm2e}
+\usepackage{color,soul}
+\soulregister\cite7
+\soulregister\citep7
+\soulregister\citet7
+
+\setcitestyle{round,sort&compress} 
+%
+\usepackage{algorithm}
+\usepackage[]{algpseudocode}
+%\usepackage{tikz}
+%\usetikzlibrary{shapes,arrows}
+\usepackage{hhline}
+\usepackage{adjustbox}
+\usepackage{subfig}
+% please place your own definitions here and don't use \def but
+% \newcommand{}{}
+\usepackage{ upgreek }
+
+\newcommand{\bs}{\boldsymbol}
+% Bold for tensors
+\newcommand{\tensor}[1]{\mbox{\boldmath ${#1}$}}
+
+
+%\DeclareMathAlphabet\mathbfcal{OMS}{cmsy}{b}{n}
+\newcommand*\vtick{\textsc{\char13}}
+\renewcommand{\[}{\left[}
+\renewcommand{\]}{\right]}
+\renewcommand{\(}{\left(}
+\renewcommand{\)}{\right)}
+\newcommand{\leftcurly}{\left\lbrace}
+\newcommand{\rightcurly}{\right\rbrace}
+\newcommand{\half}{\frac{1}{2}}
+\newcommand{\Grad}{\bs \nabla}
+\newcommand{\grad}{\nabla}
+\newcommand{\of}[1]{\left( {#1} \right)}
+\newcommand{\IntB}{\int_{\cB}\ }
+\newcommand{\IntG}{\int_{\Gamma}\ }
+\newcommand{\dV}{\text{\:dV}}
+\newcommand{\dA}{\text{\:dA}}
+\newcommand{\vel}{\tensor{\theta}}
+\newcommand{\BodyForce}{\bs b}
+\newcommand{\Traction}{\bs t}
+\newcommand{\Strain}{\bs \epsilon \ }
+\newcommand{\Stress}{\bs \sigma \ }
+\newcommand{\Displacement}{\bs u \ }
+\newcommand{\bx}{{\tensor{x}}}
+\newcommand{\bL}{{\bm L}}
+\newcommand{\cL}{\mathcal{L}}
+\newcommand{\cA}{\mathcal{A}}
+\newcommand{\cB}{\mathcal{B}}
+\newcommand{\cF}{\mathcal{F}}
+\newcommand{\cW}{\mathcal{W}}
+\newcommand{\cP}{\mathcal{P}}
+\newcommand{\cG}{\mathcal{G}}
+\newcommand{\bmu}{{\bs \mu}}
+\newcommand{\bnu}{{\bs \nu}}
+
+%
+% Insert the name of "your journal" with
+% \journalname{myjournal}
+%
+\begin{document}
+	
+	
+	
+	%Folder for images - you should create a separate folder named Images to store all your graphics
+	%\graphicspath{Images/}
+
+\title{Sequential topology and shape optimization framework to design compliant mechanisms with boundary stress constraints%\thanks{Grants or other notes
+%about the article that should go on the front page should be
+%placed here. General acknowledgments should be placed at the end of the article.}
+}
+%\subtitle{Do you have a subtitle?\\ If so, write it here}
+
+%\titlerunning{Short form of title}        % if too long for running head
+
+	\author{Chaitanya Dev \and 
+		Gabriel Stankiewicz \and 
+		Paul Steinmann}
+
+%\authorrunning{Short form of author list} % if too long for running head
+
+	\institute{C. Dev  \and G. Stankiewicz \and P. Steinmann \at
+		Insitute of Applied Mechanics, \\
+		Friedrich-Alexander-Universit\"{a}t Erlangen-N\"{u}rnberg, \\
+		Egerlandstrasse 5, 91058, \\
+		Erlangen, Germany \\
+		Tel.: +49 (0)9131 85-28502\\
+		Fax: +49 (0)9131 85-28503\\
+		\email{paul.steinmann@fau.de}
+	}
+
+\date{Received: date / Accepted: date}
+% The correct dates will be entered by the editor
+
+
+\maketitle
+
+\begin{abstract}
+	We present a sequential topology and shape optimization framework to design compliant mechanisms with boundary stress constraints. In our approach, a density based topology optimization method is used to generate the configuration of the mechanisms. Afterwards, a node based shape optimization is invoked to obtain an exact boundary representation. A specialized, optimality criteria based design update is formulated for the shape optimization. To avoid impractical hinges with point connections, stress constraints are imposed. The stress constraints are imposed using two strategies: Local stress constraints on the nodes of the boundary or global P-norm stress constraints in the domain. Further, an adaptive shape refinement strategy is adopted to increase the design space of shape optimization and to capture the fine-scale details of the geometry. Finally, numerical experiments are presented, showing that the proposed approach can be effectively applied to the design of compliant mechanisms with stress constraints.
+
+\keywords{Compliant mechanisms \and Stress constraints \and Topology optimization \and Shape optimization}
+% \PACS{PACS code1 \and PACS code2 \and more}
+% \subclass{MSC code1 \and MSC code2 \and more}
+\end{abstract}
+%
+\section{Introduction}
+\label{sec:intro}
+%
+Compliant mechanisms are used to transmit force by elastic deformation. The design of compliant mechanisms poses a unique challenge, it requires the structure to be stiff enough to support the applied loads and also to be flexible enough to meet the kinematic requirements. \hl{Among several methods to design such a mechanism, topology optimization is the natural choice.} However, within the context of topology optimization there is no universally accepted formulation to design compliant mechanisms \citep{deepak2009comparative,zhu2020design}. One of the key reasons for so many formulations is to avoid narrow-hinges (point flexures) in the resulting mechanism. The stresses in these hinges often exceed the material stress limit.\\
+%
+A mechanics based approach to avoid narrow hinges is to impose stress constraints in the design problem. The use of stress constraints in the design of compliant mechanisms has been employed by \cite{de2015stress}. Here, a global p-norm of the von-Mises stress is used as constraint. Although narrow hinges were eliminated in the design by employing stress constraints, the authors expose some challenges. The imposing of stress constraints does not yield mesh-independent design. The method was then extended to geometric and material non-linearity in \cite{de2020stress}. The use of non-linear models helps to represent the real world situation more aptly. However, in both the works, the hinge region contained grey material (not fully solid cells) and lacked the exact representation of the geometry. \cite{de2018influence} presented two strategies of imposing the limit on stresses: local and global stress constraints. In their work, it was concluded that the best strategy to obtain hinge-free mechanisms is the combination of proper size control by a filter radius, a refined mesh and consideration of stress constraints. Even here the results have grey elements around the hinges and lack the exact geometric representation of the structure.\\
+%
+\cite{lopes2016topology} considered a compliant mechanism design under stress constraints based on topology derivatives and a level set domain representation. The proposed approach was able to control the undesirable narrow hinges in the mechanism. In the context of level set based methods, \cite{chu2018stress} presented a multi-material optimization of compliant mechanisms with stress constraints. The results show that multi-material structures without undesirable hinges are obtained and the stress constraints in different materials are simultaneously satisfied. In \cite{emmendoerfer2020stress} local stress constraints were considered in the context of level set method for the design of compliant mechanisms. Here, an augmented Lagrangian approach and level set implicit boundaries were used to handle local stress constraints. The authors were able to obtain compliant mechanisms without point flexures.\\
+%
+A robust formulation was applied to design compliant mechanism with stress constraints by \cite{da2019topology}. This approach helps in tackling manufacturing uncertainties. Here, a stress failure criterion was considered in each projected field, in order to ensure that compliant mechanisms satisfy the stress failure criterion even in the presence of uniform manufacturing variations. It was found that the traditional deterministic approach was non-robust with respect to uniform boundary variations when compared to the robust formulation approach. The robust formulation  was further extended to nonlinear elasticity along with a path-generation formulation by \cite{da2020topology}. The nonlinear analysis based optimized structure was able to provide solutions with good performance in situations of large displacements. The path-generating formulation was able to provide solutions that follow the prescribed control points, including stress robustness.\\
+%
+All the aforementioned works employ density-based derivatives to arrive at the desired design. Recently, there is a growing number of publications that combine shape and topology optimization techniques to obtain a design with crisp boundaries. Especially in the context of stress constraints, which is best controlled by boundary variations in which the use of shape sensitivity information is very important.\\
+%
+There are different approaches to combine shape and topology optimization. \cite{eschenauer1994bubble} introduced a bubble method, in which design updates are mainly driven by shape optimization. When the shape updates do not result in further improvement of the design, a topological change in form of a spherical hole (bubble) is introduced. This increases the design space and the shape optimization process continues.\\
+%
+\cite{christiansen2014topology} and \cite{lian2017combined} applied Deformable Simplicial Complex (DSC) based topology and shape optimization. The method represents the surface explicitly and discretizes the domain into a simplicial complex which adapts both structural shape and topology. \cite{riehl2015staggered} used a staggered approach for optimization. The domain variation is specified by modification of boundary nodal points. Once the minimum topological sensitivity is no longer encountered at the design boundary, a hole in the domain is generated using the topological sensitivity and the procedure continues for the newly established design boundary.\\
+%
+\cite{stankiewicz2021coupled} coupled topology and shape optimization into a single optimization problem. They exploit the embedding domain discretization (EDD) method to couple the shape and topology update. The structured embedding domain is assigned a pseudo-density field which is updated based on topology sensitivity. The boundary of the embedded body serves as a variable shape, which is updated by the shape sensitivity. In their work it can be noticed that the initial design improvements were mainly driven by the topology updates and in the later stage the shape optimization drives the improvements. This motivated the present work to use the topology and shape  updates sequentially.\\
+%
+Sequential use of topology and shape optimization is favorable due to their complementary nature. Topology optimization is robust in synthesizing the design from a simple initial configuration, e.g., a rectangle in the two-dimensional case. However, the result of topology optimization has typically rough boundaries and does not represent the exact geometry of the structure. In contrast, shape optimization gives an exact geometry of the structure. However, it is not robust enough to arrive at complex designs starting from a simple initial configuration. In our framework we sequentially use topology optimization followed by shape optimization to have the best of both approaches. This sequential framework is used to design compliant mechanisms with stress constraints. \\
+%
+\hl{
+    In this article, we tackle the challenge to obtain a compliant mechanism with an explicit geometric description starting from a simple initial configuration (eg. a rectangle in two dimensions). Topology optimization is employed to generate a rough mechanism layout. Next, a node-based shape optimization is performed using the embedding domain method. In the shape optimization, we impose stress constraints to obtain a durable design. To impose the local stress constraints, the stresses must be evaluated on the boundary. We present a novel procedure to evaluate the stress on the boundary in the embedding domain setting. To handle the stress constraints in shape optimization, an augmented Lagrange sub-problem is defined. To solve the augmented Lagrange sub-problem, we have novel adaptation of optimality criteria method for shape optimization.\\
+}
+%
+The paper is organized as follows. In section \ref{sec:method}, the sequential framework to design complaint mechanisms is presented. Here, we explain the topology and shape optimization problems used to design the mechanisms. In section \ref{sec:results}, the results are presented. To illustrate the method a compliant inverter and gripper benchmark problems are solved. The paper is concluded with some remarks in section \ref{sec:conclusions}.
+%
+\section{Method} \label{sec:method}
+A possible goal of the compliant mechanism design problem is to maximize the displacement at the output port, for a given input force, subjected to a restriction on the amount of material, while keeping the stresses under a certain limit. Such a design problem is shown in Fig. \ref{fig:cmdesignprb}. The design domain is $\Omega$. A Dirichlet boundary condition is prescribed on $\Gamma_D$. The input port $\Gamma_{\rm in}$ is subjected to an input force $\bs f_{\rm in}$. The output port is represented by $\Gamma_{\rm out}$ where the displacement should be maximized. The actuator stiffness at the input port is represented by the spring $k_{\rm in}$ and the workpiece stiffness is represented by the spring $k_{\rm out}$. The design framework involves three steps: (a) Topology optimization; (b) Shape generation; (c) Shape optimization. In this section, these three phases are presented.
+%
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.4\textwidth]{Fig1}
+    \caption{Compliant mechanism design problem.} 
+    \label{fig:cmdesignprb}
+\end{figure}
+%
+\subsection{Topology optimization}
+Topology optimization distributes material in a fixed design domain to meet the design criteria. A density based approach for topology optimization is employed in this work. In the density based approach the design domain is discretized into finite elements, and each element is associated with a relative density varying from 0 (represents void) to 1 (represents solid). In our implementation we use the modified SIMP approach \citep{sigmund2007morphology}.\\
+The problem definition for topology optimization of the compliant mechanism is given as:
+
+\begin{equation}
+    \begin{aligned}
+        \min_\rho \quad &  \cF_{\rm cm}:= - \int_{\Gamma_{\rm out}}\Displacement\of{\rho} \cdot \bL {\rm\ dA}& \\
+        \text{st.} \quad & \cG_{\rm vol}:= \int_{\Omega} \rho(\bx) {\rm dV} - \overline{V} \leq 0 & \\
+        \quad & 0 \leq \rho_e \leq 1 & e = 1, \dots ,N_e,
+    \end{aligned}
+    \label{eq:cmtopoprb}
+\end{equation}
+here, $\rho$ is the variable pseudo density (design variable), $\Displacement$is the displacement field obtained by solving the linear elastic boundary value problem, $\bL$ is a unit vector, $\overline{V}$ is the restriction on the allowed volume of the material, $\rho_e$ is the density corresponding to the $e^\text{th}$ finite element and $N_e$ is the number of finite elements (design variables).\\
+The problem in Eq. \ref{eq:cmtopoprb} is solved using the optimality criteria optimization algorithm, as outlined in \cite{bendsoe2013topology}. Further, to have a minimum feature size and to avoid mesh-dependency, we perform sensitivity filtering as explained in \cite{sigmund200199}.
+%
+\subsection{Shape generation}
+\label{subsec:shapegen}
+After topology optimization the boundary of the optimized configuration has to be extracted. The results of the topology optimization are in a pixilated form. To obtain a geometry from the pixilated result of topology optimization we use the alpha shape generation algorithm \citep{akkiraju1995alpha}. In our implementation we resort to the alpha shape generation implementation from the CGAL library \citep{cgal:eb-21b,cgal:d-as2-21b}.\\
+A typical pixilated configuration after the topology optimization is shown in Fig. \ref{fig:densdist}. To generate a shape around the solid cells we first need to extract the centers of all the cells above a certain density threshold as shown in Fig. \ref{fig:denspoints}. Next we generate an alpha shape enclosing these points as seen in Fig. \ref{fig:alphashape}. As we can see, the obtained shape is not smooth. It has jagged edges due the pixilated nature of the topology optimization results. At this point we compute the nodal averaging vector, which for each node, contains a displacement information necessary to reach an average position of their respective adjacent nodes. We then move the shape by a step length of 0.5 along these nodal averaging vector to obtain a smooth surface as shown in Fig. \ref{fig:nodalaverage}.
+\begin{figure*}[h]
+    \centering
+    \subfloat[][Density distribution]{		
+        \includegraphics[width=84mm]{Fig2}{}
+        \label{fig:densdist}
+    }
+    \subfloat[][Points for alpha shape generation]{
+        \includegraphics[width=75mm]{Fig3}{}
+        \label{fig:denspoints}
+    }
+    
+    \subfloat[][Alpha shape]{
+        \includegraphics[width=84mm]{Fig4}{}
+        \label{fig:alphashape}
+    }
+    \subfloat[][Shape after nodal averaging]{		
+        \includegraphics[width=84mm]{Fig5}{}
+        \label{fig:nodalaverage}
+    }
+    \caption{Steps involved in shape generation: (a) Density distribution after topology optimization (b) Centers of solid cells for alpha shape generation (c) Alpha shape enclosing the given points (d) Alpha shape after smoothing by nodal averaging.} 
+    \label{fig:cantilever5filt}
+\end{figure*}\\
+%
+\subsection{Shape Optimization}
+\label{subsec:shapeopt}
+We incorporate the shape optimization method using an embedding domain (EDD) technique, introduced by \cite{riehl2017structural}. In this approach, the physical domain boundary represents the variable shape. The shape is discretized into segments. The nodes of these segments are the design variables for the shape optimization. \\
+%
+In the EDD method the variable shape of the structure is embedded within a uniform finite element background mesh, which is then used for the solution of the physical state problem. An adaptive mesh refinement based boundary tracking procedure is adopted to accurately represent the structure. After the boundary tracking the cells are categorized as interior, exterior and boundary cells based on their relative position with respect to the physical domain boundary. Further, while solving the BVP, the exterior cells are excluded from the computation. The interior cells are treated as traditional finite element cells. For the boundary cells we use a Gauss point oversampling integration rule, where each Gauss point is checked whether it is inside or outside the shape. If it is inside the shape, it has a standard contribution to the system matrix. If the point is outside, only a weak contribution is added to the system. The Dirichlet boundary conditions are imposed by a penalty function. The Neumann boundary conditions are imposed by performing line integration over the shape. A detailed explanation and implementation aspects of EDD are presented in \cite{riehl2017structural} and \cite{stankiewicz2021coupled}.\\
+%
+\subsection{Shape optimization strategy}
+Based on the fact that a local stress constraint is introduced to the design problem of compliant mechanisms, a large number of constraints must be considered in the optimization problem. To deal with it we employ the Augmented Lagrangian formulation \citep{emmendoerfer2014level,da2017stress,de2018influence}. To illustrate the Augmented Lagrangian formulation, consider a generic shape optimization problem:
+\begin{equation}
+    \begin{aligned}
+        \min_\Gamma \quad &  f\of{\Gamma} & \\
+        \text{st.} \quad & g_{\rm i}\of{\Gamma} \leq 0 & i = 1,\dots ,N_g\\
+        \quad & g_{\rm vol}:= \int_{\Omega} {\rm dV} - \overline{V} \leq 0 & 
+    \end{aligned}
+    \label{eq:genshapeprb}
+\end{equation}
+where $f\of{\Gamma}$ is the objective function, $g_i\of{\Gamma}$ is the $i^\text{th}$ inequality constraint, $N_g$ is the number of inequality constraints.\\
+The Augmented Lagrangian subproblem for the optimization problem in Eq. \ref{eq:genshapeprb} is defined as:
+\begin{equation}
+    \begin{aligned}
+        \min_\Gamma \quad &  \cL\of{\Gamma, \bmu, r} = f\of{\Gamma} + \frac{r}{2} \left\{ \sum_{i=1}^{N_g} \left\langle \frac{\mu_i}{r} + g_i\(\Gamma \) \right\rangle^2 \right\} \\
+        \text{st.} \quad & g_{\rm vol} \leq 0 
+    \end{aligned}
+    \label{eq:alshapeprb}
+\end{equation}
+where, $\mu_i$ are the Lagrange multipliers associated with the $g_i$ inequality constraint, $r$ is a penalty parameter and the Macaulay brackets operator, $\left\langle \star \right\rangle$ is defined as $max(\star, 0)$.\\
+After solving the $j^{\text{th}}$ subproblem the Lagrange multipliers $\mu_i$ and the penalty $r$ are updated according to,
+\begin{equation}
+    \mu_i^{j+1} = \left\langle \mu_i^j + r^j g_i\of{\Gamma},0 \right\rangle
+    \label{eq:muupdate}
+\end{equation}
+\begin{equation}
+    r^{j+1} = \gamma r^j \ , \ \gamma > 1. 
+    \label{eq:rupdate}
+\end{equation} \\
+%
+The shape sensitivity of the augmented Lagrangian, $\cL$ is obtained on the continuum level and transformed into boundary integral form \citep{choi2004structural}. To avoid jagged boundaries and mesh dependency we have adapted the traction method by \cite{azegami2006smoothing}. We use the traction method adapted for the embedded
+body \citep{stankiewicz2021coupled} and geometric smoothing. Finally, to represent the shape accurately, we use the adaptive shape refinement strategy proposed by \cite{stankiewicz2021coupled}. The adaptive shape refinement increases the design space of shape optimization and helps to capture fine scale details of the geometry.\\
+%
+\subsubsection{Shape update by Optimality Criteria Method }
+The sub-problem in Eq. \ref{eq:alshapeprb} is solved using the Optimality Criteria Method (OCM). For the fundamentals of the OCM one can refer to \cite{rozvany1992shape,rozvany2012structural}. Here we present a brief description of our adaptation for shape optimization. We start with defining the Lagrange function for the optimization sub-problem in Eq. \ref{eq:alshapeprb}.
+\begin{equation}
+    \!\min_\Omega \quad L = \cL\of{\Gamma, \bmu, r} + \lambda g_{\rm vol}
+\end{equation}
+where $\lambda$ is the Lagrange multiplier for the volume constraint. The optimality condition with respect to variations of the domain are:
+\begin{equation}
+    \frac{\partial L}{\partial \Gamma} = \frac{\partial \cL}{\partial \Gamma} + \lambda \frac{\partial g_{\rm vol}}{\partial \Gamma} = 0 \qquad \text{Stationary condition}
+    \label{eq:shapestatcond}
+\end{equation}
+\begin{equation}
+    g_{\rm vol} \geq 0 \qquad \text{Primal Feasibility condition}
+    \label{eq:shapeprifeascond}
+\end{equation}
+\begin{equation}
+    \lambda g_{\rm vol} = 0 \qquad \text{Complementary condition}
+    \label{eq:shapeswitchcond}
+\end{equation}
+\begin{equation}
+    \lambda \geq 0 \qquad \text{Dual Feasibility condition}
+    \label{eq:shapesduafeascond}
+\end{equation}
+The update scheme is formulated such that the above conditions are satisfied. The design variables, i.e. vertices $\bx$ on the boundary, are updated along the descent direction of the Lagrange function, i.e. Eq. \ref{eq:shapestatcond}. To have a stable smooth design update a move limit on the design update is introduced through the traction method. This controls how much a vertex is allowed to update in each step. The move limit is introduced as a constraint in the traction method, refer to the appendix section \ref{sec:tractionmovelimit} for detail. \\
+However, $\lambda$ is still unknown in Eq. \ref{eq:shapestatcond}. Hence, the value of $\lambda$ is computed using Eqs. \ref{eq:shapeprifeascond} and \ref{eq:shapeswitchcond}. Using these two conditions a line search is performed along the search direction provided by Eq. \ref{eq:shapestatcond}. The update scheme is summarized in Algorithm \ref{alg:linesearch}. To perform the line search, the BVP is not solved and the gradients are not computed again, which is a major advantage of this method.
+\begin{algorithm}
+    \caption{Bisection line search to update the lambda value in optimality criteria method. }
+    \begin{algorithmic}[1]
+        \State \textbf{Data}: $\lambda_l=0,\ \lambda_u=1e9,\ s=0.01,\ \bx_0$
+        \While{$\frac{\lambda_u - \lambda_l}{\lambda_u + \lambda_l} \geq 1e^{-4} $}
+        \State $\lambda_m = \frac{\lambda_l + \lambda_u }{2}$
+        \State $\bnu = - s \[\Grad F\of{\bx} + \lambda_m \Grad G\of{\bx}\] $
+        \State $\bx^{k+1} = \bx^k + \bnu$
+        \If {$G\of{\bx^{k+1}} \geq 0$}
+        \State $\lambda_l = \lambda_m$;
+        \Else
+        \State $\lambda_u = \lambda_m$;
+        \EndIf
+        \EndWhile
+        \State \textbf{Return}: $\bx$ 
+    \end{algorithmic}
+    \label{alg:linesearch}
+\end{algorithm} \\ 
+%
+\subsection{Compliant mechanism with local stress constraint}
+\subsubsection{Stress evaluation on the boundary}
+To impose the local stress constraints on the vertices of the shape boundary, we have to evaluate the stress values at these vertices. Due to EDD solution of the BVP, the stress values should not be interpolated from the shape function of the BVP. This is, because the accuracy of interpolation depends on the relative position of the boundary cell with respect to the shape. To illustrate the dependency consider two scenarios presented in Fig. \ref{subfig:badcell}, \ref{subfig:goodcell}. In first case,  the cell is only partially inside the shape, as shown in Fig. \ref{subfig:badcell}. The solution field in this cell will have larger error due to its weak stiffness according to the EDD method. Hence, if we evaluate the stress based on shape function interpolation the stress values will not be accurate. Whereas, in the second case, where a large area of the cell is within the shape as shown in Fig. \ref{subfig:goodcell}, the evaluation of the stress based on shape function interpolation will have better, but still not satisfactory accuracy.\\
+A robust way to evaluate the stress on the shape is to use the $L_2$ projection \citep{zienkiewicz1987simple} of the stresses on the shape. The right hand side of the projection system is formed by considering the contribution of all the domain cells cut by the shape segments. As illustrated in Fig. \ref{subfig:lineinter}, each shape segment is further split into subsegments cut by the edges of domain cells. The nodes of the subsegments are indicated by squares in Fig. \ref{subfig:lineinter}). On each of these segments two Gauss points are considered and stress values are evaluated by shape function interpolation. The contributions are assembled at the respective vertices of the shape segments. The stress values form the $L_2$ projection are then used to impose the local stress constraints on the boundary.
+\begin{figure}[h!]
+    \centering
+    \begin{tabular}{cc}
+        \adjustbox{valign=b}{
+            \begin{tabular}{@{}c@{}}
+                \subfloat[Case with large error in stress evaluation by shape function interpolation \label{subfig:badcell}]{%
+                    \includegraphics[width=.4\linewidth]{Fig6}} \\
+                \subfloat[Case with small error in stress evaluation by shape function interpolation \label{subfig:goodcell}]{%
+                    \includegraphics[width=.4\linewidth]{Fig7}}
+            \end{tabular}
+        }
+        &
+        \adjustbox{valign=b}{\subfloat[Boundary integration scheme for $L_2$ projection of stress. \label{subfig:lineinter}]{%
+                \includegraphics[width=.5\linewidth]{Fig8}}}
+    \end{tabular}
+    \caption{Stress evaluation on the boundary.}\label{fig:stresssmothing}
+\end{figure}
+%
+\subsubsection{Local stress constraint design problem}
+We are now ready to address compliant mechanisms with local stress constraints on the boundary, which are defined as:
+\begin{equation}
+    \begin{aligned}
+        \min_\Gamma \quad &  \cF_{cm}:= - \int_{\Gamma_{\rm out}} \Displacement \cdot \bL {\rm\ dA} &\\
+        \text{st.} \quad & \cG_{\sigma_{p}}:=\frac{\left[\sigma_{\rm VM} \right]_p}{\sigma_a} - 1 \leq 0 & p = 1,\dots ,N_p\\
+        \quad & \cG_{\rm vol}:= \int_{\Omega} {\rm dV} - \overline{V} \leq 0 &
+    \end{aligned}
+    \label{eq:cmlshapeprb}
+\end{equation}
+here, $\left[\sigma_{\rm VM} \right]_p$ is the von Mises stress at the $p^\text{th}$ design node, $\sigma_a$ is the prescribed allowable stress and $N_p$ is the number of points.\\
+The Augmented Lagrangian functional of the problem in Eq.~\ref{eq:cmlshapeprb} without the volume constraint is 
+\begin{equation}
+    \cL = \cF_{\rm cm} + \frac{r}{2}\left\{ \sum_{p=1}^{N_p} \left\langle \frac{\mu_p}{r} + \cG_{\sigma_{p}} \right\rangle^2 \right\}
+    \label{eq:alcmlshapeprb}
+\end{equation}
+The computation of the sensitivity of the above expression is presented in the appendix in section \ref{sec:shapesensalcml}.
+%
+\subsection{Compliant mechanism with global stress constraint}
+The compliant mechanism design problem with global P-norm stress constraint in the domain can be defined as:
+\begin{equation}
+    \begin{aligned}
+        \min_\Omega \quad & \cF_{\rm cm}:= - \int_{\Gamma_{\rm out}} \Displacement \cdot \bL {\rm\ dA}  \\
+        \text{st.} \quad & \cG_{\sigma_{||P||}}:=\left[ \frac{1}{\int_{\Omega} {\rm dV}} \ \int_{\Omega} \left[\frac{\sigma_{\rm VM}}{\sigma_{a}}\right]^p {\rm dV} \right]^{\frac{1}{p}} \leq 0 \\
+        \quad & \cG_{vol}:= \int_{\Omega} {\rm dV} - \overline{V} \leq 0 
+    \end{aligned}
+    \label{eq:cmgshapeprb}
+\end{equation}
+As before we define the Augmented Lagrangian formulation of the problem in Eq.\ref{eq:cmgshapeprb} without the volume constraint, 
+\begin{equation}
+    \cL = \cF_{cm} + \frac{r}{2}\left\{ \left\langle \frac{\mu}{r} + \cG_{\sigma_{||P||}} \right\rangle^2 \right\}
+    \label{eq:alcmgshapeprb}
+\end{equation}
+The computation of the sensitivity expression is presented in the appendix in section \ref{sec:shapesensalcmg}.
+%
+%
+\subsection{\hl{Summary of the novelties of the method}}
+\hl{
+    We have presented all the components involved in a sequential topology and shape optimization of a compliant mechanism with stress constraints. The novelty of this framework is a sequential approach to exploit the best features of both topology and shape optimization to obtain the final optimized design. Topology optimization is used to obtain an initial design. The alpha shape generation method is then utilized to obtain the boundary of the geometry. Finally, shape optimization using the embedding domain method is employed to fine-tune the design.\\
+    To impose the stress constraints in shape optimization, the stresses must be evaluated on the boundary. We have presented a novel procedure to evaluate the stresses on the boundary while using an embedded domain method. To handle a large number of stress constraints in shape optimization, an augmented Lagrange sub-problem is defined.\\
+    A novel adaptation of OCM to shape optimization is presented to solve the sub-problem. Traditionally, OCM is not suitable for shape optimization since it requires the volume constraint to be satisfied. In most traditional shape optimization problems, we start with an initial configuration such that the volume constraint is not satisfied and hence OCM was unsuitable. However, in our framework, the topology optimization generates an initial design with volume constraint satisfied. This enables us to adapt the simple and efficient OCM to shape optimization.\\
+}
+%
+\subsection{\hl{A note on implementation}}
+\hl{
+    Our program is built on the open-source finite element library deal.II, v. 9.2 \citep{arndt2020deal}. We have implemented topology optimization based on \citet{sigmund200199,sigmund2007morphology}. At the end of topology optimization, a point cloud of all the solid cells is extracted. This point cloud is the input for the alpha shape generation algorithm. We use the alpha shape generation algorithm implementation from the CGAL library \citep{cgal:eb-21b,cgal:d-as2-21b}, which is integrated into our code. The result of the alpha shape generation is a co-dimensional mesh (surface), that will be an input for shape optimization. The shape optimization using the embedding domain method is based on}  \citet{riehl2017structural,stankiewicz2021coupled} \hl{ and it is implemented using deal.II in the same code. All the above-mentioned steps require a tailor-made implementation in our code.
+}
+%
+\section{Results}
+\label{sec:results}
+We present numerical investigations performed for two benchmark examples \citep{de2015stress,da2019topology}: (a) A force inverter mechanism; see Fig. \ref{fig:fipbs}. (b) A gripper mechanism; see Fig. \ref{fig:grippbs}. In both examples we start with topology optimization to maximize the displacement at the output port. Starting from the configuration obtained from topology optimization we subsequently perform shape optimization with stress constraints. The shape optimization is performed for different values of allowable stresses and the results are presented. \\
+The following input parameters are used throughout the result section: $L=100$ in Fig.~\ref{fig:fipbs} and Fig.~\ref{fig:grippbs}, Young\textquotesingle s Modulus $E=1$, Poisson\textquotesingle s ratio of $\nu=0.3$, applied load of $f_{in} = 1$, and input stiffness of $k_{in} = 1$. The output spring stiffness is considered as: (a) $k_{out} = 0.001$, for the inverter problem; and (b) $k_{out} = 0.005$, for the gripper problem. Both mechanism have a volume constraint of $\overline{V}=0.25 V_0$.
+%
+\subsection{Force Inverter}
+The first example is a force inverter. In this mechanism the output port is expected to move in the opposite direction to the force at the input port. The problem setup is shown in Fig. \ref{fig:fipbs}. For topology optimization we have used a mesh of $100\times50$ elements and a filter radius of $3.2$ to design the compliant mechanism. In the present sequential approach we can use a coarse mesh in the topology optimization phase, as it is used to only obtain a configuration of the mechanism. Further, we terminate the topology optimization once the percent of grey cells falls below $10\%$.
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.45\textwidth]{Fig9}
+    \caption{Force inverter problem setup} 
+    \label{fig:fipbs}
+\end{figure}
+%
+\subsubsection{Topology Optimization}
+The configuration of the mechanism after the topology optimization is shown in Fig.  \ref{fig:fitopo}. To generate the boundary of the optimized configuration the alpha shape generation algorithm is invoked. The alpha value in the alpha shape generation is set to the dimension of the element used in topology optimization. The generated shape is shown in figure Fig. \ref{fig:fishapegen}.
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.45\textwidth]{Fig10}
+    \caption{Topology optimization result for force inverter mechanism.} 
+    \label{fig:fitopo}
+\end{figure}
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.45\textwidth]{Fig11}
+    \caption{Shape generation of force inverter from the result of topology optimization in Fig. \ref{fig:fitopo}.} 
+    \label{fig:fishapegen}
+\end{figure}
+%
+\subsubsection{Local stress constraint}
+We performed shape optimization of the force inverter with local stress constraints on the vertices of the shape boundary. To evaluate the influence of the stress constraints three different allowable stresses were prescribed. The resulting geometry of the optimized structure for different allowable stresses is presented in Fig. \ref{fig:filocalshape}. It is observed that as the allowable stress increases the thickness of the hinge decreases. Further, it is evident from the plot in, Fig. \ref{fig:filocobj}, that there is an inverse relation between output displacements and allowable von Mises stresses.\\
+\begin{figure*}[h!]
+    \centering
+    \subfloat[][$\sigma_{a}=0.04$]{
+        \includegraphics[width=60mm]{Fig12}{}
+        \label{fig:filocalshape03}
+    }
+    \subfloat[][$\sigma_{a}=0.05$]{
+        \includegraphics[width=60mm]{Fig13}{}
+        \label{fig:filocalshape04}
+    }
+    \subfloat[][$\sigma_{a}=0.06$]{		
+        \includegraphics[width=60mm]{Fig14}{}
+        \label{fig:filocalshape05}
+    }
+    \caption{Optimized shape of force inverter with local stress constraints on the boundary. (a) Optimized for an allowable stress of 0.04 (b) Optimized for an allowable stress of 0.05 (c) Optimized for an allowable stress of 0.06.} 
+    \label{fig:filocalshape}
+\end{figure*}
+%
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.45\textwidth]{Fig15}
+    \caption{Evolution of compliant mechanism objective of force inverter when subjected to local stress constraint. The three lines correspond to different values of prescribed allowable stresses. } 
+    \label{fig:filocobj}
+\end{figure}
+%
+In Fig. \ref{fig:shapevertexdist}, the distribution of the shape vertices can be seen. We can clearly see the concentrated distribution of nodes at the regions of high curvature of the shape. The use of the adaptive shape refinement scheme allows us to represent the shape precisely.\\
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.45\textwidth]{Fig16}
+    \caption{Distribution of shape vertices in the optimized design} 
+    \label{fig:shapevertexdist}
+\end{figure}
+Finally, the distribution of stresses in the structure is shown in Fig. \ref{fig:filocalstress}. A homogeneous distribution of stresses is observed and they are within the allowable limits.
+\begin{figure*}[h!]
+    \centering
+    \subfloat[][$\sigma_{a}=0.04$]{
+        \includegraphics[width=60mm]{Fig17}{}
+        \label{fig:filocalstress03}
+    }
+    \subfloat[][$\sigma_{a}=0.05$]{
+        \includegraphics[width=60mm]{Fig18}{}
+        \label{fig:filocalstress04}
+    }
+    \subfloat[][$\sigma_{a}=0.06$]{		
+        \includegraphics[width=60mm]{Fig19}{}
+        \label{fig:filocalstress05}
+    }
+    \caption{Stress distribution in force inverter subjected to local stress constraint} 
+    \label{fig:filocalstress}
+\end{figure*}\\
+%
+\subsubsection{Global P-norm stress constraint}
+We have performed shape optimization of the force inverter with a global P-norm stress constraint in the domain. In the present example $P=15$ is chosen. Similar to the local stress constraint case, to evaluate the influence of the stress constraint, three different allowable stresses are prescribed. The resulting geometry of the optimized structure for different allowable stress is shown in Fig. \ref{fig:figlobalshape}. Analogous to the local stress constrained structure, it is observed that as the allowable stress increases the thickness of the hinge decreases. Additionally, it is evident from the plot in, Fig. \ref{fig:figlbobj}, that as the stress constraint is relaxed the objective is further minimized.\\
+\begin{figure*}[h!]
+    \centering
+    \subfloat[][$\sigma_{a}=0.04$]{
+        \includegraphics[width=60mm]{Fig20}{}
+        \label{fig:figlobalshape03}
+    }
+    \subfloat[][$\sigma_{a}=0.05$]{
+        \includegraphics[width=60mm]{Fig21}{}
+        \label{fig:figlobalshape04}
+    }
+    \subfloat[][$\sigma_{a}=0.06$]{		
+        \includegraphics[width=60mm]{Fig22}{}
+        \label{fig:figlobalshape05}
+    }
+    \caption{Optimized shape of force inverter with global stress constraints in the domain} 
+    \label{fig:figlobalshape}
+\end{figure*}
+%
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.45\textwidth]{Fig23}
+    \caption{Evolution of compliant mechanism objective of force inverter when subjected to global stress constraint } 
+    \label{fig:figlbobj}
+\end{figure}
+In Fig. \ref{fig:shapecompare} the comparison of the shape designed with different allowable stresses is depicted. Here, it can be noticed, that the higher the allowable stress, the farther the hinge is moving diagonally away from the input force. Here the shape optimization is not just modifying the thickness of the hinges but also moving the location of the hinge to achieve the desired performance.\\
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.45\textwidth]{Fig24}
+    \caption{Comparison of design evolved for different allowable stress values with global stress constraint.} 
+    \label{fig:shapecompare}
+\end{figure}
+%
+Finally, the distribution of stress in the structure is shown in Fig. \ref{fig:figlobalstress}. It is evident that the stress are within the allowable limits.\\
+\begin{figure*}[h!]
+    \centering
+    \subfloat[][$\sigma_{a}=0.04$]{
+        \includegraphics[width=60mm]{Fig25}{}
+        \label{fig:figlobalstress03}
+    }
+    \subfloat[][$\sigma_{a}=0.05$]{
+        \includegraphics[width=60mm]{Fig26}{}
+        \label{fig:figlobalstress04}
+    }
+    \subfloat[][$\sigma_{a}=0.06$]{		
+        \includegraphics[width=60mm]{Fig27}{}
+        \label{fig:figlobalstress05}
+    }
+    \caption{Stress distribution in force inverter subjected to global stress constraint.} 
+    \label{fig:figlobalstress}
+\end{figure*}\\
+%
+At this point we compare the performance of local stress constraints vs a global stress constraint. A summary of the comparison is presented in Table \ref{tab:filocalvglobal}. It can be observed that the mechanisms with global stress constraints have slightly higher stresses when compared to the mechanisms with local stress constraints. In both cases it is clear that as the allowable stresses increase the performance of the structure is better.
+\begin{table*}[h!]
+    \centering
+    \begin{tabular}{|p{0.10\textwidth}|p{0.12\textwidth}|p{0.10\textwidth}|p{0.10\textwidth}|p{0.10\textwidth}|}
+        \hline 
+        Allowable stress $\displaystyle \sigma _{a}$ & Type of stress constraint & Max $\displaystyle \sigma _{vm}$ & Objective $\cF_{cm}$ & \% decrease in objective \\
+        \hline 
+        0.04 & local & 0.039 & -4.55837 & 4.01\% \\
+        \hline 
+        0.04 & global & 0.041 & -4.81201 & 9.75\% \\
+        \hhline{|=|=|=|=|=|} 
+        0.05 & local & 0.049 & -4.85689 & 10.82\% \\
+        \hline 
+        0.05 & global & 0.0508 & -5.00293 & 14.15\% \\
+        \hhline{|=|=|=|=|=|} 
+        0.06 & local & 0.058 & -5.13533 & 17.17\% \\
+        \hline 
+        0.06 & global & 0.07 & -5.11002 & 16.6\% \\
+        \hline
+    \end{tabular}
+    \caption{Comparison summary of force inverter mechanism}
+    \label{tab:filocalvglobal}
+\end{table*}
+%
+%
+\subsection{Gripper}
+The second example is a gripper mechanism. The intent of this mechanism is to transform an input force in horizontal direction to an output force in vertical direction. The problem setup is shown in Fig. \ref{fig:grippbs}. We use a mesh of $100\times50$ elements and the filter radius of $3.2$ to design the gripper mechanism. We terminate the topology optimization once the percent of grey cells falls below $10\%$.
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.45\textwidth]{Fig28}
+    \caption{Gripper problem setup} 
+    \label{fig:grippbs}
+\end{figure}
+%
+\subsubsection{Topology Optimization}
+The configuration of the gripper after the topology optimization phase is depicted in Fig.  \ref{fig:griptopo}. The alpha shape generation algorithm is then invoked to generate the shape of the gripper. The generated shape is shown in Fig. \ref{fig:gripshapegen}.
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.45\textwidth]{Fig29}
+    \caption{Topology optimization result for gripper mechanism.} 
+    \label{fig:griptopo}
+\end{figure}
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.45\textwidth]{Fig30}
+    \caption{Shape generation of gripper mechanism from the result of topology optimization in Fig. \ref{fig:griptopo}.} 
+    \label{fig:gripshapegen}
+\end{figure}
+%
+\subsubsection{Local stress constraint}
+Similar to the previous example, we now perform shape optimization of the gripper with local stress constraint on the boundary nodes. To study the influence of the stress constraint three different allowable stresses are prescribed. The geometry of the optimized structure for different allowable stress is shown in Fig. \ref{fig:griplocalshape}. The inverse relation on the hinge thickness and the value of allowable stress can be observed in the figure. Also in the plot in Fig. \ref{fig:griplocobj}, a compromise can be observed in the prescribed allowable stress and the objective.\\
+\begin{figure*}[h!]
+    \centering
+    \subfloat[][$\sigma_{a}=0.03$]{
+        \includegraphics[width=60mm]{Fig31}{}
+        \label{fig:griplocalshape03}
+    }
+    \subfloat[][$\sigma_{a}=0.04$]{
+        \includegraphics[width=60mm]{Fig32}{}
+        \label{fig:griplocalshape04}
+    }
+    \subfloat[][$\sigma_{a}=0.05$]{		
+        \includegraphics[width=60mm]{Fig33}{}
+        \label{fig:griplocalshape05}
+    }
+    \caption{Optimized shape of gripper with local stress constraints on the boundary} 
+    \label{fig:griplocalshape}
+\end{figure*}
+%
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.45\textwidth]{Fig34}
+    \caption{Evolution of compliant mechanism objective of gripper when subjected to local stress constraint } 
+    \label{fig:griplocobj}
+\end{figure}
+%
+The stress distribution in the gripper is shown in Fig. \ref{fig:griplocalstress}. An even distribution of stress is observed and the stresses in the structure are within the allowable limits.
+\begin{figure*}[h!]
+    \centering
+    \subfloat[][$\sigma_{a}=0.03$]{
+        \includegraphics[width=60mm]{Fig35}{}
+        \label{fig:griplocalstress03}
+    }
+    \subfloat[][$\sigma_{a}=0.04$]{
+        \includegraphics[width=60mm]{Fig36}{}
+        \label{fig:griplocalstress04}
+    }
+    \subfloat[][$\sigma_{a}=0.05$]{		
+        \includegraphics[width=60mm]{Fig37}{}
+        \label{fig:griplocalstress05}
+    }
+    \caption{Stress distribution in gripper optimized subjected to local stress constraint} 
+    \label{fig:griplocalstress}
+\end{figure*}\\
+%
+\subsubsection{Global P-norm stress constraint}
+At this point shape optimization of the gripper with a global P-norm stress constraint in the domain is performed. In the present example $P=15$ is chosen. Similar to the local stress constraint case, we prescribe three different allowable stresses to evaluate the influence of the stress constraint. The optimized structure for different allowable stress is captured in Fig. \ref{fig:gripglobalshape}. Further, it is evident from the plot in Fig. \ref{fig:figlbobj}, that as the stress constraint is relaxed the objective is further minimized.\\
+\begin{figure*}[h!]
+    \centering
+    \subfloat[][$\sigma_{a}=0.03$]{
+        \includegraphics[width=60mm]{Fig38}{}
+        \label{fig:gripglobalshape03}
+    }
+    \subfloat[][$\sigma_{a}=0.04$]{
+        \includegraphics[width=60mm]{Fig39}{}
+        \label{fig:gripglobalshape04}
+    }
+    \subfloat[][$\sigma_{a}=0.05$]{		
+        \includegraphics[width=60mm]{Fig40}{}
+        \label{fig:gripglobalshape05}
+    }
+    \caption{Optimized shape of gripper with global stress constraints in the domain} 
+    \label{fig:gripglobalshape}
+\end{figure*}
+%
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.45\textwidth]{Fig41}
+    \caption{Evolution of compliant mechanism objective of gripper when subjected to global stress constraint } 
+    \label{fig:gripglbobj}
+\end{figure}
+%
+Finally, a comparison of the performance of local stress constraints vs a global stress constraint is performed and a summary is presented in Table \ref{tab:griplocalvglobal}. In this case it can be observed that the mechanisms with global stress constraints have violated the allowable stress by a significant margin.
+\begin{table*}[h!]
+    \centering
+    \begin{tabular}{|p{0.10\textwidth}|p{0.12\textwidth}|p{0.10\textwidth}|p{0.10\textwidth}|p{0.10\textwidth}|}
+        \hline 
+        Allowable stress $\displaystyle \sigma _{a}$ & Type of stress constraint & Max $\displaystyle \sigma _{vm}$ & Objective $\cF_{cm}$ & \% decrease in objective \\
+        \hline 
+        0.03 & local & 0.0355 & -1.31042 & 8.61\% \\
+        \hline 
+        0.03 & global & 0.046 & -1.37096 & 13.63\% \\
+        \hhline{|=|=|=|=|=|}
+        0.04 & local & 0.0421 & -1.3264 & 9.9\% \\
+        \hline 
+        0.04 & global & 0.076 & -1.37096 & 13.63\% \\
+        \hhline{|=|=|=|=|=|} 
+        0.05 & local & 0.062 & -1.33886 & 10.97\% \\
+        \hline 
+        0.05 & global & 0.08 & -1.38972 & 15.15\% \\
+        \hline
+    \end{tabular}
+    \caption{Comparison summary of gripper mechanism}
+    \label{tab:griplocalvglobal}
+\end{table*}
+%
+\section{Conclusions and outlook}
+\label{sec:conclusions}
+%
+A sequential topology and shape optimization framework is developed to design compliant mechanisms. Topology optimization is robust in generating an optimal configuration, however does not give an exact geometry of the structure. Shape optimization proves to be effective at fine tuning the design and giving the exact geometry of the structure, however it is not robust enough to generate optimal configurations. In our approach we incorporate these methods to get the best of both worlds. We start with topology optimization to generate the configuration and continue with shape optimization to generate fine scale detailing and obtain the exact geometry. In the process we developed a novel optimality criteria based design update for shape optimization with volume constraint. Further, the use of an adaptive shape refinement strategy in shape optimization helps us expand the design domain and capture the fine scale detail of the geometry.\\ 
+%
+Finally, we presented two benchmark examples of compliant mechanisms. In these examples we designed mechanisms to maximize the displacement at the output port with a restriction of the material use and stress constraints. The stress constraints were imposed using two strategies: (a) local stress constraints on the vertices of the shape boundary; (b) a global stress constraint in the domain. These examples demonstrated the impact of stress constraints and how the hinge formation can be avoided in the design of compliant mechanisms. Through these examples the effectiveness of the proposed framework is shown. \\
+%
+The methodology presented in this work is restricted to linear elasticity. Problems like the displacement inverter might require consideration of large displacements, i.e. geometric nonlinearity. Moreover, the availability of exact boundary representation in the shape optimization step offers great potential for development of geometric or manufacturing constraints, which are otherwise difficult to implement in topology optimization, e.g. curvature radius constraints for milling. \\
+%
+\hl{The presented framework can in principle be extended to three dimensions. Topology optimization is well established in three dimensions, and its major drawback is its computational cost. In our framework fine geometrical details are captured by shape optimization, thus a coarser grid for topology optimization can be employed. Moreover, shape generation by the alpha shape generation algorithm is in principle available for generating bounding surfaces of a three-dimensional given point cloud. Alternatively, there are also advanced tools in computer graphics to generate surfaces given a point cloud from topology optimization. However, shape optimization using the embedding domain method in three dimensions is most challenging. Therein the major obstacles are the mesh tracking and sub-triangulation of faces intersecting with embedding cells, which come with a high computational cost. Taking together, the implementation in three dimensions is in principle feasible but requires further investigation.}
+%
+\appendix
+\addcontentsline{toc}{section}{Appendices}
+\renewcommand{\theequation}{\thesection.\arabic{equation}}
+\section*{Appendix}
+%
+\section{Continuum approach to shape sensitivity}\label{sec:shapesens}
+%
+Shape sensitivity analysis using the continuum approach is performed based on \citet{choi2004structural}. The material derivative concept is applied, which is not explained her, but interested readers can refer to \citet{arora1993exposition, choi2004structural}. We first get the sensitivity expression for a general response functional based on the presentation in \cite{stankiewicz2021coupled}. Consider a general response functional 
+\begin{equation}
+    \cF = \int_{\Omega} G {\rm dV} + \int_{\Gamma^N} g {\rm dA}
+    \label{eq:genrespfunc}
+\end{equation}
+We apply the adjoint method and augment the above functional by a weak form of equilibrium equation. The variation of the state field in the weak form is replaced by the adjoint variable:
+\begin{equation}
+    \cL = \cF + \cW^a = \int_{\Omega} \bar{G} {\rm dV} + \int_{\Gamma^N} \bar{g} {\rm dA}
+    \label{eq:lagadjresp}
+\end{equation}
+where,
+\begin{equation}
+    \begin{aligned}
+        \cW^a = &-\int_{\Omega} \Stress:\Strain^a {\rm dV} + \int_{\Omega} \BodyForce \cdot \Displacement^a {\rm dV}\\ 
+        &+\int_{\Gamma^N} \bar{\Traction} \cdot \Displacement^a {\rm dA}
+    \end{aligned}
+    \label{eq:adjweak}
+\end{equation}
+Using variational calculus it was proven that $\partial \cW^a = 0$ \citep{arora1992variational}. This leads to,
+\begin{equation}
+    \dot{\cF} = \dot{\cL} - \dot{\cW^a} = \dot{\cL}.
+\end{equation}
+We then apply the boundary integral method presented by \cite{arora1993exposition} to represent the material derivative of augmented functional,
+\begin{equation}
+    \begin{aligned}
+        \dot{\cF} =& \int_{\Omega} \bar{G}' {\rm dV} + \int_{\Gamma} \bar{G}\[\tensor{\theta} \cdot \tensor{n}\] {\rm dA} \\
+        &+ \int_{\Gamma^N} \bar{g}' {\rm dA} + \int_{\Gamma^N} \[\bar{g} \cdot \tensor{n} + \bar{g}H\]\[\tensor{\theta} \cdot \tensor{n}\] {\rm dA}.
+    \end{aligned}
+    \label{eq:parderFgen}
+\end{equation}
+The partial derivatives of the integrands $\bar{G}$, $\bar{g}$ and $\bar{h}$ are as follows:
+\begin{equation}
+    \begin{split}
+        \bar{G}' &= \partial_{\bs u}G \cdot \tensor{u}' - \tensor{\sigma}' : \tensor{\epsilon}^{\rm a} - \tensor{\sigma} : \[\tensor{\epsilon}^{a}\]' + \tensor{b} \cdot \[\tensor{u}^{\rm a}\]',\\
+        \bar{g}' &= \partial_{\bs u}g \cdot \tensor{u}' + \tensor{t} \cdot \[\bar{\tensor{u}}^{\rm a}\]'.
+    \end{split}
+    \label{eq:integrandscompliance}
+\end{equation}
+Introducing \ref{eq:genrespfunc} and \ref{eq:adjweak} into \ref{eq:parderFgen} and grouping of terms gives us,
+\begin{equation}
+    \begin{aligned}
+        \dot{\cF} =& \int_{\Gamma} \[G - \Stress:\Strain^a + \BodyForce \cdot \Displacement^a \] \[\tensor{\theta} \cdot \tensor{n}\] {\rm dA} \\
+        +& \int_{\Gamma^N} \left[ \grad \[ g + \bar{\tensor{t}} \cdot \tensor{u}^{\rm a} \] \cdot \tensor{n} + \[ g + \bar{\tensor{t}} \cdot \tensor{u}^{\rm a} \] H \right] \[ \vel \cdot \tensor{n} \] {\rm dA} \\
+        &+ \leftcurly  -\int_{\Omega} \tensor{\sigma} : \[\tensor{\epsilon}^{\rm a}\]' \dV + \int_{\Omega} \tensor{b} \cdot \[\tensor{u}^{\rm a}\]' \dV + \int_{\Gamma^N} \bar{\tensor{t}} \cdot \[\tensor{u}^{\rm a}\]' {\rm dA}  \rightcurly\\
+        %
+        &+ \leftcurly \int_{\Omega} \partial_{\bs u}G \cdot \tensor{u}' {\rm dV} - \int_{\Omega} \tensor{\sigma}' : \tensor{\epsilon}^{\rm a} {\rm dV} + \int_{\Gamma^N} \partial_{\bs u}g \cdot \tensor{u}' {\rm dA} \rightcurly.
+    \end{aligned}
+    \label{eq:fullexpgen}
+\end{equation}
+It is required that the variation of the augmented functional should vanish according to variational principle for design sensitivity analysis \citep{arora1992variational}. This means the expressions in the two curly braces should vanish. The expression in the first curly braces in Eq. \ref{eq:fullexpgen} represents the weak form of the equilibrium for the primary structure, with the explicit derivative of the adjoint state field $\[\Displacement^a\]'$ serving as the test function. So this term naturally vanishes. Further, the expressions in the second curly braces in Eq. \ref{eq:fullexpgen} is used to define the adjoint problem such that even this term vanishes. In the adjoint problem we utilize the symmetry of the Cauchy stress tensor and the major symmetry of the elasticity tensor in which $\Displacement'$ takes the role of admissible test function. Leading to the following definition of the adjoint problem,
+\begin{equation}
+    \cA\of{\Displacement^a, \Displacement'} = \int_{\Omega} \partial_{\bs u}G \cdot \tensor{u}' {\rm dV} - \int_{\Omega} \tensor{\sigma}^{\rm a} : \tensor{\epsilon}' {\rm dV} + \int_{\Gamma^N} \partial_{\bs u}g \cdot \tensor{u}' {\rm dA} = 0.
+    \label{eq:genadjoprb}
+\end{equation}
+With this the final sensitivity expression is,
+\begin{equation}
+    \begin{aligned}
+        \dot{\cF} =& \int_{\Gamma} \[G - \Stress:\Strain^a + \BodyForce \cdot \Displacement^a \] \[\tensor{\theta} \cdot \tensor{n}\] {\rm dA} \\
+        +& \int_{\Gamma^N} \left[ \grad \[ g + \bar{\tensor{t}} \cdot \tensor{u}^{\rm a} \] \cdot \tensor{n} + \[ g + \bar{\tensor{t}} \cdot \tensor{u}^{\rm a} \] H \right] \[ \vel \cdot \tensor{n} \] {\rm dA}.
+    \end{aligned}
+    \label{eq:gensensexp}
+\end{equation}
+%
+\subsection{Complaint mechanism with local stress constraint}\label{sec:shapesensalcml}
+%
+The Augmented functional for compliant mechanism with local stress constraint from Eq. \ref{eq:alcmlshapeprb} is, 
+\begin{equation}
+    \cF_{\rm cml} = - \int_{\Gamma_{\rm out}} \Displacement \cdot \bL {\rm dA} + \frac{r}{2}\left\{ \sum_{p=1}^{N_p} \left\langle \frac{\mu_p}{r} + \left[\frac{\left[\sigma_{\rm VM} \right]_p}{\sigma_a} - 1\right] \right\rangle^2 \right\}.
+    \label{eq:appalcmlshapeprb}
+\end{equation}
+To obtain the adjoint problem we substitute Eq. \ref{eq:appalcmlshapeprb} in Eq: \ref{eq:genadjoprb}, which leads to
+\begin{equation}
+    \begin{aligned}
+        \cA\of{\Displacement^a, \Displacement'} =& - \int_{\Gamma_{\rm out}} \bL \cdot \tensor{u}' {\rm dA} - \int_{\Omega} \tensor{\sigma}' : \tensor{\epsilon}^{\rm a} {\rm dV} \\
+        &+ r\left\{ \sum_{p=1}^{N_p} \left\langle \frac{\mu_p}{r} + \left[\frac{\left[\sigma_{\rm VM} \right]_p}{\sigma_a} - 1\right] \right\rangle
+        \frac{\left[\sigma_{\rm VM} \right]'_p}{\sigma_a}
+        \right\}.
+    \end{aligned}
+    \label{eq:locadjoprb}
+\end{equation}
+The sensitivity expression is obtained by using Eq. \ref{eq:appalcmlshapeprb} in Eq: \ref{eq:gensensexp}, 
+\begin{equation}
+    \begin{aligned}
+        \dot{\cF_{\rm cml}} =& \int_{\Gamma} \[- \Stress:\Strain^a + \BodyForce \cdot \Displacement^a \] \[\tensor{\theta} \cdot \tensor{n}\] {\rm dA} \\
+        +& \int_{\Gamma^N} \left[ \grad \[\bar{\tensor{t}} \cdot \tensor{u}^{\rm a}\] \cdot \tensor{n} + \[\bar{\tensor{t}} \cdot \tensor{u}^{\rm a}\] H \right] \[ \vel \cdot \tensor{n} \] {\rm dA} \\
+        -& \int_{\Gamma_{\rm out}} \left[ \grad \[\Displacement \cdot \bL \] \cdot \tensor{n} + \[\Displacement \cdot \bL\] H \right] \[ \vel \cdot \tensor{n} \]  {\rm dA}.
+    \end{aligned}
+    \label{eq:locsensexp}
+\end{equation}
+
+\subsection{Complaint mechanism with global stress constraint}\label{sec:shapesensalcmg}
+The Augmented functional for compliant mechanism with global P-norm stress constraint from Eq. \ref{eq:alcmgshapeprb} is, 
+\begin{equation}
+    \begin{aligned}
+        \cF_{\rm cmg}= &- \int_{\Gamma_{\rm out}} \Displacement \cdot \bL {\rm dA} \\
+        &+ \frac{r}{2}\leftcurly \left\langle \frac{\mu}{r} + \left[ \frac{1}{\int_{\Omega} {\rm dV}} \ \int_{\Omega} \left[\frac{\sigma_{\rm VM}}{\sigma_{a}}\right]^p {\rm dV} \right]^{\frac{1}{p}} \right\rangle^2 \rightcurly.
+    \end{aligned}
+    \label{eq:appalcmgshapeprb}
+\end{equation}
+To simplify the notation we define the following placeholders,
+\begin{equation}
+    V = \int_{\Omega} {\rm dV}
+\end{equation}
+\begin{equation}
+    S_\sigma = \int_{\Omega} \left[\frac{\sigma_{\rm VM}}{\sigma_{a}}\right]^p {\rm dV}
+\end{equation}
+Now the adjoint problem is obtained by substituting Eq. \ref{eq:appalcmgshapeprb} in Eq: \ref{eq:genadjoprb}, which leads to
+\begin{equation}
+    \begin{aligned}
+        \cA\of{\Displacement^a, \Displacement'} &= - \int_{\Gamma_{\rm out}} \bL \cdot \tensor{u}' {\rm dA} - \int_{\Omega} \tensor{\sigma}' : \tensor{\epsilon}^{\rm a} {\rm dV} \\
+        &+ r \left\langle \frac{\mu}{r} + \left[ \frac{S_\sigma}{V} \right]^{\frac{1}{p}} \right\rangle \frac{1}{p} \left[\frac{S_\sigma}{V}\right]^{\frac{1}{p}-1} \frac{1}{V} \int_{\Omega} p\left[\frac{\sigma_{\rm VM}}{\sigma_{a}}\right]^{p-1} \frac{\left[\sigma_{\rm VM} \right]'}{\sigma_a} {\rm dV}.
+    \end{aligned}
+    \label{eq:glbadjoprb}
+\end{equation}
+Finally the sensitivity expression is obtained by using Eq. \ref{eq:appalcmgshapeprb} in Eq: \ref{eq:gensensexp},
+\begin{equation}
+    \begin{aligned}
+        \dot{\cF_{\rm cml}} =& \int_{\Gamma} \[- \Stress:\Strain^a + \BodyForce \cdot \Displacement^a \] \[\tensor{\theta} \cdot \tensor{n}\] {\rm dA} \\
+        +& \int_{\Gamma^N} \left[ \grad \[\bar{\tensor{t}} \cdot \tensor{u}^{\rm a}\] \cdot \tensor{n} + \[\bar{\tensor{t}} \cdot \tensor{u}^{\rm a}\] H \right] \[ \vel \cdot \tensor{n} \] {\rm dA} \\
+        -& \int_{\Gamma_{\rm out}} \left[ \grad \[\Displacement \cdot \bL \] \cdot \tensor{n} + \[\Displacement \cdot \bL\] H \right] \[ \vel \cdot \tensor{n} \]  {\rm dA}\\
+        +& r \left\langle \frac{\mu}{r} + \left[ \frac{S_\sigma}{V} \right]^{\frac{1}{p}} \right\rangle \frac{1}{p} \left[\frac{S_\sigma}{V}\right]^{\frac{1}{p}-1} \left[ -\frac{1}{V^2} S_\sigma \int_{\Gamma} \tensor{\theta} \cdot \tensor{n}\ {\rm dA} \right]\\
+        +& r \left\langle \frac{\mu}{r} + \left[ \frac{S_\sigma}{V} \right]^{\frac{1}{p}} \right\rangle \frac{1}{p} \left[\frac{S_\sigma}{V}\right]^{\frac{1}{p}-1} \frac{1}{V} \int_{\Gamma} \left[\frac{\sigma_{\rm VM}}{\sigma_{a}}\right]^p \left[\tensor{\theta} \cdot \tensor{n} \right] \ {\rm dA}.
+    \end{aligned}
+    \label{eq:glosensexp}
+\end{equation}
+%
+\section{Traction method with move limit}\label{sec:tractionmovelimit}
+We use the traction method presented by \cite{stankiewicz2021coupled}, which is adapted for embedding domain discretization. Briefly explained, the traction method is based upon solving an auxiliary BVP, in which the raw shape sensitivity is employed in form of external, nodal traction forces. The solution of such BVP yields a smooth, mesh-independent design update vector. To the traction method in the aforementioned article we have added an additional energy term to control the move limits. The new energy form with the penalty for move limit is given by,
+%
+\begin{equation}
+    \Pi_t = \Pi_{\rm int} + \beta \[ \Pi_{\rm ext} \ + \cP + \cP_{\rm ml} \] \ \to \ \text{Min}
+\end{equation}
+%
+where $\Pi_{\rm ext}$ is the energy of the external forces i.e. the raw sensitivities, $\cP$ is the penalty functional, which is responsible for the bounding box constraints, $\cP_{\rm ml}$ is the new penalty to control the move limits in each iteration and $\beta$ is the scaling factor which ensures that the solution of the traction method BVP yields an exact design update vector. The definition of the move limits penalty functional is,
+\begin{equation}
+    \cP_{\rm ml} := \sum_{c=1}^{n_c} \int_{\Gamma} p\of{g_c} {\rm dA}
+\end{equation}
+where, $n_c$ are the number of points subjected to move limit constraint, $p\of{g_c}$ is the penalty function whose values are dependent on the constraint violation measure $g_c$ which are defined in below equations,
+\begin{equation}
+    p\of{g_c} = \begin{cases}
+        \frac{p_c}{2}g_c^2 & \text{if } g_c > 0 \\
+        0 & \text{else}
+    \end{cases}
+\end{equation}
+\begin{equation}
+    g_c = \| \Displacement \|_2 - \bar{u}
+\end{equation}
+where $\bar{u}$ is the allowed shape change. To enable a smooth design update a move limit of $0.01$ was chosen for all the simulation presented in result section.
+%
+%
+\begin{acknowledgements}
+  The authors gratefully acknowledge financial support for this work by the Deutsche Forschungsgemeinschaft: 407523036 and project number 399073171 (GRK2495/B).
+\end{acknowledgements}
+
+
+% Authors must disclose all relationships or interests that 
+% could have direct or potential influence or impart bias on 
+% the work: 
+%
+ \section*{Conflict of interest}
+  On behalf of all authors, the corresponding author states that there is no conflict of interest.
+  
+   \section*{Replication of results}
+  All the presented methodology is implemented in C++ utilizing the finite element library deal.II, v. 9.2 \citep{arndt2020deal}. The version of the code, the executable, the parameter settings and the result files are available from the corresponding author upon request.
+
+
+% BibTeX users please use one of
+\bibliographystyle{spbasic}      % basic style, author-year citations
+%\bibliographystyle{spmpsci}      % mathematics and physical sciences
+%\bibliographystyle{spphys}       % APS-like style for physics
+\bibliography{reference.bib}   % name your BibTeX data base
+
+% Non-BibTeX users please use
+% \begin{thebibliography}{}
+%
+% and use \bibitem to create references. Consult the Instructions
+% for authors for reference list style.
+%
+% \bibitem{RefJ}
+% Format for Journal Reference
+% Author, Article title, Journal, Volume, page numbers (year)
+% Format for books
+% \bibitem{RefB}
+% Author, Book title, page numbers. Publisher, place (year)
+% etc
+% \end{thebibliography}
+
+\end{document}
+% end of file template.tex
+

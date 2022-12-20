@@ -230,13 +230,16 @@ As before we define the Augmented Lagrangian formulation of the problem in Eq.\r
 \end{equation}
 The computation of the sensitivity expression is presented in the appendix in section \ref{sec:shapesensalcmg}.
 %
-
-\subsection{\hl{Highlights of the method }}
-\hl{
-We have presented all the components involved in a sequential topology and shape optimization of compliant mechanism with stress constraints. The positive characteristic of this framework is the ability use the best features of each tool to obtain the final optimized design. The robust topology optimization is used to obtain an initial design. The alpha shape generation method is then used to obtain shape of the geometry. In the end shape optimization using embedding domain method finalizes the design.\\
-Subsequently, an adaptation of OCM to shape optimization is presented. Traditionally OCM is not used in shape optimization since it requires the volume constraint to be satisfied and in most traditional problems, we start with an initial configuration such the volume constraint is not satisfied. However, in our framework the topology optimization gives us a initial design with volume constraint satisfied. This enabled us to adapt the simple and efficient OCM to shape optimization.\\
-Finally, local stress constraint is considered in shape optimization. To handle the large number of stress constraints an Augmented Lagrange subproblem is defined. In addition the procedure to evaluate stress on the boundary was presented.}
 %
-
-
-
+\subsection{\hl{Summary of the novelties of the method}}
+\hl{
+We have presented all the components involved in a sequential topology and shape optimization of a compliant mechanism with stress constraints. The novelty of this framework is a sequential approach to exploit the best features of both topology and shape optimization to obtain the final optimized design. Topology optimization is used to obtain an initial design. The alpha shape generation method is then utilized to obtain the boundary of the geometry. Finally, shape optimization using the embedding domain method is employed to fine-tune the design.\\
+To impose the stress constraints in shape optimization, the stresses must be evaluated on the boundary. We have presented a novel procedure to evaluate the stresses on the boundary while using an embedded domain method. To handle a large number of stress constraints in shape optimization, an augmented Lagrange sub-problem is defined.\\
+A novel adaptation of OCM to shape optimization is presented to solve the sub-problem. Traditionally, OCM is not suitable for shape optimization since it requires the volume constraint to be satisfied. In most traditional shape optimization problems, we start with an initial configuration such that the volume constraint is not satisfied and hence OCM was unsuitable. However, in our framework, the topology optimization generates an initial design with volume constraint satisfied. This enables us to adapt the simple and efficient OCM to shape optimization.\\
+}
+%
+\subsection{\hl{A note on implementation}}
+\hl{
+	Our program is built on the open-source finite element library deal.II, v. 9.2 \citep{arndt2020deal}. We have implemented topology optimization based on \citet{sigmund200199,sigmund2007morphology}. At the end of topology optimization, a point cloud of all the solid cells is extracted. This point cloud is the input for the alpha shape generation algorithm. We use the alpha shape generation algorithm implementation from the CGAL library \citep{cgal:eb-21b,cgal:d-as2-21b}, which is integrated into our code. The result of the alpha shape generation is a co-dimensional mesh (surface), that will be an input for shape optimization. The shape optimization using the embedding domain method is based on}  \citet{riehl2017structural,stankiewicz2021coupled} \hl{ and it is implemented using deal.II in the same code. All the above-mentioned steps require a tailor-made implementation in our code.
+}
+%

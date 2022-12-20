@@ -1,0 +1,155 @@
+\appendix
+\addcontentsline{toc}{section}{Appendices}
+\renewcommand{\theequation}{\thesection.\arabic{equation}}
+\section*{Appendix}
+%
+\section{Continuum approach to shape sensitivity}\label{sec:shapesens}
+%
+Shape sensitivity analysis using the continuum approach is performed based on \cite{choi2004structural}. The material derivative concept is applied, which is not explained her, but interested readers can refer to \cite{arora1993exposition, choi2004structural}. We first get the sensitivity expression for a general response functional based on the presentation in \cite{stankiewicz2021coupled}. Consider a general response functional 
+\begin{equation}
+	\cF = \int_{\Omega} G {\rm dV} + \int_{\Gamma^N} g {\rm dA}
+	\label{eq:genrespfunc}
+\end{equation}
+We apply the adjoint method and augment the above functional by a weak form of equilibrium equation. The variation of the state field in the weak form is replaced by the adjoint variable:
+\begin{equation}
+	\cL = \cF + \cW^a = \int_{\Omega} \bar{G} {\rm dV} + \int_{\Gamma^N} \bar{g} {\rm dA}
+	\label{eq:lagadjresp}
+\end{equation}
+where,
+\begin{equation}
+	\begin{aligned}
+		\cW^a = &-\int_{\Omega} \Stress:\Strain^a {\rm dV} + \int_{\Omega} \BodyForce \cdot \Displacement^a {\rm dV}\\ 
+		&+\int_{\Gamma^N} \bar{\Traction} \cdot \Displacement^a {\rm dA}
+	\end{aligned}
+	\label{eq:adjweak}
+\end{equation}
+Using variational calculus it was proven that $\partial \cW^a = 0$ \cite{arora1992variational}. This leads to,
+\begin{equation}
+	\dot{\cF} = \dot{\cL} - \dot{\cW^a} = \dot{\cL}.
+\end{equation}
+We then apply the boundary integral method presented by \cite{arora1993exposition} to represent the material derivative of augmented functional,
+\begin{equation}
+	\begin{aligned}
+		\dot{\cF} =& \int_{\Omega} \bar{G}' {\rm dV} + \int_{\Gamma} \bar{G}\[\tensor{\theta} \cdot \tensor{n}\] {\rm dA} \\
+		&+ \int_{\Gamma^N} \bar{g}' {\rm dA} + \int_{\Gamma^N} \[\bar{g} \cdot \tensor{n} + \bar{g}H\]\[\tensor{\theta} \cdot \tensor{n}\] {\rm dA}.
+	\end{aligned}
+	\label{eq:parderFgen}
+\end{equation}
+The partial derivatives of the integrands $\bar{G}$, $\bar{g}$ and $\bar{h}$ are as follows:
+\begin{equation}
+	\begin{split}
+		\bar{G}' &= \partial_{\bs u}G \cdot \tensor{u}' - \tensor{\sigma}' : \tensor{\epsilon}^{\rm a} - \tensor{\sigma} : \[\tensor{\epsilon}^{a}\]' + \tensor{b} \cdot \[\tensor{u}^{\rm a}\]',\\
+		\bar{g}' &= \partial_{\bs u}g \cdot \tensor{u}' + \tensor{t} \cdot \[\bar{\tensor{u}}^{\rm a}\]'.
+	\end{split}
+	\label{eq:integrandscompliance}
+\end{equation}
+Introducing \ref{eq:genrespfunc} and \ref{eq:adjweak} into \ref{eq:parderFgen} and grouping of terms gives us,
+\begin{equation}
+	\begin{aligned}
+		\dot{\cF} =& \int_{\Gamma} \[G - \Stress:\Strain^a + \BodyForce \cdot \Displacement^a \] \[\tensor{\theta} \cdot \tensor{n}\] {\rm dA} \\
+		+& \int_{\Gamma^N} \left[ \grad \[ g + \bar{\tensor{t}} \cdot \tensor{u}^{\rm a} \] \cdot \tensor{n} + \[ g + \bar{\tensor{t}} \cdot \tensor{u}^{\rm a} \] H \right] \[ \vel \cdot \tensor{n} \] {\rm dA} \\
+		&+ \leftcurly  -\int_{\Omega} \tensor{\sigma} : \[\tensor{\epsilon}^{\rm a}\]' \dV + \int_{\Omega} \tensor{b} \cdot \[\tensor{u}^{\rm a}\]' \dV + \int_{\Gamma^N} \bar{\tensor{t}} \cdot \[\tensor{u}^{\rm a}\]' {\rm dA}  \rightcurly\\
+		%
+		&+ \leftcurly \int_{\Omega} \partial_{\bs u}G \cdot \tensor{u}' {\rm dV} - \int_{\Omega} \tensor{\sigma}' : \tensor{\epsilon}^{\rm a} {\rm dV} + \int_{\Gamma^N} \partial_{\bs u}g \cdot \tensor{u}' {\rm dA} \rightcurly.
+		\end{aligned}
+	\label{eq:fullexpgen}
+\end{equation}
+It is required that the variation of the augmented functional should vanish according to variational principle for design sensitivity analysis \cite{arora1992variational}. This means the expressions in the two curly braces should vanish. The expression in the first curly braces in Eq. \ref{eq:fullexpgen} represents the weak form of the equilibrium for the primary structure, with the explicit derivative of the adjoint state field $\[\Displacement^a\]'$ serving as the test function. So this term naturally vanishes. Further, the expressions in the second curly braces in Eq. \ref{eq:fullexpgen} is used to define the adjoint problem such that even this term vanishes. In the adjoint problem we utilize the symmetry of the Cauchy stress tensor and the major symmetry of the elasticity tensor in which $\Displacement'$ takes the role of admissible test function. Leading to the following definition of the adjoint problem,
+\begin{equation}
+	\cA\of{\Displacement^a, \Displacement'} = \int_{\Omega} \partial_{\bs u}G \cdot \tensor{u}' {\rm dV} - \int_{\Omega} \tensor{\sigma}^{\rm a} : \tensor{\epsilon}' {\rm dV} + \int_{\Gamma^N} \partial_{\bs u}g \cdot \tensor{u}' {\rm dA} = 0.
+	\label{eq:genadjoprb}
+\end{equation}
+With this the final sensitivity expression is,
+\begin{equation}
+\begin{aligned}
+	\dot{\cF} =& \int_{\Gamma} \[G - \Stress:\Strain^a + \BodyForce \cdot \Displacement^a \] \[\tensor{\theta} \cdot \tensor{n}\] {\rm dA} \\
+	+& \int_{\Gamma^N} \left[ \grad \[ g + \bar{\tensor{t}} \cdot \tensor{u}^{\rm a} \] \cdot \tensor{n} + \[ g + \bar{\tensor{t}} \cdot \tensor{u}^{\rm a} \] H \right] \[ \vel \cdot \tensor{n} \] {\rm dA}.
+\end{aligned}
+\label{eq:gensensexp}
+\end{equation}
+%
+\subsection{Complaint mechanism with local stress constraint}\label{sec:shapesensalcml}
+%
+The Augmented functional for compliant mechanism with local stress constraint from Eq. \ref{eq:alcmlshapeprb} is, 
+\begin{equation}
+	\cF_{\rm cml} = - \int_{\Gamma_{\rm out}} \Displacement \cdot \bL {\rm dA} + \frac{r}{2}\left\{ \sum_{p=1}^{N_p} \left\langle \frac{\mu_p}{r} + \left[\frac{\left[\sigma_{\rm VM} \right]_p}{\sigma_a} - 1\right] \right\rangle^2 \right\}.
+	\label{eq:appalcmlshapeprb}
+\end{equation}
+To obtain the adjoint problem we substitute Eq. \ref{eq:appalcmlshapeprb} in Eq: \ref{eq:genadjoprb}, which leads to
+\begin{equation}
+	\begin{aligned}
+		\cA\of{\Displacement^a, \Displacement'} =& - \int_{\Gamma_{\rm out}} \bL \cdot \tensor{u}' {\rm dA} - \int_{\Omega} \tensor{\sigma}' : \tensor{\epsilon}^{\rm a} {\rm dV} \\
+		&+ r\left\{ \sum_{p=1}^{N_p} \left\langle \frac{\mu_p}{r} + \left[\frac{\left[\sigma_{\rm VM} \right]_p}{\sigma_a} - 1\right] \right\rangle
+		\frac{\left[\sigma_{\rm VM} \right]'_p}{\sigma_a}
+		\right\}.
+	\end{aligned}
+	\label{eq:locadjoprb}
+\end{equation}
+The sensitivity expression is obtained by using Eq. \ref{eq:appalcmlshapeprb} in Eq: \ref{eq:gensensexp}, 
+\begin{equation}
+	\begin{aligned}
+		\dot{\cF_{\rm cml}} =& \int_{\Gamma} \[- \Stress:\Strain^a + \BodyForce \cdot \Displacement^a \] \[\tensor{\theta} \cdot \tensor{n}\] {\rm dA} \\
+		+& \int_{\Gamma^N} \left[ \grad \[\bar{\tensor{t}} \cdot \tensor{u}^{\rm a}\] \cdot \tensor{n} + \[\bar{\tensor{t}} \cdot \tensor{u}^{\rm a}\] H \right] \[ \vel \cdot \tensor{n} \] {\rm dA} \\
+		-& \int_{\Gamma_{\rm out}} \left[ \grad \[\Displacement \cdot \bL \] \cdot \tensor{n} + \[\Displacement \cdot \bL\] H \right] \[ \vel \cdot \tensor{n} \]  {\rm dA}.
+	\end{aligned}
+	\label{eq:locsensexp}
+\end{equation}
+
+\subsection{Complaint mechanism with global stress constraint}\label{sec:shapesensalcmg}
+The Augmented functional for compliant mechanism with global P-norm stress constraint from Eq. \ref{eq:alcmgshapeprb} is, 
+\begin{equation}
+	\begin{aligned}
+		\cF_{\rm cmg}= &- \int_{\Gamma_{\rm out}} \Displacement \cdot \bL {\rm dA} \\
+	&+ \frac{r}{2}\leftcurly \left\langle \frac{\mu}{r} + \left[ \frac{1}{\int_{\Omega} {\rm dV}} \ \int_{\Omega} \left[\frac{\sigma_{\rm VM}}{\sigma_{a}}\right]^p {\rm dV} \right]^{\frac{1}{p}} \right\rangle^2 \rightcurly.
+	\end{aligned}
+	\label{eq:appalcmgshapeprb}
+\end{equation}
+To simplify the notation we define the following placeholders,
+\begin{equation}
+	V = \int_{\Omega} {\rm dV}
+\end{equation}
+\begin{equation}
+	S_\sigma = \int_{\Omega} \left[\frac{\sigma_{\rm VM}}{\sigma_{a}}\right]^p {\rm dV}
+\end{equation}
+Now the adjoint problem is obtained by substituting Eq. \ref{eq:appalcmgshapeprb} in Eq: \ref{eq:genadjoprb}, which leads to
+\begin{equation}
+	\begin{aligned}
+		\cA\of{\Displacement^a, \Displacement'} &= - \int_{\Gamma_{\rm out}} \bL \cdot \tensor{u}' {\rm dA} - \int_{\Omega} \tensor{\sigma}' : \tensor{\epsilon}^{\rm a} {\rm dV} \\
+		&+ r \left\langle \frac{\mu}{r} + \left[ \frac{S_\sigma}{V} \right]^{\frac{1}{p}} \right\rangle \frac{1}{p} \left[\frac{S_\sigma}{V}\right]^{\frac{1}{p}-1} \frac{1}{V} \int_{\Omega} p\left[\frac{\sigma_{\rm VM}}{\sigma_{a}}\right]^{p-1} \frac{\left[\sigma_{\rm VM} \right]'}{\sigma_a} {\rm dV}.
+	\end{aligned}
+\label{eq:glbadjoprb}
+\end{equation}
+Finally the sensitivity expression is obtained by using Eq. \ref{eq:appalcmgshapeprb} in Eq: \ref{eq:gensensexp},
+\begin{equation}
+	\begin{aligned}
+		\dot{\cF_{\rm cml}} =& \int_{\Gamma} \[- \Stress:\Strain^a + \BodyForce \cdot \Displacement^a \] \[\tensor{\theta} \cdot \tensor{n}\] {\rm dA} \\
+		+& \int_{\Gamma^N} \left[ \grad \[\bar{\tensor{t}} \cdot \tensor{u}^{\rm a}\] \cdot \tensor{n} + \[\bar{\tensor{t}} \cdot \tensor{u}^{\rm a}\] H \right] \[ \vel \cdot \tensor{n} \] {\rm dA} \\
+		-& \int_{\Gamma_{\rm out}} \left[ \grad \[\Displacement \cdot \bL \] \cdot \tensor{n} + \[\Displacement \cdot \bL\] H \right] \[ \vel \cdot \tensor{n} \]  {\rm dA}\\
+		+& r \left\langle \frac{\mu}{r} + \left[ \frac{S_\sigma}{V} \right]^{\frac{1}{p}} \right\rangle \frac{1}{p} \left[\frac{S_\sigma}{V}\right]^{\frac{1}{p}-1} \left[ -\frac{1}{V^2} S_\sigma \int_{\Gamma} \tensor{\theta} \cdot \tensor{n}\ {\rm dA} \right]\\
+		+& r \left\langle \frac{\mu}{r} + \left[ \frac{S_\sigma}{V} \right]^{\frac{1}{p}} \right\rangle \frac{1}{p} \left[\frac{S_\sigma}{V}\right]^{\frac{1}{p}-1} \frac{1}{V} \int_{\Gamma} \left[\frac{\sigma_{\rm VM}}{\sigma_{a}}\right]^p \left[\tensor{\theta} \cdot \tensor{n} \right] \ {\rm dA}.
+		\end{aligned}
+	\label{eq:glosensexp}
+\end{equation}
+%
+\section{Traction method with move limit}\label{sec:tractionmovelimit}
+We use the traction method presented by \cite{stankiewicz2021coupled}, which is adapted for embedding domain discretization. Briefly explained, the traction method is based upon solving an auxiliary BVP, in which the raw shape sensitivity is employed in form of external, nodal traction forces. The solution of such BVP yields a smooth, mesh-independent design update vector. To the traction method in the aforementioned article we have added an additional energy term to control the move limits. The new energy form with the penalty for move limit is given by,
+%
+\begin{equation}
+	\Pi_t = \Pi_{\rm int} + \beta \[ \Pi_{\rm ext} \ + \cP + \cP_{\rm ml} \] \ \to \ \text{Min}
+\end{equation}
+%
+where $\Pi_{\rm ext}$ is the energy of the external forces i.e. the raw sensitivities, $\cP$ is the penalty functional, which is responsible for the bounding box constraints, $\cP_{\rm ml}$ is the new penalty to control the move limits in each iteration and $\beta$ is the scaling factor which ensures that the solution of the traction method BVP yields an exact design update vector. The definition of the move limits penalty functional is,
+\begin{equation}
+	\cP_{\rm ml} := \sum_{c=1}^{n_c} \int_{\Gamma} p\of{g_c} {\rm dA}
+\end{equation}
+where, $n_c$ are the number of points subjected to move limit constraint, $p\of{g_c}$ is the penalty function whose values are dependent on the constraint violation measure $g_c$ which are defined in below equations,
+\begin{equation}
+	p\of{g_c} = \begin{cases}
+		\frac{p_c}{2}g_c^2 & \text{if } g_c > 0 \\
+		0 & \text{else}
+	\end{cases}
+\end{equation}
+\begin{equation}
+	g_c = \| \Displacement \|_2 - \bar{u}
+\end{equation}
+where $\bar{u}$ is the allowed shape change. To enable a smooth design update a move limit of $0.01$ was chosen for all the simulation presented in result section.
