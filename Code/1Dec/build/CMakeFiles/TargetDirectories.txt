@@ -1,0 +1,11 @@
+/calculate/cdev/Documents/GIT/StructuralOptimization/build/CMakeFiles/run.dir
+/calculate/cdev/Documents/GIT/StructuralOptimization/build/CMakeFiles/release.dir
+/calculate/cdev/Documents/GIT/StructuralOptimization/build/CMakeFiles/stop.dir
+/calculate/cdev/Documents/GIT/StructuralOptimization/build/CMakeFiles/debug.dir
+/calculate/cdev/Documents/GIT/StructuralOptimization/build/CMakeFiles/doc.dir
+/calculate/cdev/Documents/GIT/StructuralOptimization/build/CMakeFiles/runclean.dir
+/calculate/cdev/Documents/GIT/StructuralOptimization/build/CMakeFiles/rebuild_cache.dir
+/calculate/cdev/Documents/GIT/StructuralOptimization/build/CMakeFiles/distclean.dir
+/calculate/cdev/Documents/GIT/StructuralOptimization/build/CMakeFiles/strip_comments.dir
+/calculate/cdev/Documents/GIT/StructuralOptimization/build/CMakeFiles/info.dir
+/calculate/cdev/Documents/GIT/StructuralOptimization/build/CMakeFiles/edit_cache.dir

@@ -1,0 +1,295 @@
+\chapter{Augmented Lagrange Stress Constraint}
+We can solve the local stress constraint optimization problem using an augmented lagrange approach. The approach presented here is based on \cite{de2018influence} and \cite{da2019topology}.
+
+
+\begin{subequations}
+	\begin{alignat}{3}
+	\!\min& \quad& \cF\of{\bx}& \qquad & \qquad \text{Objective} \\
+	\text{s.t}& & \cG_i\of{\bx} \leq 0 & \qquad i \in \{1,\dots,m \} & \qquad \text{Inequality Constraint}
+	\end{alignat}
+\end{subequations}
+
+The augmented lagrange function for the above optimization problem can be defined as
+\begin{equation}
+	\cL = \cF + \frac{r}{2} \left[  \sum_{i=1}^{m} \left\langle \frac{\mu_i}{r} + \cG_i \right\rangle^2 \right]
+\end{equation}
+
+here,  $\left\langle \star \right\rangle = max(0,\star)$, $r$ and $\mu_p$ are penalty parameters updated in every major iteration ($j+1$) according to,
+\begin{equation}
+\mu_i^{j+1} = \left\langle \mu_i^j + r^j \cG_i \right\rangle
+\end{equation}
+\begin{equation}
+r^{j+1} = \max (\gamma r^j, r_{max}) \ ,\ \gamma > 1
+\end{equation}
+
+\subsection{Compliant Mechanism objective}
+The compliant mechanism objective is defined as:
+\begin{equation}
+\cF^{CM}\of{\tau, \bs u} =  \int_{\Gamma_o}^{} - \bu\of{\tau} \cdot \bL dA
+\end{equation}
+%
+Shape sensitivity of compliant mechanism objective
+\begin{equation}
+	\begin{split}
+		\partial_{\tau}\cF^{CM}\of{\tau} =&  \int_{\Gamma_o}^{} - {\color{blue} \partial_{\tau}\bu\of{\tau, \bs u}} \cdot \bL dA \\
+		&- {\color{red} \int_{\Gamma_o}^{} \[ \grad \[ \bu \cdot \bL \] \cdot \tens{n} + \[ \bu \cdot \bL \] H \] \[ \vel \cdot \tens{n} \] \dA}
+	\end{split}
+\end{equation}
+
+\section{Compliant mechanism with local stress constraint}
+%
+Local stress constraint can be defined at point $p$, these are the nodes of the shape element:
+\begin{equation}
+	\cF^{\sigma}_p\of{\tau, \bs u} := \frac{\left[\sigma_{VM}\of{\tau, \bs u} \right]_p}{\sigma_a} - 1 \leq 0
+\end{equation}
+%
+The augmented langrange function with compliant mechanism objective and local stress constraint is defined as,
+\begin{equation}
+	\cL^{\sigma} = \cF^{CM} 
+	+ \frac{r}{2} \left[  \sum_{p=1}^{N_p} \left\langle \frac{\mu_p}{r} + \cF^{\sigma}_p \right\rangle^2 \right]
+\end{equation}
+%
+Here $N_p$ are the number of points on which the stress are evaluated.And  $\left\langle \star \right\rangle = max(0,\star)$.
+Now the problem is to minimize the augmented Lagrange function with volume constraint.
+
+\subsection{Sensitivity analysis of Augmented lagrange}
+\begin{equation}
+	\cL^{\sigma}\of{\tau, \bs u} =  \int_{\Gamma_o}^{} - \bu\of{\tau, \bs u} \cdot \bL dA 
+	\ + \ \frac{r}{2} \left[  \sum_{p=1}^{N_p} \left\langle \frac{\mu_p}{r} + \frac{\left[\sigma_{VM}\of{\tau, \bs u} \right]_p}{\sigma_a} - 1 \right\rangle^2 \right]
+\end{equation}
+Partial derivative with respect to $\tau$
+%
+\begin{equation}
+	\begin{split}
+		\partial_{\tau}\cL^{\sigma}\of{\tau} 
+		=&  \int_{\Gamma_o}^{} - {\color{blue} \partial_{\tau}\bu\of{\tau}} \cdot \bL dA \\
+		&- {\color{red} \int_{\Gamma_o}^{} \[ \grad \[ \bu \cdot \bL \] \cdot \tens{n} + \[ \bu \cdot \bL \] H \] \[ \vel \cdot \tens{n} \] \dA} \\
+		&+ \ \frac{r}{2} \left[  \sum_{p=1}^{N_p} 2 
+		\left\langle 
+		\frac{\mu_p}{r} + \frac{\left[\sigma_{VM}\of{\tau, \bs u} \right]_p}{\sigma_a} - 1 \right\rangle
+		\frac{1}{\sigma_a} {\color{blue}\left[\partial_{\tau} \sigma_{VM}\of{\tau, \bs u} \right]_p}
+		 \right] \\
+		 =&  \int_{\Gamma_o}^{} - {\color{blue} \partial_{\tau}\bu} \cdot \bL dA \\
+		 &- {\color{red} \int_{\Gamma_o}^{} \[ \grad \[ \bu \cdot \bL \] \cdot \tens{n} + \[ \bu \cdot \bL \] H \] \[ \vel \cdot \tens{n} \] \dA} \\
+		 &+ \ r \left[  \sum_{p=1}^{N_p}
+		 \left\langle 
+		 \frac{\mu_p}{r} + \frac{\left[\sigma_{VM}\of{\tau, \bs u} \right]_p}{\sigma_a} - 1 \right\rangle
+		 \frac{1}{\sigma_a} 
+		 {\color{blue}\frac{1}{2 \[\sigma_{VM}\]_p} 
+		 	\left[ -\left[\Stress_p:\bI \right] \left[ \grad \partial_{\tau} \bu : \ElasticityTensor : \bI  \right] 
+		 	+ 3 \left[ \partial_{\tau} \bu : \ElasticityTensor : \Stress_p \right]  \right]}
+		 \right]
+	\end{split}
+\end{equation}
+%
+\subsubsection{Adjoint Problem}
+First we define the weak form with adjoint variable as the test function.
+\begin{equation}
+	\cW^a\of{\bu^a, \bu} = \IntB \grad \bu^a : \ElasticityTensor : \grad \bu \dV 
+	- \IntB \bu^a \cdot \tens{b} \dV 
+	- \IntN \bu^a \cdot \bar{\tens{t}} \dA 
+	= \tens{0}
+\end{equation}
+The lagrange problem can be defined as,
+%
+\begin{equation}
+	\cL = \cL^{\sigma} + \cW^a
+\end{equation}
+%
+Partial derivative with respect to $\tau$
+\begin{equation}
+	\begin{split}
+		\partial_{\tau} \cL &= \IntB \grad {\color{green} \partial_{\tau} \bu^a } : \ElasticityTensor : \grad \bu \dV \\
+		&+ \IntB \grad \bu^a : \ElasticityTensor : {\color{blue} \grad \partial_{\tau} \bu }\dV \\
+		&+ {\color{red} \IntG \left[\grad \bu^a : \ElasticityTensor : \grad \bu \right] \left[\vel \cdot \tens{n}\right] \dA} \\
+		&- \IntB {\color{green} \partial_{\tau} \bu^a } \cdot \tens{b} \dV \\
+		&- \IntN {\color{green} \partial_{\tau} \bu^a } \cdot \bar{\tens{t}} \dA \\
+		&- {\color{red} \IntG \bu^a \cdot \tens{b} \left[\vel \cdot \tens{n}\right] \dA} \\
+		&- {\color{red} \IntN \[ \grad \[ \bu^a \cdot \bar{\tens{t}} \] \cdot \tens{n} + \[ \bu^a \cdot \bar{\tens{t}} \] H \] \[ \vel \cdot \tens{n} \] \dA} \\
+		&- \int_{\Gamma_o}^{} { \color{blue}\partial_\tau \bu} \cdot \bL dA \\
+		&- {\color{red} \int_{\Gamma_o}^{} \[ \grad \[ \bu \cdot \bL \] \cdot \tens{n} + \[ \bu \cdot \bL \] H \] \[ \vel \cdot \tens{n} \] \dA} \\
+		&+ \ r \left[  \sum_{p=1}^{N_p}
+		\left\langle 
+		\frac{\mu_p}{r} + \frac{\left[\sigma_{VM}\of{\tau, \bs u} \right]_p}{\sigma_a} - 1 \right\rangle
+		\frac{1}{\sigma_a} 
+		{\color{blue}\frac{1}{2 \[\sigma_{VM}\]_p} 
+			\left[ -\left[\Stress_p:\bI \right] \left[ \grad \partial_{\tau} \bu : \ElasticityTensor : \bI  \right] 
+			+ 3 \left[ \partial_{\tau} \bu : \ElasticityTensor : \Stress_p \right]  \right]}
+		\right]
+	\end{split}
+\end{equation}
+
+
+The {\color{red} red terms represents the non vanishing sensitivity}, the {\color{green} green terms represents terms that can be grouped to form primary problem} and the {\color{blue} blue terms represents the adjoint problem}.
+%
+
+Adjoint problem
+\begin{equation}
+	\begin{split}
+		\cA &= \IntB \grad \bu^a : \ElasticityTensor : \grad \partial_{\tau} \bu \dV \\
+		&- \int_{\Gamma_o}^{} { \color{blue}\partial_\tau \bu} \cdot \bL dA \\
+		&+ \ r \left[  \sum_{p=1}^{N_p}
+		\left\langle 
+		\frac{\mu_p}{r} + \frac{\left[\sigma_{VM}\of{\tau, \bs u} \right]_p}{\sigma_a} - 1 \right\rangle
+		\frac{1}{\sigma_a} 
+		{\color{blue}\frac{1}{2 \[\sigma_{VM}\]_p} 
+			\left[ -\left[\Stress_p:\bI \right] \left[ \grad \partial_{\tau} \bu : \ElasticityTensor : \bI  \right] 
+			+ 3 \left[ \partial_{\tau} \bu : \ElasticityTensor : \Stress_p \right]  \right]}
+		\right]
+	\end{split}
+\end{equation}
+
+Sensitivity
+\begin{equation}
+\begin{split}
+\partial_{\tau} \cL &= \IntG \left[\grad \bu^a : \ElasticityTensor : \grad \bu \right] \left[\vel \cdot \tens{n}\right] \dA \\
+&- \IntG \bu^a \cdot \tens{b} \left[\vel \cdot \tens{n}\right] \dA \\
+&- \IntN \[ \grad \[ \bu^a \cdot \bar{\tens{t}} \] \cdot \tens{n} + \[ \bu^a \cdot \bar{\tens{t}} \] H \] \[ \vel \cdot \tens{n} \] \dA \\
+&- \int_{\Gamma_o}^{} \[ \grad \[ \bu \cdot \bL \] \cdot \tens{n} + \[ \bu \cdot \bL \] H \] \[ \vel \cdot \tens{n} \] \dA
+\end{split}
+\end{equation}
+%
+
+\section{Compliant mechanism with global stress constraint}
+%
+A gloabal P-Norm stress constraint is defined as:
+\begin{equation}
+	\cF^{PVM}\of{\tau, \bs u} = \left[ \frac{1}{\IntB \dV} \ \IntB \[\frac{\sigma_{VM}}{\sigma_{a}}\]^p \dV \right]^{\frac{1}{p}} - 1 \leq 0
+\end{equation}
+%
+%
+Material derivative of response function with respect to $\tau$,
+\begin{equation}
+\begin{split}
+\partial_{\tau} \cF^{PVM} =& \frac{1}{p} \left[ \frac{1}{\IntB \dV} \ \IntB \[\frac{\sigma_{VM}}{\sigma_{a}}\]^p \dV \right]^{\frac{1}{p} - 1} \\
+& \left[ - \frac{1}{\left[ \IntB \dV \right]^2} {\color{red} \IntG \left[ \vel \cdot \tens{n} \right] \dA} \IntB \[\frac{\sigma_{VM}}{\sigma_{a}}\]^p \dV \right. \\
+& + \frac{1}{\IntB \dV} {\color{red} \IntG \[\frac{\sigma_{VM}}{\sigma_{a}}\]^p \left[ \vel \cdot \tens{n} \right] \dA }\\
+& \left. + \frac{1}{\IntB \dV} { \color{blue} \IntB p \[\frac{\sigma_{VM}}{\sigma_{a}}\]^{p-1} \frac{1}{\sigma_{a}} \frac{1}{2 \sigma_{VM}} 
+	\left[ -\left[\Stress:\bI \right] \left[ \grad \partial_{\tau} \bu : \ElasticityTensor : \bI  \right] 
+	+ 3 \left[ \partial_{\tau} \bu : \ElasticityTensor : \Stress \right]  \right] \dV } \right]
+\end{split}
+\end{equation}
+%
+To simplify notations, let us define some place holder terms,
+\begin{equation*}
+\cS_\sigma := \IntB \[\frac{\sigma_{VM}}{\sigma_{a}}\]^p \dV
+\end{equation*}
+\begin{equation*}
+V := \IntB \dV
+\end{equation*}
+%
+With the simplified notation the sensitivity is defined as
+\begin{equation}
+	\begin{split}
+		\partial_{\tau} \cF^{PVM} =& \frac{1}{p} \left[ \frac{1}{V} \ \cS_\sigma \right]^{\frac{1}{p} - 1} \\
+		& \left[ - \frac{1}{\left[ V \right]^2} \cS_\sigma {\color{red} \IntG \left[ \vel \cdot \tens{n} \right] \dA} \right. \\
+		& + \frac{1}{V} {\color{red} \IntG \[\frac{\sigma_{VM}}{\sigma_{a}}\]^p \left[ \vel \cdot \tens{n} \right] \dA }\\
+		& \left. + \frac{1}{V} { \color{blue} \IntB p \[\frac{\sigma_{VM}}{\sigma_{a}}\]^{p-1} \frac{1}{\sigma_{a}} \frac{1}{2 \sigma_{VM}} 
+			\left[ -\left[\Stress:\bI \right] \left[ \grad \partial_{\tau} \bu : \ElasticityTensor : \bI  \right] 
+			+ 3 \left[ \partial_{\tau} \bu : \ElasticityTensor : \Stress \right]  \right] \dV } \right]
+	\end{split}
+\end{equation}
+%
+%
+The augmented langrange function with compliant mechanism objective and global stress constraint is defined as,
+\begin{equation}
+	\cL^{\sigma} = \cF^{CM} 
+	+ \frac{r}{2} \left[  \left\langle \frac{\mu}{r} + \cF^{PVM} \right\rangle^2 \right]
+\end{equation}
+%
+\subsection{Sensitivity analysis of Augmented lagrange}
+\begin{equation}
+	\cL^{\sigma} = \cF^{CM} 
++ \frac{r}{2} \left[  \left\langle \frac{\mu}{r} + \cF^{PVM} \right\rangle^2 \right]
+\end{equation}
+Partial derivative with respect to $\tau$
+%
+\begin{equation}
+	\begin{split}
+		\partial_{\tau}\cL^{\sigma}\of{\tau, \bs u} 
+		=&  \int_{\Gamma_o}^{} - \partial_{\tau}\bu \cdot \bL dA \\
+		&+  \int_{\Gamma_o}^{} - \[ \grad \[ \bu^a \cdot \bL \] \cdot \tens{n} + \[ \bu^a \cdot \bL \] H \] \[ \vel \cdot \tens{n} \] \dA \\
+		&+ \ r \left[  
+		\left\langle 
+		\frac{\mu}{r} + \cF^{PVM} \right\rangle \partial_{\tau} \cF^{PVM}
+		\right]
+	\end{split}
+\end{equation}
+%
+\subsubsection{Adjoint Problem}
+First we define the weak form with adjoint variable as the test function.
+\begin{equation}
+\cW^a\of{\bu^a, \bu} = \IntB \grad \bu^a : \ElasticityTensor : \grad \bu \dV 
+- \IntB \bu^a \cdot \tens{b} \dV 
+- \IntN \bu^a \cdot \bar{\tens{t}} \dA 
+= \tens{0}
+\end{equation}
+The lagrange problem can be defined as,
+%
+\begin{equation}
+\cL = \cL^{\sigma} + \cW^a
+\end{equation}
+%
+Partial derivative with respect to $\tau$
+\begin{equation}
+	\begin{split}
+		\partial_{\tau} \cL &= \IntB \grad {\color{green} \partial_{\tau} \bu^a } : \ElasticityTensor : \grad \bu \dV \\
+		&+ \IntB \grad \bu^a : \ElasticityTensor : {\color{blue} \grad \partial_{\tau} \bu }\dV \\
+		&+ {\color{red} \IntG \left[\grad \bu^a : \ElasticityTensor : \grad \bu \right] \left[\vel \cdot \tens{n}\right] \dA} \\
+		&- \IntB {\color{green} \partial_{\tau} \bu^a } \cdot \tens{b} \dV \\
+		&- \IntN {\color{green} \partial_{\tau} \bu^a } \cdot \bar{\tens{t}} \dA \\
+		&- {\color{red} \IntG \bu^a \cdot \tens{b} \left[\vel \cdot \tens{n}\right] \dA} \\
+		&- {\color{red} \IntN \[ \grad \[ \bu^a \cdot \bar{\tens{t}} \] \cdot \tens{n} + \[ \bu^a \cdot \bar{\tens{t}} \] H \] \[ \vel \cdot \tens{n} \] \dA} \\
+		&- \int_{\Gamma_o}^{} { \color{blue}\partial_\tau \bu} \cdot \bL dA \\
+		&- {\color{red} \int_{\Gamma_o}^{} \[ \grad \[ \bu \cdot \bL \] \cdot \tens{n} + \[ \bu \cdot \bL \] H \] \[ \vel \cdot \tens{n} \] \dA} \\
+		& + \ r 
+		\left\langle 
+		\frac{\mu_p}{r} + \cF^{PVM} \right\rangle \frac{1}{p} \left[ \frac{1}{V} \ \cS_\sigma \right]^{\frac{1}{p} - 1} \left[ - \frac{1}{\left[ V \right]^2} \cS_\sigma {\color{red} \IntG \left[ \vel \cdot \tens{n} \right] \dA} \right] \\
+				& + \ r 
+		\left\langle 
+		\frac{\mu_p}{r} + \cF^{PVM} \right\rangle \frac{1}{p} \left[ \frac{1}{V} \ \cS_\sigma \right]^{\frac{1}{p} - 1} \frac{1}{V} {\color{red} \IntG \[\frac{\sigma_{VM}}{\sigma_{a}}\]^p \left[ \vel \cdot \tens{n} \right] \dA } \\
+		&+{\scriptstyle \ r 
+		\left\langle 
+		\frac{\mu_p}{r} + \cF^{PVM} \right\rangle \frac{1}{p} \left[ \frac{1}{V} \ \cS_\sigma \right]^{\frac{1}{p} - 1}
+		\frac{1}{V} 
+		{ \color{blue} \IntB p \[\frac{\sigma_{VM}}{\sigma_{a}}\]^{p-1} \frac{1}{\sigma_{a}} \frac{1}{2 \sigma_{VM}} 
+			\left[ -\left[\Stress:\bI \right] \left[ \grad \partial_{\tau} \bu : \ElasticityTensor : \bI  \right] 
+			+ 3 \left[ \partial_{\tau} \bu : \ElasticityTensor : \Stress \right]  \right] \dV } } \\
+	\end{split}
+\end{equation}
+%
+
+The {\color{red} red terms represents the non vanishing sensitivity}, the {\color{green} green terms represents terms that can be grouped to form primary problem} and the {\color{blue} blue terms represents the adjoint problem}.
+%
+
+Adjoint problem
+\begin{equation}
+\begin{split}
+\cA &= \IntB \grad \bu^a : \ElasticityTensor : \grad \partial_{\tau} \bu \dV \\
+&- \int_{\Gamma_o}^{} { \color{blue}\partial_\tau \bu} \cdot \bL dA \\
+&+{\scriptstyle \ r 
+\left\langle 
+\frac{\mu_p}{r} + \cF^{PVM} \right\rangle \frac{1}{p} \left[ \frac{1}{V} \ \cS_\sigma \right]^{\frac{1}{p} - 1}
+\frac{1}{V} 
+{ \color{blue} \IntB p \[\frac{\sigma_{VM}}{\sigma_{a}}\]^{p-1} \frac{1}{\sigma_{a}} \frac{1}{2 \sigma_{VM}} 
+	\left[ -\left[\Stress:\bI \right] \left[ \grad \partial_{\tau} \bu : \ElasticityTensor : \bI  \right] 
+	+ 3 \left[ \partial_{\tau} \bu : \ElasticityTensor : \Stress \right]  \right] \dV } }
+\end{split}
+\end{equation}
+
+Sensitivity
+\begin{equation}
+\begin{split}
+\partial_{\tau} \cL &= \IntG \left[\grad \bu^a : \ElasticityTensor : \grad \bu \right] \left[\vel \cdot \tens{n}\right] \dA \\
+&- \IntG \bu^a \cdot \tens{b} \left[\vel \cdot \tens{n}\right] \dA \\
+&- \IntN \[ \grad \[ \bu^a \cdot \bar{\tens{t}} \] \cdot \tens{n} + \[ \bu^a \cdot \bar{\tens{t}} \] H \] \[ \vel \cdot \tens{n} \] \dA \\
+&- \int_{\Gamma_o}^{} \[ \grad \[ \bu \cdot \bL \] \cdot \tens{n} + \[ \bu \cdot \bL \] H \] \[ \vel \cdot \tens{n} \] \dA \\
+		& + \ r 
+\left\langle 
+\frac{\mu_p}{r} + \cF^{PVM} \right\rangle \frac{1}{p} \left[ \frac{1}{V} \ \cS_\sigma \right]^{\frac{1}{p} - 1} \left[ - \frac{1}{\left[ V \right]^2} \cS_\sigma  \IntG \left[ \vel \cdot \tens{n} \right] \dA \right] \\
+& + \ r 
+\left\langle 
+\frac{\mu_p}{r} + \cF^{PVM} \right\rangle \frac{1}{p} \left[ \frac{1}{V} \ \cS_\sigma \right]^{\frac{1}{p} - 1} \frac{1}{V}  \IntG \[\frac{\sigma_{VM}}{\sigma_{a}}\]^p \left[ \vel \cdot \tens{n} \right] \dA 
+\end{split}
+\end{equation}
+%

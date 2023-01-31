@@ -1,0 +1,65 @@
+/calculate/cdev/software/clion-2020.2/bin/cmake/linux/bin/cmake -DCMAKE_BUILD_TYPE=Release -DWITH_PETSC=off -DCMAKE_DEPENDS_USE_COMPILER=FALSE -G "CodeBlocks - Unix Makefiles" /calculate/cdev/Documents/GIT/StructuralOptimization
+-- Configured for use of Trilinos for LA
+-- Found Boost: /calculate/cdev/software/spack-dealii-9.2.0-mumps/opt/spack/linux-ubuntu18.04-haswell/gcc-9.3.0/boost-1.74.0-tk4zfv6ztnuujl54ulmxgzydrawpixl7/lib/cmake/Boost-1.74.0/BoostConfig.cmake (found version "1.74.0")  
+-- Found Boost: /calculate/cdev/software/spack-dealii-9.2.0-mumps/opt/spack/linux-ubuntu18.04-haswell/gcc-9.3.0/boost-1.74.0-tk4zfv6ztnuujl54ulmxgzydrawpixl7/lib/cmake/Boost-1.74.0/BoostConfig.cmake (found suitable version "1.74.0", minimum required is "1.48")  
+-- Boost include dirs: /calculate/cdev/software/spack-dealii-9.2.0-mumps/opt/spack/linux-ubuntu18.04-haswell/gcc-9.3.0/boost-1.74.0-tk4zfv6ztnuujl54ulmxgzydrawpixl7/include
+-- Boost libraries:    
+-- Build type: Release
+-- USING CXXFLAGS = ' '
+-- USING EXEFLAGS = ' '
+-- Targetting Unix Makefiles
+-- Using /calculate/cdev/software/spack-dealii-9.2.0-mumps/opt/spack/linux-ubuntu18.04-x86_64/gcc-9.3.0/openmpi-3.1.6-5ajbpkwxzfdutovyb4g74biinrezkagl/bin/mpic++ compiler.
+-- Requested component: MPFR
+-- Requested component: GMP
+-- CGAL library found.
+-- Autopilot invoked
+-- Run   $ make info  to print a detailed help message
+-- Configuring done
+CMake Warning at /calculate/cdev/software/spack-dealii-9.2.0-mumps/opt/spack/linux-ubuntu18.04-x86_64/gcc-9.3.0/dealii-9.2.0-bw6vqduquz3au6g74mkgxmjnzugb6ivo/share/deal.II/macros/macro_deal_ii_invoke_autopilot.cmake:54 (ADD_EXECUTABLE):
+  Cannot generate a safe runtime search path for target stop because there is
+  a cycle in the constraint graph:
+
+    dir 0 is [/calculate/cdev/software/spack-dealii-9.2.0-mumps/opt/spack/linux-ubuntu18.04-haswell/gcc-9.3.0/cgal-5.0.3-cq6jwz4gei4ccc76qrguhfqms32as7pz/lib]
+    dir 1 is [/calculate/cdev/software/spack-dealii-9.2.0-mumps/opt/spack/linux-ubuntu18.04-haswell/gcc-9.3.0/mpfr-4.0.2-2qnl4ozk4axflpvhbebijutbqlh5qupf/lib]
+      dir 31 must precede it due to runtime library [libmpfr.so.6]
+    dir 2 is [/calculate/cdev/software/spack-dealii-9.2.0-mumps/opt/spack/linux-ubuntu18.04-haswell/gcc-9.3.0/gmp-6.1.2-2w52tuj4ylnsczjwl5a6aqjrwu6rmsb3/lib]
+      dir 29 must precede it due to runtime library [libgmp.so.10]
+    dir 3 is [/calculate/cdev/software/spack-dealii-9.2.0-mumps/opt/spack/linux-ubuntu18.04-x86_64/gcc-9.3.0/dealii-9.2.0-bw6vqduquz3au6g74mkgxmjnzugb6ivo/lib]
+    dir 4 is [/calculate/cdev/software/spack-dealii-9.2.0-mumps/opt/spack/linux-ubuntu18.04-x86_64/gcc-9.3.0/intel-tbb-2020.3-wgz7m3ecfbywrufpoavntliwhppok4gd/lib]
+    dir 5 is [/calculate/cdev/software/spack-dealii-9.2.0-mumps/opt/spack/linux-ubuntu18.04-x86_64/gcc-9.3.0/boost-1.73.0-l5u57jfxhy3zorj2br3z4toqvipvxkid/lib]
+    dir 6 is [/calculate/cdev/software/spack-dealii-9.2.0-mumps/opt/spack/linux-ubuntu18.04-x86_64/gcc-9.3.0/ginkgo-1.1.1-4gcyhriwefdndwgzo5byjhm2puedwseo/lib]
+    dir 7 is [/calculate/cdev/software/spack-dealii-9.2.0-mumps/opt/spack/linux-ubuntu18.04-x86_64/gcc-9.3.0/trilinos-13.0.1-fiux4km4avqsleoe6jvq2bu76cdzdega/lib]
+    dir 8 is [/calculate/cdev/software/spack-dealii-9.2.0-mumps/opt/spack/linux-ubuntu18.04-x86_64/gcc-9.3.0/matio-1.5.17-rzxc3gs2n5uzwqyf64dx3ydxs45sslj7/lib]
+    dir 9 is [/calculate/cdev/software/spack-dealii-9.2.0-mumps/opt/spack/linux-ubuntu18.04-x86_64/gcc-9.3.0/netcdf-c-4.7.4-babum5xomxmrb5rdup4uqwjftvtpxtjs/lib]
+    dir 10 is [/calculate/cdev/software/spack-dealii-9.2.0-mumps/opt/spack/linux-ubuntu18.04-x86_64/gcc-9.3.0/suite-sparse-5.8.1-hi4uzndj3qmrcuqxre4hr7g53frhhtx6/lib]
+    dir 11 is [/calculate/cdev/software/spack-dealii-9.2.0-mumps/opt/spack/linux-ubuntu18.04-x86_64/gcc-9.3.0/arpack-ng-3.8.0-hsnjtjqi5s2klzgkzhzwldujyu2tsz3w/lib]
+    dir 12 is [/calculate/cdev/software/spack-dealii-9.2.0-mumps/opt/spack/linux-ubuntu18.04-x86_64/gcc-9.3.0/assimp-4.0.1-r5cueygy5aqzp4l5l6hwut4kn5ru4igq/lib]
+    dir 13 is [/calculate/cdev/software/spack-dealii-9.2.0-mumps/opt/spack/linux-ubuntu18.04-x86_64/gcc-9.3.0/gsl-2.5-dy4tq736eryhst56kn5jp4xj2xif34ik/lib]
+    dir 14 is [/calculate/cdev/software/spack-dealii-9.2.0-mumps/opt/spack/linux-ubuntu18.04-x86_64/gcc-9.3.0/muparser-2.2.6.1-zudvuazzi2oigtzsq3ixmggu5gb54kcl/lib]
+    dir 15 is [/calculate/cdev/software/spack-dealii-9.2.0-mumps/opt/spack/linux-ubuntu18.04-x86_64/gcc-9.3.0/oce-0.18.3-t4jvnwts66zuxui4fx2ma2xgv7lwuaer/lib]
+    dir 16 is [/calculate/cdev/software/spack-dealii-9.2.0-mumps/opt/spack/linux-ubuntu18.04-x86_64/gcc-9.3.0/p4est-2.2-vwptvg7ubolrctgnqsuacgtmcxwpleiy/lib]
+    dir 17 is [/calculate/cdev/software/spack-dealii-9.2.0-mumps/opt/spack/linux-ubuntu18.04-x86_64/gcc-9.3.0/slepc-3.14.1-7yxnkx35avtxch2m2mhc54uwshnsmhwc/lib]
+    dir 18 is [/calculate/cdev/software/spack-dealii-9.2.0-mumps/opt/spack/linux-ubuntu18.04-x86_64/gcc-9.3.0/petsc-3.14.1-pb2nucoc4pkbyrizzabrps32ssl6fxdn/lib]
+    dir 19 is [/calculate/cdev/software/spack-dealii-9.2.0-mumps/opt/spack/linux-ubuntu18.04-x86_64/gcc-9.3.0/hypre-2.20.0-q2gqoxb3z355remo2upij2xt3ktgpt3h/lib]
+    dir 20 is [/calculate/cdev/software/spack-dealii-9.2.0-mumps/opt/spack/linux-ubuntu18.04-x86_64/gcc-9.3.0/mumps-5.3.3-p76j3m4rsr7cji2n56a6onsdspshiwz2/lib]
+    dir 21 is [/calculate/cdev/software/spack-dealii-9.2.0-mumps/opt/spack/linux-ubuntu18.04-x86_64/gcc-9.3.0/netlib-scalapack-2.1.0-ohwhrs5jk5ssyh5umfqogqfxcfpbtys7/lib]
+    dir 22 is [/calculate/cdev/software/spack-dealii-9.2.0-mumps/opt/spack/linux-ubuntu18.04-x86_64/gcc-9.3.0/superlu-dist-6.4.0-tvonbrlojpm5j6iqbcw7r6kdewlyyxyx/lib]
+    dir 23 is [/calculate/cdev/software/spack-dealii-9.2.0-mumps/opt/spack/linux-ubuntu18.04-x86_64/gcc-9.3.0/openblas-0.3.12-62xddeiel3mj5o7badblndqvpjsxosg5/lib]
+    dir 24 is [/calculate/cdev/software/spack-dealii-9.2.0-mumps/opt/spack/linux-ubuntu18.04-x86_64/gcc-9.3.0/hdf5-1.10.7-4bgdwe7vktfaz3umkhbxecaipej2hvhd/lib]
+    dir 25 is [/calculate/cdev/software/spack-dealii-9.2.0-mumps/opt/spack/linux-ubuntu18.04-x86_64/gcc-9.3.0/parmetis-4.0.3-2cqf7lr2keoakjufgwyhspj5nm764b5a/lib]
+    dir 26 is [/calculate/cdev/software/spack-dealii-9.2.0-mumps/opt/spack/linux-ubuntu18.04-x86_64/gcc-9.3.0/metis-5.1.0-aene2vvuincrglihb3zbg7du5qal5lfr/lib]
+    dir 27 is [/calculate/cdev/software/spack-dealii-9.2.0-mumps/opt/spack/linux-ubuntu18.04-x86_64/gcc-9.3.0/sundials-3.2.1-vrhrwvbkpjalsml2axc46tv5bi7wtis4/lib]
+    dir 28 is [/calculate/cdev/software/spack-dealii-9.2.0-mumps/opt/spack/linux-ubuntu18.04-x86_64/gcc-9.3.0/symengine-0.6.0-k4iro46jhm52xxoj5u4sl2c23q32nosk/lib]
+    dir 29 is [/calculate/cdev/software/spack-dealii-9.2.0-mumps/opt/spack/linux-ubuntu18.04-x86_64/gcc-9.3.0/gmp-6.1.2-77cgajq4x2gcsga7ukevlh4i2d6wmqlm/lib]
+      dir 2 must precede it due to runtime library [libgmp.so.10]
+    dir 30 is [/calculate/cdev/software/spack-dealii-9.2.0-mumps/opt/spack/linux-ubuntu18.04-x86_64/gcc-9.3.0/mpc-1.1.0-dniikh7p4redsicol7y2c2kh4nqr4dhn/lib]
+    dir 31 is [/calculate/cdev/software/spack-dealii-9.2.0-mumps/opt/spack/linux-ubuntu18.04-x86_64/gcc-9.3.0/mpfr-4.0.2-uq5artb5jlkzvrixkzxw6btkq5yuwpcu/lib]
+      dir 1 must precede it due to runtime library [libmpfr.so.6]
+
+  Some of these libraries may not be found correctly.
+Call Stack (most recent call first):
+  CMakeLists.txt:151 (DEAL_II_INVOKE_AUTOPILOT)
+
+
+-- Generating done
+-- Build files have been written to: /calculate/cdev/Documents/GIT/StructuralOptimization/build

@@ -1,0 +1,130 @@
+# Listing of Parameters
+# ---------------------
+# Name of the analysis to prefix the output files.
+set Analysis name    = elasticity-linear-2d-stdBVP
+
+# elasticityLin | elasticityNonLin | electroElasticityLin etc
+set BVP Type         = elasticityLin
+
+# Do you want to switch off vtu out put for testing?
+set Testing mode     = true
+
+# Destination path to write the output files.
+set Destination path = ./results/
+
+# Do you want to output mesh?
+set Mesh Output      = false
+
+# Do you want to string output?
+set Verbose Output      = false
+
+# std | edd | opt ; i.strain standard or embedded domain or optimization
+set Problem Type     = std
+
+# Number of space dimensions.
+set dim              = 2
+
+subsection Base
+  # Point 1: x,y,(z) (hyper_rectangle)
+  set Base Point1      = -1,-1,-1
+
+  # Point 2: x,y,(z) (hyper_rectangle)
+  set Base Point2      = 1,1,1
+
+  # Number of global refinements
+  set Base refinements = 1
+  
+  # Desired narrow for mesh tracking.
+  set Desired narrow = 0.1
+
+end
+
+
+subsection Domain
+  # abaqus | hyper_rectangle |
+  set Geometry name = hyper_rectangle
+
+  subsection Hyper Rectangle
+    # Point 1: x,y,(z) (hyper_rectangle)
+    set Hyper Rectangle Point1      = -0.79,-0.39,-0.39
+
+    # Point 2: x,y,(z) (hyper_rectangle)
+    set Hyper Rectangle Point2      = 0.81,0.41,0.41
+
+    # Subdivision in : x,y,(z) (hyper_rectangle)
+    set Hyper Rectangle Subdivisions = 2,1,1
+    
+    # Number of global refinements
+    set Hyper Rectangle refinements = 2
+  end
+
+  subsection Boundary
+    # List of boundary IDs to assign to a boundary, if two boundaries satisfy
+    # the condition only the first shall survive
+    set Boundary IDs   = 1,2,3,4
+
+    # List of boundary components to be considered while deciding the boundary
+    # ID
+    set Boundary comp  = 0,1,0,1
+
+    # List of coordinates of the boundary, each value correspond to the
+    # component prescribed above.
+    set Boundary coord = -0.79,0.41,0.81,-0.39
+
+    # List of tolerance for each value to satisfy
+    set Boundary tol   = 1e-4,1e-4,1e-4,1e-4
+  end
+
+end
+
+subsection BVP
+  # Basis function polynomial degree
+  set Polynomial degree = 1
+
+  subsection Dirichlet BC
+    # List of Dirichlet IDs
+    set Dirichlet ID    = 1,1
+
+    # List of Dirichlet comp
+    set Dirichlet comp  = 0,1
+
+    # List of Dirichlet value
+    set Dirichlet value = 0,0
+  end
+
+  subsection Neumann BC
+    # List of Neumann IDs
+    set Neumann ID    = 3
+
+    # List of Dirichlet comp
+    set Neumann comp  = 1
+
+    # List of Neumann value
+    set Neumann value = 1
+
+  end
+
+end
+
+subsection Material
+
+  # Lamé's first parameter
+  set lambda = 8108.0
+
+  # Lamé's second parameter, shear modulus sometimes denoted as G
+  set mu     = 337.8
+end
+
+subsection Solver
+  # Max number of iteration, actual max iter = no_of_rows * max_iter
+  set Max iterations   = 10
+
+  # Tolerance for iterative solver: actual_tol = _system_rhs.l2_norm() *
+  # solver_tol
+  set Solver Tolerance = 1e-9
+
+  # Name of solver: CG, Direct, Amesos_Mumps
+  set Solver name      = Amesos_Mumps
+end
+
+

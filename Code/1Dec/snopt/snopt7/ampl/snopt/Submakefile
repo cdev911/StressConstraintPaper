@@ -1,0 +1,43 @@
+#-----------------------------------------------------------------------
+# Submakefile :: ampl/snopt
+#-----------------------------------------------------------------------
+
+ampl_c_FILES   = snopt
+ampl_c_O       = $(ampl_c_FILES:%=$(ampl_c_OBJDIR)/%.o)
+
+ampl_c_INCLUDE = -I$(INCDIR) -I$(AMPL_SRCDIR)
+ampl_c_LIBRARY = $(amplLIB) $(SNOPT_LIBS)
+
+#-----------------------------------------------------------------------
+
+all_ampl: ampl_snopt_c
+clean: clean_ampl_c
+veryclean: veryclean_ampl_c
+distclean: distclean_ampl_c
+
+#-----------------------------------------------------------------------
+
+ampl_snopt_c: src_snopt ampl_snopt_c_dir ampl_solver $(BINDIR)/snampl_c
+
+ampl_snopt_c_dir: ampl_topobj
+	if [ ! -d $(ampl_c_OBJDIR) ]; then mkdir $(ampl_c_OBJDIR); fi
+
+$(BINDIR)/snampl_c: bin_dir $(ampl_c_O)
+	$(FC) $(FCFLAGS) -o $@ $(ampl_c_O) $(ampl_c_LIBRARY) $(FCLIBS) -ldl
+
+$(ampl_c_OBJDIR)/%.o : $(ampl_c_SRCDIR)/%.c
+	$(CC) $(CFLAGS) $(ampl_c_INCLUDE) -c $< -o $@
+
+#-----------------------------------------------------------------------
+
+clean_ampl_c:
+	$(CLEAN) rm -f $(ampl_c_OBJDIR)/*.o
+
+veryclean_ampl_c: clean_ampl_c
+	$(CLEAN) rm -f $(BINDIR)/snampl_c
+
+distclean_ampl_c: veryclean_ampl_c
+
+#-----------------------------------------------------------------------
+
+.PHONY: ampl_snopt_c ampl_snopt_c_dir clean_ampl_c veryclean_ampl_c distclean_ampl_c

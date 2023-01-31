@@ -1,0 +1,1137 @@
+\chapter{Continuum Design Sensitivity Analysis}
+
+The following chapter is based on the work of \cite{arora1992variational, arora_1993, choi_kim_2010}.
+
+\section{Material Derivative Concept}
+
+We introduce a continuum body $\cB$, its initial configuration $\cB_0$ and a perturbed configuration $\cB_t$, where $t$ stands for a time-like parametrization. The geometry of the body $\cB_t$ is defined by a mapping $\psi : \tens{X} \rightarrow \tens{x}$ which is given by
+%
+\begin{equation}
+	\tens{x} = \psi ( \tens{x}, t ) = \tens{x}_0 + t\tens{\theta}
+\end{equation}
+%
+where $\theta$ is the so-called design velocity field 
+%
+\begin{equation}
+	\theta = \sens{\tens{x}}{t} = \sens{\psi ( \tens{x}, t ) }{t}.
+\end{equation}
+%
+Let us define a scalar field measure $z(\tens{x}(t),t)$ over $\cB$. The material (total) derivative of $z$ w.r.t. the time parameter $t$ is given by
+%
+\begin{equation}
+	\total{z(\tens{x},t)}{t} = \lim_{t \rightarrow 0} \left[ \frac{z ( \tens{x} ,t ) - z ( \tens{x}_0,0 ) }{t} \right] = \sens{z}{t} \bigg|_{\tens{x} = const} + \sens{z}{\tens{x}} \bigg|_{t = 0} \cdot \sens{\tens{x}}{t} \bigg|_{t = 0}.
+\end{equation}
+%
+where the first term is referred to as the local rate of change of $z$ or, in other words, explicit (time) derivative of $z$ w.r.t. $t$. The second term is called the convective term, it utilizes the chain rule of differentiation to take into account the implicit function $\tens{x} (t)$. 
+
+The material derivative from now on will be written using a following notation
+%
+\begin{equation}
+\dot{z} = z' + \grad_x z \cdot \tens{\theta}
+\label{eq:matder}
+\end{equation}
+%
+where the dot $\dot{z}$ symbolizes the material (total) derivative, the prime symbol $z'$ stands for explicit time derivative and $\grad_x z = \grad z$ is the shape gradient of $z$. 
+
+In the following, some expressions for material derivative of different types of quantities are listed.
+%
+\begin{itemize}
+\item Vector field:
+\begin{equation}
+\dot{\tens{u}} = \tens{u}' + \grad \tens{u} \tens{\theta}
+\end{equation}
+
+\item Gradient of a scalar field:
+\begin{equation}
+\begin{split}
+\dot{(\grad z)} 
+&= \grad z' + \grad (\grad z) \tens{\theta}\\
+&= \grad \dot{z} - \grad z \grad \tens{\theta}
+\end{split}
+\end{equation}
+
+\item Gradient of a vector field:
+\begin{equation}
+\dot{(\grad \tens{u})} = \grad \dot{\tens{u}} - \grad \tens{u} \cdot \grad {\tens{\theta}}
+\end{equation}
+
+\item Strain tensor:
+\begin{equation}
+\begin{split}
+\dot{\tens{\epsilon}} (\tens{u})
+&= \tens{\epsilon}'(\tens{u}) + \grad \tens{\epsilon} \cdot \tens{\theta}\\
+&= \tens{\epsilon}(\tens{u}') + \grad \tens{\epsilon} \cdot \tens{\theta}\\
+&= \tens{\epsilon}(\dot{\tens{u}}) - \half \[ \grad \tens{u} \cdot \grad \tens{\theta} +  \[ \grad \tens{u} \cdot \grad \tens{\theta} \]^T \]
+\end{split}
+\end{equation}
+
+\item Volume differential
+\begin{equation}
+\dot{(\dV)} = \diver \tens{\theta} \dV
+\end{equation}
+
+\item Area differential
+\begin{equation}
+\dot{(\dA)} = H  ( \tens{\theta} \cdot \tens{n}) \dA
+\end{equation}
+
+\item Volume integral
+\begin{equation}
+\begin{split}
+\dot{\psi} 
+&= \IntB \dot{f} \dV + \IntB f \dot{(\dV)}\\
+&= \IntB f' \dV + \IntG f \[ \tens{\theta} \cdot \tens{n} \] \dA
+\end{split}
+\label{eq:volumeintegralder}
+\end{equation}
+
+\item Area integral
+\begin{equation}
+\begin{split}
+\dot{\psi}
+&= \IntG \dot{g} \dA + \IntG g \dot{(\dA)}\\
+&= \IntG \dot{g} \dA + \IntG g H \[ \tens{\theta} \cdot \tens{n} \] \dA\\
+&= \IntG g' \dA + \IntG \grad g \cdot \tens{\theta} \dA + \IntG g H \[ \tens{\theta} \cdot \tens{n} \] \dA
+\end{split}
+\label{eq:areaintegralder}
+\end{equation}
+
+\item Bilinear form
+\begin{equation}
+\begin{split}
+\frac{d}{d\tau} a(\tens{u}, \delta \tens{u})
+&= \frac{d}{d\tau} \IntB c(\tens{u}, \delta \tens{u}) \dV \\
+&= \IntB c'(\tens{u}, \delta \tens{u}) \dV + \IntG c(\tens{u}, \delta \tens{u}) \[ \tens{\theta \cdot \tens{n}} \] \dA\\
+&= \IntB c(\tens{u}', \delta \tens{u}) + c(\tens{u}, \[\delta \tens{u}\]') \dV + \IntG c(\tens{u}, \delta \tens{u}) \[ \tens{\theta \cdot \tens{n}} \] \dA\\
+&= a(\tens{u}', \delta \tens{u}) + a(\tens{u}, \[\delta \tens{u}\]') + a_{\Gamma}(\tens{u}, \delta \tens{u}) \\
+\end{split}
+\label{eq:bilinearformder}
+\end{equation}
+%
+As shown in \cite{choi_kim_2010}, $\delta \tens{u}$ is arbitrary and the following relation holds
+%
+\begin{equation}
+\dot{\[\delta \tens{u}\]} = \[\delta \tens{u}\]' + \grad \delta \tens{u} \tens{\theta} = 0.
+\end{equation}
+%
+Therefore, we simplify \eqref{eq:bilinearformder} to
+%
+\begin{equation}
+\begin{split}
+\frac{d}{d\tau} a(\tens{u}, \delta \tens{u})
+&= - a(\grad \tens{u} \tens{\theta}, \delta \tens{u}) - a(\tens{u}, \grad \delta \tens{u} \tens{\theta}) + a_{\Gamma}(\tens{u}, \delta \tens{u}) + a(\dot{\tens{u}}, \delta \tens{u}) \\
+\end{split}
+\label{eq:bilinearformder2}
+\end{equation}
+%
+
+\end{itemize}
+
+%-------------------------Direct Method---------------
+
+\section{The Direct Method}
+
+\subsection{Eigenvalue}
+
+The following derivation is based on the work in \cite{choi_kim_2010} where a general procedure to derive eigenvalue sensitivity is shown. The general eigenvalue sensitivity expression is given in terms of contributions from both body and boundary integrals. For the specifics of this work, the sensitivity expression has been further adapted and transformed into pure boundary integral. We start by introduction of a structural eigenvalue problem in the variational form
+%
+\begin{equation}
+ a_{\Omega} \(\tens{\phi}, \delta \tens{\phi} \) =  \lambda d_{\Omega} \( \tens{\phi}, \delta \tens{\phi} \)
+ \label{eq:eigval_variational}
+\end{equation}
+%
+where the bilinear form on the left hand side of \eqref{eq:eigval_variational} corresponds to stiffness properties and is equivalent to that from the static elasticity problems
+%
+\begin{equation}
+a_{\Omega} \(\tens{\phi}, \delta \tens{\phi} \) = \IntB \grad{\tens{\phi}} : \tens{E} : \grad{\delta \tens{\phi}} \dV.
+\end{equation}
+%
+The bilinear form on the right hand side of \eqref{eq:eigval_variational} counts in the inertial effects due to mass distribution and is defined as
+%
+\begin{equation}
+d_{\Omega} \(\tens{\phi}, \delta \tens{\phi} \) = \IntB \rho \: \tens{\phi} \cdot \delta \tens{\phi} \dV.
+\end{equation}
+%
+The sensitivity of a selected eigenvalue is derived directly from \eqref{eq:eigval_variational} under the assumptions that the eigenvalue is simple and that a corresponding eigenvector is mass-orthonormalized, i.e.
+%
+\begin{equation}
+d_{\Omega} \(\tens{\phi},\tens{\phi} \) = 1.
+\end{equation}
+%
+Material derivative of \eqref{eq:eigval_variational} is given by
+%
+\begin{equation}
+\total{}{\tau} a_{\Omega} \(\tens{\phi}, \delta \tens{\phi} \) = \total{}{\tau} \[ \lambda d_{\Omega} \( \tens{\phi}, \delta \tens{\phi} \) \]
+\end{equation}
+%
+which yields
+%
+\begin{equation}
+\total{}{\tau} a_{\Omega} \(\tens{\phi}, \delta \tens{\phi} \) =   \dot{\lambda} d_{\Omega} \( \tens{\phi}, \delta \tens{\phi} \) + \lambda \total{}{\tau} \[ d_{\Omega} \( \tens{\phi}, \delta \tens{\phi} \) \].
+\label{eq:matder_eigval}
+\end{equation}
+%
+By making use of the formula for the material derivative of a volume integral in \eqref{eq:volumeintegralder} we arrive at
+%
+\begin{equation}
+\[ a_{\Omega} \(\tens{\phi}, \delta \tens{\phi} \) \]' = \IntB c \( \tens{\phi}', \tens{\delta \phi} \) + c \( \tens{\phi}, \tens{\delta \phi}' \) \dV + \IntG c \( \tens{\phi}, \tens{\delta \phi} \) \[\tens{\theta}  \cdot \tens{n} \] \dA,
+\end{equation}
+%
+\begin{equation}
+\[ d_{\Omega} \(\tens{\phi}, \delta \tens{\phi} \) \]' = \IntB e \( \tens{\phi}', \tens{\delta \phi} \) + e \( \tens{\phi}, \tens{\delta \phi}' \) \dV + \IntG e \( \tens{\phi}, \tens{\delta \phi} \) \[\tens{\theta}  \cdot \tens{n} \] \dA.
+\end{equation}
+%
+By additionally employing \eqref{eq:matder} and noting that if $\tens{\phi}$ is a solution to the variational problem \eqref{eq:eigval_variational} and $\delta \tens{\phi}$ is an admissible test function then
+%
+\begin{equation}
+\dot{\tens{\phi}} = \tens{\phi}' + \grad{\tens{\phi}} \tens{\theta} = 0,
+\end{equation}
+%
+\begin{equation}
+\dot{\[\delta \tens{\phi}\]} = \delta \tens{\phi}' + \grad{\[\delta \tens{\phi}\]} \tens{\theta} = 0.
+\label{eq:testeigeval_matder}
+\end{equation}
+%
+By combining eqs \eqref{eq:matder_eigval} - \eqref{eq:testeigeval_matder} and choosing $\delta \tens{\phi} = \tens{\phi}$ (due to arbitrariness of the test function) we obtain a general expression for the eigenvalue sensitivity
+%
+\begin{equation}
+\begin{split}
+\dot{\lambda} =& 2 \IntB -c \( \tens{\phi}, \grad{\tens{\phi}} \tens{\theta} \) + \lambda e \( \tens{\phi}, \grad{\tens{\phi}} \tens{\theta} \) \dV\\
+&+ \IntG \[c \( \tens{\phi}, \tens{\phi} \) + \lambda e \( \tens{\phi}, \tens{\phi}   \) \] \[\tens{\theta}  \cdot \tens{n} \] \dA.
+\end{split}
+\label{eq:eigval_sens_general}
+\end{equation}
+%
+As we have mentioned before, the sensitivity expression needs to be adapted to the specifics of embedding domain discretization, i.e. expressed exclusively as boundary integral. Therefore, we integrate by parts the left hand side in the body integral term in eq. \eqref{eq:eigval_sens_general} as follows
+%
+\begin{equation}
+\begin{split}
+&\IntB -c \( \tens{\phi}, \grad{\tens{\phi}} \tens{\theta} \) + \lambda e \( \tens{\phi}, \grad{\tens{\phi}} \tens{\theta} \) \dV\\ &=\IntB - \grad{\tens{\phi}} : \tens{E} : \grad \[ \grad{\tens{\phi}} \tens{\theta} \] + \lambda \: \rho \: \tens{\phi} \cdot \[ \grad{\tens{\phi}} \tens{\theta} \] \dV \\
+&= - \IntG \[ \grad \tens{\phi} : \tens{E} \] \tens{n} \cdot \[ \grad \tens{\phi} \tens{\theta} \] \dA \\
+& + \IntB \diver \[ \grad \tens{\phi} : \tens{E} \] \cdot \[ \grad \tens{\phi} \tens{\theta} \] - \lambda \: \rho \: \tens{\phi} \cdot \[ \grad \tens{\phi} \tens{\theta} \] \dV
+\end{split}
+\label{eq:eigval_sens_deriv}
+\end{equation}
+%
+In order to get rid of the body integral term from eq. \eqref{eq:eigval_sens_deriv} we recall the dynamic equilibrium equation in which the solution vector takes the form of a harmonic oscillation with frequency $\omega$ and eigenvector $\tens{\phi}$, i.e $\tens{u} = \tens{\phi} e^{j\omega t}$
+%
+\begin{equation}
+\begin{split}
+\IntB \rho \: \ddot{\tens{u}} \cdot \delta \tens{u} \dV &= \IntB \diver {\tens{\sigma}} \cdot \delta \tens{u} \dV \\
+\IntB \rho \: \lambda \: \tens{\phi} \cdot \delta \tens{u} \dV &= \IntB \diver \[ \grad \tens{\phi} : \tens{E} \] \cdot \delta \tens{u} \dV
+\end{split}
+\label{eq:dynamiceq}
+\end{equation}
+%
+In the following we note that the expression $\grad \tens{\phi} \tens{\theta}$ in \eqref{eq:eigval_sens_deriv} is a compatible test function. Hence, the body integral term in \eqref{eq:eigval_sens_deriv} is in fact equivalent to \eqref{eq:dynamiceq}, therefore it vanishes. In the end, we obtain a following eigenvalue sensitivity expression
+%
+\begin{equation}
+\begin{split}
+\dot{\lambda} =& - 2 \IntG \[\grad{\tens{\phi}} \tens{n}\] \[\tens{E} : \grad{\tens{\phi}} \] \cdot \tens{n} \[\tens{\theta}  \cdot \tens{n} \] \dA\\
+&+ \IntG \grad{\tens{\phi}} : \tens{E} : \grad{\tens{\phi}} \[\tens{\theta}  \cdot \tens{n} \] \dA\\
+&- \IntG \lambda \rho \: \tens{\phi} \cdot \tens{\phi} \[\tens{\theta}  \cdot \tens{n} \] \dA
+\end{split}
+\end{equation}
+
+%----------------------Piezoelectric Eigevalue----------------------
+
+\section{Piezoelectric Eigenvalue}
+%
+In a similar manner as in the case of the mechanical eigenvalue, we define the weak form of equilibrium of the piezoelectric eigenvalue problem:
+%
+\begin{equation}
+a^e(\tens{y}, \delta \tens{y}) + a^p(\phi, \delta \tens{y}) + a^p(\delta \phi, \tens{y}) - a^d(\phi, \delta \phi) = \lambda d(\tens{y}, \delta \tens{y})
+\label{eq:piezo_evp}
+\end{equation}
+%
+where each of the bilinear forms in \eqref{eq:piezo_evp} is defined as follows:
+%
+\begin{equation}
+a^e(\tens{y}, \delta \tens{y}) = \IntB \gradsym \tens{y} : \tens{E} : \gradsym \delta \tens{y} \dV
+\label{eq:bilinear_piezo_ae}
+\end{equation}
+%
+\begin{equation}
+a^p(\phi, \delta \tens{y}) = \IntB \grad \phi \cdot \tens{P} : \gradsym \delta \tens{y} \dV
+\label{eq:bilinear_piezo_ap}
+\end{equation}
+%
+\begin{equation}
+a^p(\delta \phi, \tens{y}) = \IntB \grad \delta \phi \cdot \tens{P} : \gradsym \tens{y} \dV
+\label{eq:bilinear_piezo_ap2}
+\end{equation}
+%
+\begin{equation}
+a^d(\phi, \delta \phi) = \IntB \grad \phi \cdot \tens{D} \cdot \grad \delta \phi \dV
+\label{eq:bilinear_piezo_ad}
+\end{equation}
+%
+\begin{equation}
+d(\tens{y}, \delta \tens{y}) = \IntB \rho \tens{y} \cdot \delta \tens{y} \dV
+\label{eq:bilinear_piezo_d}
+\end{equation}
+%
+We apply the material derivative to the equilibrium equation in \eqref{eq:piezo_evp}:
+%
+\begin{equation}
+\frac{d}{d \tau} (a^e(\tens{y}, \delta \tens{y}) + a^p(\phi, \delta \tens{y}) + a^p(\delta \phi, \tens{y}) - a^d(\phi, \delta \phi)) = \frac{d}{d \tau} (\lambda d(\tens{y}, \delta \tens{y}))
+\label{eq:piezo_evp_der}
+\end{equation}
+%
+and use the formula for the material derivative of a bilinear form \eqref{eq:bilinearformder2} to obtain
+%
+\begin{equation}
+\begin{split}
+&- a^e(\grad \tens{y} \cdot \tens{\theta}, \delta \tens{y}) - a^e(\tens{y}, \grad \delta \tens{y} \cdot \tens{\theta}) + a^e_{\Gamma}(\tens{y}, \delta \tens{y}) + a^e(\dot{\tens{y}}, \delta \tens{y}) \\
+&- a^p(\grad \phi \cdot \tens{\theta}, \delta \tens{y}) - a^p(\phi, \grad \delta \tens{y} \cdot \tens{\theta}) + a^p_{\Gamma}(\phi , \delta \tens{y}) + a^p(\dot{\phi}, \delta \tens{y}) \\
+&- a^p(\grad \delta \phi \cdot \tens{\theta}, \tens{y}) - a^p(\delta \phi, \grad \tens{y} \cdot \tens{\theta}) + a^p_{\Gamma}(\delta \phi , \tens{y}) + a^p(\delta \phi, \dot{\tens{y}}) \\
+&+ a^d(\grad \phi \cdot \tens{\theta}, \delta \phi) + a^d(\phi, \grad \delta \phi \cdot \tens{\theta}) - a^d_{\Gamma}(\phi, \delta \phi) - a^d(\dot{\phi}, \delta \phi) \\
+=&\dot{\lambda} \: d(\tens{y}, \delta \tens{y}) - \lambda \[d(\grad \tens{y} \cdot \tens{\theta}, \delta \tens{y}) - d(\tens{y}, \grad \delta \tens{y} \cdot \tens{\theta}) + d_{\Gamma}(\tens{y}, \delta \tens{y}) + d(\dot{\tens{y}}, \delta \tens{y})\] \\
+\end{split}
+\label{eq:piezo_evp_der2}
+\end{equation}
+%
+Eq. \eqref{eq:piezo_evp_der2} contains expressions with material derivatives of the eigenvector and eigenpotential. We get rid of these expressions by choosing $\delta \tens{y} = \tens{y}$ and $\delta \phi = \phi$. Then, the sum of the bilinear forms containing $\dot{\tens{y}}$ and $\dot{\phi}$ vanishes
+%
+\begin{equation}
+a^e(\dot{\tens{y}}, \tens{y}) + a^p(\dot{\phi}, \tens{y}) + a^p(\phi, \dot{\tens{y}}) - a^d(\dot{\phi}, \phi) - \lambda d(\dot{\tens{y}}, \tens{y}) = 0
+\end{equation}
+%
+since it represents the equilibrium equation, in which $\dot{\tens{y}}$ and $\dot{\phi}$ are compatible test functions. Assuming that the eigenvectors are mass-orthonormalized, it holds true that $d(\tens{y}, \tens{y}) = 1$. After the simplifications, we rewrite the expression for the material derivative of a simple eigenvalue in a piezoelectric system as
+%
+\begin{equation}
+\begin{split}
+\dot{\lambda}
+=& - 2 \: a^e(\tens{y}, \grad \tens{y} \cdot \tens{\theta}) + a^e_{\Gamma}(\tens{y}, \tens{y})
+- 2 \: a^p(\grad \phi \cdot \tens{\theta}, \tens{y}) - 2 \: a^p( \phi, \grad \tens{y} \cdot \tens{\theta}) + 2 \: a^p_{\Gamma}(\delta \phi , \tens{y}) \\
+&+ 2 \: a^d(\phi, \grad \phi \cdot \tens{\theta}) - a^d_{\Gamma}(\phi, \phi) + 2 \: \lambda \: d(\tens{y}, \grad \tens{y} \cdot \tens{\theta}) - \lambda \: d_{\Gamma}(\tens{y}, \tens{y})
+\end{split}
+\label{eq:piezo_eigval_matder}
+\end{equation}
+%
+By making use of the definitions from Eqs. \eqref{eq:bilinear_piezo_ae}-\eqref{eq:bilinear_piezo_d} and by considering that the piezoelectric system contains both purely elastic and piezoelectric phases, we may rewrite \eqref{eq:piezo_eigval_matder} as
+%
+\begin{equation}
+\dot{\lambda} = \IntGp \[ A - 2 \: B \] \[ \tens{\theta} \cdot \tens{n} \] \dA
++ \IntGs \[ C - 2 \: D \] \[\tens{\theta} \cdot \tens{n}\] \dA
+\label{eq:piezo_eigval_matder2}
+\end{equation}
+%
+where
+%
+\begin{equation}
+\begin{split}
+A = \gradsym \tens{y} : \tens{E}_p : \gradsym \tens{y}
+\\
++ 2 \: \grad \phi \cdot \tens{P} : \gradsym \tens{y}
+\\
+- \grad \phi \cdot \tens{D} \cdot \grad \phi
+\\
+- \lambda \: \rho_p \: \tens{y} \cdot \tens{y}
+\end{split}
+\end{equation}
+%
+\begin{equation}
+\begin{split}
+B =  \[ \gradsym \tens{y} \cdot \tens{n} \] \[ \gradsym \tens{y} : \tens{E}_p \] \cdot \tens{n}
+\\
++ \[ \gradsym \tens{y} \cdot \tens{n} \] \[ \grad \phi \cdot \tens{P} \] \cdot \tens{n}
+\\
++ \[ \grad \phi \cdot \tens{n} \] \[ \tens{P} : \gradsym \tens{y} \] \cdot \tens{n}
+\\
+- \[ \grad \phi \cdot \tens{n} \] \[ \grad \phi \cdot \tens{D} \] \cdot \tens{n}
+\end{split}
+\end{equation}
+%
+\begin{equation}
+\begin{split}
+C =  \gradsym \tens{y} : \tens{E}_s : \gradsym \tens{y}
+\\
+- \lambda \: \rho_s \: \tens{y} \cdot \tens{y}
+\end{split}
+\end{equation}
+%
+\begin{equation}
+\begin{split}
+D =  \[ \gradsym \tens{y} \cdot \tens{n} \] \[ \gradsym \tens{y} : \tens{E}_s \] \cdot \tens{n}
+\end{split}
+\end{equation}
+%
+
+
+%----------------------Electromechanical Coupling Coefficient---------
+
+\section{Electromechanical Coupling Coefficient (EMCC)}
+%
+The Electromechanical Coupling Coefficient (EMCC) is defined as
+%
+\begin{equation}
+k^2 = \frac{(\tens{U}^T \: \tens{K}_{u \phi} \: \tens{\Phi})^2}{(\tens{\Phi}^T \: \tens{K}_{\phi \phi} \: \tens{\Phi})(\tens{U}^T \: \tens{K}_{u u} \: \tens{U})}
+\end{equation}
+%
+It can be approximated by:
+%
+\begin{equation}
+k^2 \cong \frac{\lambda_a - \lambda_r}{\lambda_r}
+\end{equation}
+%
+The material derivative of EMCC squared is given by:
+%
+\begin{equation}
+\frac{d}{d \tau} (k^2) = \frac{\dot{\lambda_a}}{\lambda_r} - \frac{\dot{\lambda_r} \lambda_a}{\lambda_r^2}
+\end{equation}
+%
+which gives
+%
+\begin{equation}
+\dot{k} = \frac{ \dot{\lambda_a} \lambda_r - \dot{\lambda_r} \lambda_a}{2 k \lambda_r^2} = \frac{ \dot{\lambda_a} \lambda_r - \dot{\lambda_r} \lambda_a}{2 \sqrt{\frac{\lambda_a - \lambda_r}{\lambda_r}} \lambda_r^2}.
+\end{equation}
+%
+The material derivatives of the resonance and antiresonance eigenvalues, $\dot{\lambda_r}$ and $\dot{\lambda_a}$ respectively, are computed using Eq. \eqref{eq:piezo_eigval_matder2}.
+
+%----------------------------Adjoint method------------------------
+
+\section{The Adjoint Method}
+%
+We introduce a general form of the system response functional
+%
+\begin{equation}
+\cF = \IntB G \dV + \IntD g \dA + \IntN h \dA.
+\end{equation}
+%
+Evaluation of material derivative of the response functional can be done directly or by introduction of the so-called adjoint problem. The former is called the direct differentiation method and requires direct computation of material derivatives of the state variables. The material derivative of an arbitrary response functional is given by
+%
+\begin{equation}
+\dot{\cF} = \IntB \dot{G} \dV + \IntB G \dot{(\dV)} + \IntD \dot{g} \dA + \IntD g \dot{(\dA)} + \IntN \dot{h} \dA + \IntN h \dot{(\dA)}.
+\label{eq:responsetotalder}
+\end{equation}
+%
+The adjoint method presents itself as an attractive alternative to the direct differentiation method as it offers a possibility by defining an additional, adjoint boundary value problem $\cW^a$ in which the material derivative of the state variable serves as the test function. Due to that, the direct differentiation of the state fields, which often times is computationally very expensive, is not required.
+
+The main step in the adjoint method is to introduce a weak form of equilibrium equation, in which the variations of the state fields have been replaced by the so-called adjoint variables. This forms an augmented functional
+%
+\begin{equation}
+\cL = \cF + \cW^a = \IntB \bar{G} \dV + \IntD \bar{g} \dA + \IntN \bar{h} \dA
+\end{equation}
+%
+where $\cW^a = 0$. Additionally, by employing variational calculus it was proved that $\delta\cW^a = 0$. \cite{arora1992variational} Moreover, by exploiting the variational principle for design sensitivity analysis, it is required that the variation of the augmented functional w.r.t. the primary state fields vanishes, i.e. $\tilde{\delta}\cL = 0$. When the material derivative of the augmented functional is considered, the variational principle implies that the sum of all the terms that contain the derivatives of the primary state fields are zero. In the end, it holds true that
+%
+\begin{equation}
+\dot{\cF} = \dot{\cL} - \dot{\cW^a} = \dot{\cL}
+\end{equation}
+%
+This means that the total derivative of the response functional can be computed as the total derivative of the augmented functional where the adjoint variables, introduced by $\cW^a$, are computed by solving the so-called adjoint problem.
+
+By employing boundary integral method, as shown in \cite{arora_1993}, the material derivative of the augmented functional is obtained by making use of the material derivative expressions for volume and area integrals, \eqref{eq:volumeintegralder} and \eqref{eq:areaintegralder}, respectively. We get
+%
+\begin{equation}
+\begin{split}
+\dot{\cF} =& \IntB \bar{G}' \dV + \IntG \bar{G} \[ \tens{\theta} \cdot \tens{n} \] \dV\\
+&+ \IntD \bar{g}' \dA + \IntD \[ \grad \bar{g} \cdot \tens{n} + \bar{g} H \] \[ \tens{\theta} \cdot \tens{n} \] \dA\\
+&+ \IntN \bar{h}' \dA + \IntN \[ \grad \bar{h} \cdot \tens{n} + \bar{h} H \] \[ \tens{\theta} \cdot \tens{n} \] \dA.
+\end{split}
+\label{eq:bimderivative}
+\end{equation}
+%
+%--------------------------------Linear elasticity------------------------------------
+%
+\subsection{Linear Elasticity}
+%
+The weak form of equilibrium for linear elastic problem in which the adjoint variable is introduced as the test function is given by
+%
+\begin{equation}
+\cW^a = -\IntB \tens{\sigma} : \tens{\epsilon}^a \dV + \IntB \tens{b} \cdot \tens{u}^a \dV + \IntN \bar{\tens{t}} \cdot \tens{u}^a \dA + \IntD \tens{t} \cdot \bar{\tens{u}}^a = \tens{0}
+\end{equation}
+%
+The integrands of the augmented functional are then defined as
+%
+\begin{equation}
+\begin{split}
+\bar{G} &= G - \tens{\sigma} : \tens{\epsilon}^a + \tens{b} \cdot \tens{u}^a\\
+\bar{g} &= g + \tens{t} \cdot \bar{\tens{u}}^a\\
+\bar{h} &= h + \bar{\tens{t}} \cdot \tens{u}^a
+\end{split}
+\label{eq:integrandbar}
+\end{equation}
+%
+%-----------------------------Nonlinear elasticity-------------------------------------
+%
+\subsection{Nonlinear Elasticity}
+%
+Bilinear form associated with the stored energy:
+
+\begin{equation}
+a \( \tens{\varphi}, \delta \tens{\varphi} \) = \IntBo \chi \tens{S} : \delta \tens{E} \dV
+\end{equation}
+%
+Linear form associated with the external force:
+%
+\begin{equation}
+l \( \delta \tens{\varphi} \) = \IntNo \bar{\tens{T}} \cdot \delta \tens{\varphi} \dA
+\end{equation}
+%
+We introduce a definition of strain linear form $e^I \( \bullet \)$ and strain bilinear form $e^{II} \( \bullet,\bullet  \)$ to express the variations and partial derivatives of the Green-Lagrange strain in a simpler form. The strain linear form of an arbitrary 1st order tensor $\bullet$ is:
+%
+\begin{equation}
+e^I \( \bullet \) = \[ \tens{F}^T \cdot \grad_X (\bullet) \]^{sym}
+\end{equation}
+%
+\begin{equation}
+e^{II} \( \bullet, \bullet \) = \[ \grad_X^T (\bullet) \cdot \grad_X (\bullet) \]^{sym}
+\end{equation}
+%
+\begin{equation}
+e^I \( \delta \tens{\varphi} \) = \[ \tens{F}^T \cdot \grad_X \delta \tens{\varphi} \]^{sym}
+\end{equation}
+%
+\begin{equation}
+e^I \( \partial_\tau \tens{\varphi} \) = \[ \tens{F}^T \cdot \grad_X \partial_\tau \tens{\varphi} \]^{sym}
+\end{equation}
+%
+\begin{equation}
+e^{II} \( \partial_\tau \tens{\varphi}, \delta \tens{\varphi} \) = \[ \grad_X^T \partial_\tau \tens{\varphi} \cdot \grad_X \delta \tens{\varphi} \]^{sym}
+\end{equation}
+%
+Material derivative of the bilinear form:
+%
+\begin{equation}
+\begin{split}
+d_\tau a \( \tens{\varphi}, \delta \tens{\varphi} \) 
+=& \IntBo \partial_\tau \[ \chi \tens{S} : \delta \tens{E} \] \dV + \IntGo \[ \chi \tens{S} : \delta \tens{E} \] V_N \dA \\
+=& \IntBo \chi e^I \( \partial_\tau \tens{\varphi} \) : \mathbb{L} : e^I \( \delta \tens{\varphi} \) \dV + \IntBo \chi \tens{S} : e^I \( \partial_\tau \delta \tens{\varphi} \) \dV\\
+&+ \IntBo \chi \tens{S} : e^{II} \( \partial_\tau \tens{\varphi}, \delta \tens{\varphi} \) \dV + \IntGo \chi \[ \tens{S} : \delta \tens{E} \] V_N \dA
+\end{split}
+\end{equation}
+%
+Material derivative of the linear form:
+%
+\begin{equation}
+d_\tau l \( \delta \tens{\varphi} \) = \IntNo \partial_\tau \delta \tens{\varphi} \cdot \bar{\tens{T}} \dA + \IntNo \[ \grad_X \( \delta \tens{\varphi} \cdot \bar{\tens{T}} \) \cdot \tens{N} + \delta \tens{\varphi} \cdot \bar{\tens{T}} \] V_N \dA
+\end{equation}
+%
+Augmented form:
+%
+\begin{equation}
+\cL = \Psi + \cW^a = \Psi + a \( \tens{\varphi}, \delta \tens{\varphi} \) - l \( \delta \tens{\varphi} \)
+\end{equation}
+%
+\begin{equation}
+d_\tau \Psi = d_\tau \cL - d_\tau \cW^a = d_\tau \cL
+\end{equation}
+%
+Material derivative of the response functional:
+%
+\begin{equation}
+\begin{split}
+d_\tau \Psi 
+=& {\color{green} \IntBo G'\(\tens{\varphi}\) \dV} + \IntGo G V_N \dA + {\color{green} \IntNo g' \( \tens{\varphi} \) \dA}\\
+&+ {\color{gray} \IntNo \[ \grad g \( \tens{\varphi} \) \cdot \tens{N} + g H \] V_N \dA} + {\color{green} \IntBo \chi e^I \( \partial_\tau \tens{\varphi} \) : \mathbb{L} : e^I \( \delta \tens{\varphi} \) \dV}\\
+&+ {\color{blue} \IntBo \chi \tens{S} : e^I \( \partial_\tau \delta \tens{\varphi} \) \dV} + {\color{green} \IntBo \chi \tens{S} : e^{II} \( \partial_\tau \tens{\varphi}, \delta \tens{\varphi} \) \dV}\\
+&+ \IntGo \[ \tens{S} : \delta \tens{E} \] V_N \dA - {\color{blue} \IntNo \partial_\tau \delta \tens{\varphi} \cdot \bar{\tens{T}} \dA}\\
+&- {\color{gray} \IntNo \[ \grad_X \( \delta \tens{\varphi} \cdot \bar{\tens{T}} \) \cdot \tens{N} + \delta \tens{\varphi} \cdot \bar{\tens{T}} \] V_N \dA}
+\end{split}
+\end{equation}
+%
+The terms marked with {\color{green} green} color represent the adjoint problem. The terms representing the variation of stored energy resemble the linearized form at the last load step of the nonlinear BVP. The terms in {\color{blue} blue} represent the (nonlinear) primary problem and therefore vanish. The terms in {\color{gray} gray} are not considered as they are defined over Neumann boundary, which is not a part of the design space.  \\
+%
+The {\color{blue} primary problem} that vanishes is given by:
+%
+\begin{equation}
+{\color{blue} a \( \tens{\varphi}, \partial_\tau \delta \tens{\varphi} \) - l \( \partial_\tau \delta \tens{\varphi} \) = 0}
+\end{equation}
+%
+Design sensitivity analysis principle - we substitute the variation of the deformation map with the adjoint variable $\delta \tens{\varphi} = \tens{u}^a$. We obtain a following linearized adjoint BVP:
+%
+\begin{equation}
+{\color{green} a^* \( \tens{\varphi}; \delta \tens{\varphi}, \partial_\tau \tens{\varphi} \) = l^* \( \tens{\varphi}, \partial_\tau \tens{\varphi} \)}
+\end{equation}
+%
+\begin{equation}
+{\color{green} a^* \( \tens{\varphi}; \tens{u}^a, \partial_\tau \tens{\varphi} \) = l^* \( \tens{\varphi}, \partial_\tau \tens{\varphi} \)}
+\end{equation}
+%
+%-------------------------------------Compliance-------------------------------
+%
+\section{Compliance}
+%
+The compliance functional is defined as
+%
+\begin{equation}
+\cF^{com} = \IntB \tens{b} \cdot \tens{u} \dV + \IntN \bar{\tens{t}} \cdot \tens{u} \dA
+\label{eq:compliance}
+\end{equation}
+%
+The partial derivatives of the augmented integrands are calculated as
+%
+\begin{equation}
+\begin{split}
+\bar{G}' &= \partial_{\bs u}G \cdot \tens{u}' - \tens{\sigma}' : \tens{\epsilon}^a - \tens{\sigma} : \[\tens{\epsilon}^{a}\]' + \tens{b}' \cdot \tens{u}^a + \tens{b} \cdot \[\tens{u}^a\]'\\
+\bar{g}' &= \tens{t}' \cdot \bar{\tens{u}}^a + \tens{t} \cdot \[\bar{\tens{u}}^a\]'\\
+\bar{h}' &= \partial_{\bs t}h \cdot \bar{\tens{t}}' + \partial_{\bs u}h \cdot \tens{u}' + \bar{\tens{t}}' \cdot \tens{u}^a + \bar{\tens{t}} \cdot \[\tens{u}^a\]'
+\end{split}
+\label{eq:integrandscompliance}
+\end{equation}
+%
+Note that partial derivatives of the augmented integrands w.r.t. the design parametrization (the geometry itself in case of parameter-free shape optimization) $\partial_{\bs x}G$ is purposely omitted. By introducing \eqref{eq:integrandbar}, \eqref{eq:compliance} and \eqref{eq:integrandscompliance} into \eqref{eq:bimderivative} we arrive at the full expression for the total derivative of the augmented compliance functional. By recalling the variational principle for design sensitivity analysis, we know that the sum of the integral terms that contain derivatives of both the primary and the adjoint state fields vanishes. We therefore rearrange the expression as follows
+%
+\begin{equation}
+\begin{split}
+\dot{\cF}^{com} =& \IntB \tens{b}' \cdot \tens{u}^a \dV + \IntG \[ \tens{b} \cdot \tens{u} - \tens{\sigma} : \tens{\epsilon}^a + \tens{b} \cdot \tens{u}^a \] \[ \vel \cdot \tens{n} \] \dA\\
+&+ \IntD \tens{t}' \cdot \bar{\tens{u}}^a \dA + \IntD \[ \grad \[ \tens{t} \cdot \bar{\tens{u}}^a \] \cdot \tens{n} + \[ \tens{t} \cdot \bar{\tens{u}}^a \] H \] \[ \vel \cdot \tens{n} \] \dA\\
+&+ \IntN \partial_{\bs t} h \cdot \bar{\tens{t}}' + \bar{\tens{t}}' \cdot \tens{u}^a \dA\\
+&+ \IntN \[ \grad \[ \bar{\tens{t}} \cdot \tens{u} + \bar{\tens{t}} \cdot \tens{u}^a \] \cdot \tens{n} + \[ \bar{\tens{t}} \cdot \tens{u} + \bar{\tens{t}} \cdot \tens{u}^a \] H \] \[ \vel \cdot \tens{n} \] \dA\\
+&+ \leftcurly -\IntB \tens{\sigma} : \[\tens{\epsilon}^a\]' \dV + \IntB \tens{b} \cdot \[\tens{u}^a\]' \dV + \IntN \bar{\tens{t}} \cdot \[\tens{u}^a\]' \dA + \IntD \tens{t} \cdot \[\bar{\tens{u}}^a\]' \rightcurly\\
+&+ \leftcurly \IntB \partial_{\bs u}G \cdot \tens{u}' - \tens{\sigma}' : \tens{\epsilon}^a \dA + \IntN \partial_{\bs u}h \cdot \tens{u}' \dA \rightcurly
+\end{split}
+\end{equation}
+%
+The sum of the two expressions within curly braces represents the vanishing expression according to the variational principle. Moreover, the first expression contained within curly braces represents in fact the weak form of equilibrium equation for the primary structure, in which the explicit derivative of the adjoint variable $\[\tens{u}^a\]'$ serves as a kinematically admissible test function and $\[\tens{\epsilon}^a\]'$ is a compatible strain tensor. The weak form of equilibrium for the primary structure is then given by
+%
+\begin{equation}
+\cW\(\tens{u}, \[ \tens{u}^a \]'\) = 0
+\end{equation}
+%
+and therefore vanishes as well. Thus, we obtain
+%
+\begin{equation}
+\IntB \partial_{\bs u}G \cdot \tens{u}' - \tens{\sigma}' : \tens{\epsilon}^a \dA + \IntN \partial_{\bs u}h \cdot \tens{u}' \dA = 0.
+\end{equation}
+%
+By exploiting the major symmetry of the tangent tensor and symmetry of the Cauchy stress tensor we get
+%
+\begin{equation}
+	\tens{\sigma}' : \tens{\epsilon}^a = \tens{\epsilon}' : \tens{E} : \tens{\epsilon}^a = \tens{\epsilon}' : \tens{\sigma}^a = \tens{\sigma}^a : \tens{\epsilon}'.
+\end{equation}
+%
+Thus, we arrive at
+%
+\begin{equation}
+\cW \(\tens{u}^a, \tens{u}' \) = \IntB \partial_{\bs u}G \cdot \tens{u}' - \tens{\sigma}^a : \tens{\epsilon}' \dA + \IntN \partial_{\bs u}h \cdot \tens{u}' \dA = 0.
+\end{equation}
+%
+This equation represents the weak form of equilibrium for the adjoint structure, in which the explicit derivative of the state variable $\tens{u}'$ serves as an kinematically admissible test function, $\tens{\epsilon}'$ is compatible and the boundary conditions are defined as follows
+%
+\begin{equation}
+\begin{split}
+\tens{b}^a &= \partial_{\bs u}G = \tens{b} \enspace \text{in} \> \cB\\
+\bar{\tens{t}}^a &= \partial_{\bs u}h = \tens{t} \enspace \text{on} \: \Gamma^N\\
+\bar{\tens{u}}^a &= \partial_{\bs u}g = 0 \enspace \text{on} \: \Gamma^D.
+\end{split}
+\end{equation}
+%
+By evaluating the derivatives of the response integrands  w.r.t. the state variable we realize that $\tens{u} = \tens{u}^a$, since the loading of the primary structure and the adjoint structure is equivalent. 
+
+For simplicity, we introduce an assumption that the explicit derivatives of the boundary conditions are zero, i.e.
+%
+\begin{equation}
+\tens{b}' = \tens{0}, \enspace \bar{\tens{t}}' = \tens{0}, \enspace 
+\end{equation}
+%
+we additionally use the fact that $\bar{\tens{u}}^a = 0$ and arrive at a following expression
+%
+\begin{equation}
+\begin{split}
+\dot{\cF}^{com} =& \IntG \[ 2 \[ \tens{b} \cdot \tens{u} \] - \tens{\sigma} : \tens{\epsilon} \] \[ \vel \cdot \tens{n} \] \dA\\
+&+ \IntN \[ 2 \grad \[ \bar{\tens{t}} \cdot \tens{u} \] \cdot \tens{n} + 2 \[ \bar{\tens{t}} \cdot \tens{u} \] H \] \[ \vel \cdot \tens{n} \] \dA
+\end{split}
+\end{equation}
+%
+%-----------------------------Volume-------------------------------------------
+%
+\section{Volume}
+%
+The volume functional is defined as
+%
+\begin{equation}
+\cF^{vol} = \IntB 1 \dV.
+\end{equation}
+%
+The sensitivity of the volume functional is derived directly by evaluating the formula \eqref{eq:responsetotalder}, in which only the second integral term from \eqref{eq:responsetotalder} yields non-zero contribution. Thus, we obtain
+%
+\begin{equation}
+\dot{\cF}^{vol} = \IntG 1 \[ \vel \cdot \tens{n} \] \dA
+\end{equation}
+%
+%------------------------Compliant Mechanism-----------------------------------
+%
+\section{Compliant mechanism: Minimization of max displacement}
+The response function of compliant mechanism to max displacement is defined as 
+\begin{equation}
+	\int_{\Gamma_o}^{} \bu \cdot \bL
+\end{equation}
+here, $\Gamma_o$ is the output port boundary and $\bL$ is a unit vector.
+The above mentioned equation is a maximization function to use it in a  minimization problem negative of the above function is considered.
+%
+\subsection{SIMP response}
+\begin{equation}
+	\cF^{CM}\of{\rho, \bs u} =  \int_{\Gamma_o}^{} - \bu\of{\rho, \bs u} \cdot \bL dA
+\end{equation}
+%
+\subsubsection{Adjoint problem}
+First we define the weak form with adjoint variable as the test function.
+\begin{equation}
+\cW^a\of{\bu^a, \bu} = \IntB \grad \bu^a : \rho^r \ElasticityTensor : \grad \bu \dV 
+- \IntB \bu^a \cdot \tens{b} \dV 
+- \IntN \bu^a \cdot \bar{\tens{t}} \dA 
+= \tens{0}
+\end{equation}
+The lagrange problem can be defined as,
+%
+\begin{equation}
+\cL = \cF^{CM} + \cW^a
+\end{equation}
+Partial derivative with respect to $\rho$
+\begin{equation}
+	\begin{split}
+		\partial_{\rho} \cF^{CM} &= \IntB \grad {\color{green} \partial_{\rho} \bu^a } : \rho^r \ElasticityTensor : \grad \bu \dV \\
+		&+ \IntB \grad \bu^a : {\color{red} r \rho^{r-1} \ElasticityTensor } : \grad \bu \dV \\
+		&+ \IntB \grad \bu^a : \rho^r \ElasticityTensor : {\color{blue} \grad \partial_{\rho} \bu } \dV \\
+		&- \IntB {\color{green} \partial_{\rho} \bu^a } \cdot \tens{b} \dV \\
+		&- \IntN {\color{green} \partial_{\rho} \bu^a } \cdot \bar{\tens{t}} \dA \\
+		&- \int_{\Gamma_o}^{} { \color{blue}\partial_\rho \bu} \cdot \bL dA
+	\end{split}
+\end{equation}
+
+
+The {\color{red} red terms represents the non vanishing sensitivity}, the {\color{green} green terms represents terms that can be grouped to form primary problem} and the {\color{blue} blue terms represents the adjoint problem}.
+
+Adjoint problem
+\begin{equation}
+	\cA = \IntB \grad \bu^a : \rho^r \ElasticityTensor : {\color{blue} \grad \partial_{\rho} \bu } \dV
+	- \int_{\Gamma_o}^{} { \color{blue}\partial_\rho \bu} \cdot \bL dA
+	= 0
+\end{equation}
+
+Sensitivity
+\begin{equation}
+		\partial_{\rho} \cL = \IntB \grad \bu^a : r \rho^{r-1} \ElasticityTensor  : \grad \bu \dV 
+\end{equation}
+%
+\subsection{Shape response}
+\begin{equation}
+	\cF^{CM}\of{\tau, \bs u} =  \int_{\Gamma_o}^{} - \bu\of{\tau, \bs u} \cdot \bL dA
+\end{equation}
+\subsubsection{Adjoint Problem}
+First we define the weak form with adjoint variable as the test function.
+\begin{equation}
+\cW^a\of{\bu^a, \bu} = \IntB \grad \bu^a : \ElasticityTensor : \grad \bu \dV 
+- \IntB \bu^a \cdot \tens{b} \dV 
+- \IntN \bu^a \cdot \bar{\tens{t}} \dA 
+= \tens{0}
+\end{equation}
+The lagrange problem can be defined as,
+%
+\begin{equation}
+\cL = \cF^{CM} + \cW^a
+\end{equation}
+%
+Partial derivative with respect to $\tau$
+\begin{equation}
+	\begin{split}
+		\partial_{\tau} \cL &= \IntB \grad {\color{green} \partial_{\tau} \bu^a } : \ElasticityTensor : \grad \bu \dV \\
+		&+ \IntB \grad \bu^a : \ElasticityTensor : {\color{blue} \grad \partial_{\tau} \bu }\dV \\
+		&+ {\color{red} \IntG \left[\grad \bu^a : \ElasticityTensor : \grad \bu \right] \left[\vel \cdot \tens{n}\right] \dA} \\
+		&- \IntB {\color{green} \partial_{\tau} \bu^a } \cdot \tens{b} \dV \\
+		&- \IntN {\color{green} \partial_{\tau} \bu^a } \cdot \bar{\tens{t}} \dA \\
+		&- {\color{red} \IntG \bu^a \cdot \tens{b} \left[\vel \cdot \tens{n}\right] \dA} \\
+		&- {\color{red} \IntN \[ \grad \[ \bu^a \cdot \bar{\tens{t}} \] \cdot \tens{n} + \[ \bu^a \cdot \bar{\tens{t}} \] H \] \[ \vel \cdot \tens{n} \] \dA} \\
+		&- \int_{\Gamma_o}^{} { \color{blue}\partial_\tau \bu} \cdot \bL dA \\
+		&- {\color{red} \int_{\Gamma_o}^{} \[ \grad \[ \bu^a \cdot \bL \] \cdot \tens{n} + \[ \bu^a \cdot \bL \] H \] \[ \vel \cdot \tens{n} \] \dA} \\
+	\end{split}
+\end{equation}
+
+The {\color{red} red terms represents the non vanishing sensitivity}, the {\color{green} green terms represents terms that can be grouped to form primary problem} and the {\color{blue} blue terms represents the adjoint problem}.
+%
+
+Adjoint problem
+\begin{equation}
+	\cA = \IntB \grad \bu^a : \ElasticityTensor : \grad \partial_{\tau} \bu \dV 
+	- \int_{\Gamma_o}^{} { \color{blue}\partial_\tau \bu} \cdot \bL dA
+\end{equation}
+
+Sensitivity
+\begin{equation}
+	\begin{split}
+		\partial_{\tau} \cL &= \IntG \left[\grad \bu^a : \ElasticityTensor : \grad \bu \right] \left[\vel \cdot \tens{n}\right] \dA \\
+		&- \IntG \bu^a \cdot \tens{b} \left[\vel \cdot \tens{n}\right] \dA \\
+		&- \IntN \[ \grad \[ \bu^a \cdot \bar{\tens{t}} \] \cdot \tens{n} + \[ \bu^a \cdot \bar{\tens{t}} \] H \] \[ \vel \cdot \tens{n} \] \dA \\
+		&- \int_{\Gamma_o}^{} \[ \grad \[ \bu^a \cdot \bL \] \cdot \tens{n} + \[ \bu^a \cdot \bL \] H \] \[ \vel \cdot \tens{n} \] \dA
+	\end{split}
+\end{equation}
+%
+%%%%%%%%%%%%%%%%%%
+%
+%
+\section{P-Norm mean Von-Mises Stress}
+%
+Von mises stress definition
+\begin{equation}
+	\sigma_{VM} = \sqrt{-\half \left[ \Stress : \bI \right]^2 
+	+ \frac{3}{2} \left[ \Stress \cdot \Stress \right] : \bI}
+\end{equation}
+Further we define a normalized stress measure, i.e the Von mises stress is normalized with respect to the allowable stress.
+\begin{equation}
+	\sigma_{N} = \frac{\sigma_{VM}}{\sigma_{a}}
+\end{equation}
+%
+%
+\subsection{SIMP response}
+The normalized stress measure for a cell with density $\rho$ is defined as.
+\begin{equation}
+	\sigma_{\rho} = \rho^q \sigma_{N} = \rho^q \frac{\sigma_{VM}}{\sigma_{a}}
+\end{equation}
+
+The definition of stress response in SIMP is.
+\begin{equation}
+	\cF^{PVM}\of{\rho, \bs u} = \left[ \frac{1}{\IntB \rho \dV} \ \IntB \sigma_{\rho}^p \dV \right]^{\frac{1}{p}} 
+		=  \frac{1}{V^{\frac{1}{p}}} \left\Vert \sigma_{\rho}^p \right\Vert_p  
+\end{equation}
+%
+%
+Partial derivative of response function with respect to density,
+\begin{equation}
+	\begin{split}
+		\partial_{\rho} \cF^{PVM} =& \frac{1}{p} \left[ \frac{1}{\IntB \rho \dV} \ \IntB \sigma_{\rho}^p \dV \right]^{\frac{1}{p} - 1} \\
+		& \left[ - \frac{1}{\left[ \IntB \rho \dV \right]^2} {\color{red} \IntB \dV} \IntB \sigma_{\rho}^p \dV \right. \\
+		& + \frac{1}{\IntB \rho \dV} {\color{red} \IntB p \sigma_{\rho}^{p-1} q \rho^{q-1} \sigma_{N} \dV} \\
+		& \left. + \frac{1}{\IntB \rho \dV} { \color{blue} \IntB p \sigma_{\rho}^{p-1} \rho_q \frac{1}{\sigma_{a}} \frac{1}{2 \sigma_{VM}} 
+		\left[ -\left[\Stress:\bI \right] \left[ \grad \partial_{\rho} \bu : \ElasticityTensor : \bI  \right] 
+				+ 3 \left[ \partial_{\rho} \bu : \ElasticityTensor : \Stress \right]  \right] \dV } \right]
+	\end{split}
+\end{equation}
+
+To simplify notations, let us define some place holder terms,
+\begin{equation*}
+	\overbrace{ \sigma_{\rho}^p } := \IntB \sigma_{\rho}^p \dV
+\end{equation*}
+\begin{equation*}
+	V := \IntB \rho \dV
+\end{equation*}
+With these terms the simplified notation is,
+\begin{equation}
+	\begin{split}
+		\partial_{\rho} \cF^{PVM} = \frac{1}{p} \left[ \frac{1}{V} \ \overbrace{ \sigma_{\rho}^p } \right]^{\frac{1}{p} - 1} & \\
+		& \left[ - \frac{\overbrace{ \sigma_{\rho}^p }}{\left[ V \right]^2} {\color{red} \IntB \dV} \right. \\
+		& + \frac{1}{V} {\color{red} \IntB p \sigma_{\rho}^{p-1} q \rho^{q-1} \sigma_{N} \dV} \\
+		& \left. + \frac{1}{V} { \color{blue} \IntB p \sigma_{\rho}^{p-1} \rho^q \frac{1}{\sigma_{a}} \frac{1}{2 \sigma_{VM}} 
+			\left[ -\left[\Stress:\bI \right] \left[ \grad \partial_{\rho} \bu : \ElasticityTensor : \bI  \right] 
+			+ 3 \left[ \partial_{\rho} \bu : \ElasticityTensor : \Stress \right]  \right] \dV } \right]
+	\end{split}
+\end{equation}
+
+\subsubsection{Adjoint Problem}
+First we define the weak form with adjoint variable as the test function.
+\begin{equation}
+\cW^a\of{\bu^a, \bu} = \IntB \grad \bu^a : \rho^r \ElasticityTensor : \grad \bu \dV 
+					- \IntB \bu^a \cdot \tens{b} \dV 
+					- \IntN \bu^a \cdot \bar{\tens{t}} \dA 
+					= \tens{0}
+\end{equation}
+The lagrange problem can be defined as,
+%
+\begin{equation}
+\cL = \cF^{PVM} + \cW^a
+\end{equation}
+%
+Partial derivative with respect to $\rho$
+\begin{equation}
+\begin{split}
+	\partial_{\rho} \cL &= \IntB \grad {\color{green} \partial_{\rho} \bu^a } : \rho^r \ElasticityTensor : \grad \bu \dV \\
+	&+ \IntB \grad \bu^a : {\color{red} r \rho^{r-1} \ElasticityTensor } : \grad \bu \dV \\
+	&+ \IntB \grad \bu^a : \rho^r \ElasticityTensor : {\color{blue} \grad \partial_{\rho} \bu } \dV \\
+	&- \IntB {\color{green} \partial_{\rho} \bu^a } \cdot \tens{b} \dV \\
+	&- \IntN {\color{green} \partial_{\rho} \bu^a } \cdot \bar{\tens{t}} \dA \\
+	&+ \frac{1}{p} \left[ \frac{1}{V} \ \overbrace{ \sigma_{\rho}^p } \right]^{\frac{1}{p} - 1} 
+		\left[ - \frac{\overbrace{ \sigma_{\rho}^p }}{\left[ V \right]^2} {\color{red} \IntB 1 \dV} \right] \\
+	&+ \frac{1}{p} \left[ \frac{1}{V} \ \overbrace{ \sigma_{\rho}^p } \right]^{\frac{1}{p} - 1}
+		\left[ \frac{1}{V} {\color{red} \IntB p \sigma_{\rho}^{p-1} q \rho^{q-1} \sigma_{N} \dV} \right] \\
+	&+ \frac{1}{p} \left[ \frac{1}{V} \ \overbrace{ \sigma_{\rho}^p } \right]^{\frac{1}{p} - 1}
+		\left[ \frac{1}{V} { \color{blue} \IntB p \sigma_{\rho}^{p-1} \rho^q \frac{1}{\sigma_{a}} \frac{1}{2 \sigma_{VM}} 
+		\left[ -\left[\Stress:\bI \right] \left[ \grad \partial_{\rho} \bu : \ElasticityTensor : \bI  \right] 
+		+ 3 \left[ \partial_{\rho} \bu : \ElasticityTensor : \Stress \right]  \right] \dV } \right]
+	\end{split}
+\end{equation}
+
+The {\color{red} red terms represents the non vanishing sensitivity}, the {\color{green} green terms represents terms that can be grouped to form primary problem} and the {\color{blue} blue terms represents the adjoint problem}.
+
+Adjoint problem
+\begin{equation}
+\begin{split}
+	\cA &= \IntB \grad \bu^a : \rho^r \ElasticityTensor : \grad \partial_{\rho} \bu \dV \\
+		&+ \frac{1}{p} \left[ \frac{1}{V} \ \overbrace{ \sigma_{\rho}^p } \right]^{\frac{1}{p} - 1}
+		\left[ \frac{1}{V} \IntB p \sigma_{\rho}^{p-1} \rho^q \frac{1}{\sigma_{a}} \frac{1}{2 \sigma_{VM}} 
+		\left[ -\left[\Stress:\bI \right] \left[ \grad \partial_{\rho} \bu : \ElasticityTensor : \bI  \right] 
+		+ 3 \left[ \partial_{\rho} \bu : \ElasticityTensor : \Stress \right]  \right] \dV \right] \\
+		&= 0
+\end{split}
+\end{equation}
+
+Sensitivity
+\begin{equation}
+	\begin{split}
+		\partial_{\rho} \cL &= \IntB \grad \bu^a : r \rho^{r-1} \ElasticityTensor  : \grad \bu \dV \\
+		&+ \frac{1}{p} \left[ \frac{1}{V} \ \overbrace{ \sigma_{\rho}^p } \right]^{\frac{1}{p} - 1} 
+		\left[ - \frac{\overbrace{ \sigma_{\rho}^p }}{\left[ V \right]^2} \IntB 1 \dV \right] \\
+		&+ \frac{1}{p} \left[ \frac{1}{V} \ \overbrace{ \sigma_{\rho}^p } \right]^{\frac{1}{p} - 1}
+		\left[ \frac{1}{V} \IntB p \sigma_{\rho}^{p-1} q \rho^{q-1} \sigma_{N} \dV \right] 
+\end{split}
+\end{equation}
+%
+%
+\subsection{Shape Response - Linear Elasticity}
+The normalised stress measure now is a functions of pseudo time and is defined as
+\begin{equation}
+	\sigma_{\tau} = \sigma_{N}\of{\tau} = \frac{\sigma_{VM}}{\sigma_{a}}
+\end{equation}
+%
+The definition of stress response in SIMP is.
+\begin{equation}
+\cF^{PVM}\of{\tau, \bs u} = \left[ \frac{1}{\IntB \dV} \ \IntB \sigma_{\tau}^p \dV \right]^{\frac{1}{p}} 
+=  \frac{1}{V^{\frac{1}{p}}} \left\Vert \sigma_{\tau}^p \right\Vert_p  
+\end{equation}
+%
+%
+Material derivative of response function with respect to $\tau$,
+\begin{equation}
+	\begin{split}
+		\partial_{\tau} \cF^{PVM} =& \frac{1}{p} \left[ \frac{1}{\IntB \dV} \ \IntB \sigma_{\tau}^p \dV \right]^{\frac{1}{p} - 1} \\
+		& \left[ - \frac{1}{\left[ \IntB \dV \right]^2} {\color{red} \IntG \left[ \vel \cdot \tens{n} \right] \dA} \IntB \sigma_{\tau}^p \dV \right. \\
+		& + \frac{1}{\IntB \dV} {\color{red} \IntG \sigma_{\tau}^p \left[ \vel \cdot \tens{n} \right] \dA }\\
+		& \left. + \frac{1}{\IntB \dV} { \color{blue} \IntB p \sigma_{\tau}^{p-1} \frac{1}{\sigma_{a}} \frac{1}{2 \sigma_{VM}} 
+			\left[ -\left[\Stress:\bI \right] \left[ \grad \partial_{\tau} \bu : \ElasticityTensor : \bI  \right] 
+			+ 3 \left[ \partial_{\tau} \bu : \ElasticityTensor : \Stress \right]  \right] \dV } \right]
+	\end{split}
+\end{equation}
+%
+To simplify notations, let us define some place holder terms,
+\begin{equation*}
+	\overbrace{ \sigma_{\tau}^p } := \IntB \sigma_{\tau}^p \dV
+\end{equation*}
+\begin{equation*}
+	V := \IntB \dV
+\end{equation*}
+%
+With these terms the simplified notation is,
+\begin{equation}
+	\begin{split}
+		\partial_{\tau} \cF^{PVM} = \frac{1}{p} \left[ \frac{1}{V} \ \overbrace{ \sigma_{\tau}^p } \right]^{\frac{1}{p} - 1} & \\
+		& \left[ - \frac{\overbrace{ \sigma_{\tau}^p }}{\left[ V \right]^2} {\color{red} \IntG \left[ \vel \cdot \tens{n} \right] \dA} \right. \\
+		& + \frac{1}{V} {\color{red} \IntG \sigma_{\tau}^p \left[ \vel \cdot \tens{n} \right] \dA }\\
+		& \left. + \frac{1}{V} { \color{blue} \IntB p \sigma_{\tau}^{p-1} \frac{1}{\sigma_{a}} \frac{1}{2 \sigma_{VM}} 
+			\left[ -\left[\Stress:\bI \right] \left[ \grad \partial_{\tau} \bu : \ElasticityTensor : \bI  \right] 
+			+ 3 \left[ \partial_{\tau} \bu : \ElasticityTensor : \Stress \right]  \right] \dV } \right]
+	\end{split}
+\end{equation}
+%
+
+\subsubsection{Adjoint Problem}
+First we define the weak form with adjoint variable as the test function.
+\begin{equation}
+\cW^a\of{\bu^a, \bu} = \IntB \grad \bu^a : \ElasticityTensor : \grad \bu \dV 
+- \IntB \bu^a \cdot \tens{b} \dV 
+- \IntN \bu^a \cdot \bar{\tens{t}} \dA 
+= \tens{0}
+\end{equation}
+The lagrange problem can be defined as,
+%
+\begin{equation}
+\cL = \cF^{PVM} + \cW^a
+\end{equation}
+%
+Partial derivative with respect to $\tau$
+\begin{equation}
+	\begin{split}
+		\partial_{\tau} \cL &= \IntB \grad {\color{green} \partial_{\tau} \bu^a } : \ElasticityTensor : \grad \bu \dV \\
+		&+ \IntB \grad \bu^a : \ElasticityTensor : {\color{blue} \grad \partial_{\tau} \bu }\dV \\
+		&+ {\color{red} \IntG \left[\grad \bu^a : \ElasticityTensor : \grad \bu \right] \left[\vel \cdot \tens{n}\right] \dA} \\
+		&- \IntB {\color{green} \partial_{\tau} \bu^a } \cdot \tens{b} \dV \\
+		&- \IntN {\color{green} \partial_{\tau} \bu^a } \cdot \bar{\tens{t}} \dA \\
+		&- {\color{red} \IntG \bu^a \cdot \tens{b} \left[\vel \cdot \tens{n}\right] \dA} \\
+		&- {\color{red} \IntN \[ \grad \[ \bu^a \cdot \bar{\tens{t}} \] \cdot \tens{n} + \[ \bu^a \cdot \bar{\tens{t}} \] H \] \[ \vel \cdot \tens{n} \] \dA} \\
+		&+ \frac{1}{p} \left[ \frac{1}{V} \ \overbrace{ \sigma_{\tau}^p } \right]^{\frac{1}{p} - 1}
+		\left[ \frac{1}{V} {\color{red} \IntG \sigma_{\tau}^p \left[ \vel \cdot \tens{n} \right] \dA } \right]\\
+		&+ \frac{1}{p} \left[ \frac{1}{V} \ \overbrace{ \sigma_{\tau}^p } \right]^{\frac{1}{p} - 1} 
+		\left[ - \frac{\overbrace{ \sigma_{\tau}^p }}{\left[ V \right]^2} {\color{red} \IntG \left[\vel \cdot \tens{n}\right] \dA } \right] \\
+		&+ \frac{1}{p} \left[ \frac{1}{V} \ \overbrace{ \sigma_{\tau}^p } \right]^{\frac{1}{p} - 1}
+		\left[ \frac{1}{V} { \color{blue} \IntB p \sigma_{\tau}^{p-1}  \frac{1}{\sigma_{a}} \frac{1}{2 \sigma_{VM}} 
+			\left[ -\left[\Stress:\bI \right] \left[ \grad \partial_{\tau} \bu : \ElasticityTensor : \bI  \right] 
+			+ 3 \left[ \partial_{\tau} \bu : \ElasticityTensor : \Stress \right]  \right] \dV } \right]
+	\end{split}
+\end{equation}
+
+The {\color{red} red terms represents the non vanishing sensitivity}, the {\color{green} green terms represents terms that can be grouped to form primary problem} and the {\color{blue} blue terms represents the adjoint problem}.
+%
+
+Adjoint problem
+\begin{equation}
+	\begin{split}
+	\cA &= \IntB \grad \bu^a : \ElasticityTensor : \grad \partial_{\tau} \bu \dV \\
+		&+ \frac{1}{p} \left[ \frac{1}{V} \ \overbrace{ \sigma_{\tau}^p } \right]^{\frac{1}{p} - 1}
+		\left[ \frac{1}{V} \IntB p \sigma_{\tau}^{p-1}  \frac{1}{\sigma_{a}} \frac{1}{2 \sigma_{VM}} 
+			\left[ -\left[\Stress:\bI \right] \left[ \grad \partial_{\tau} \bu : \ElasticityTensor : \bI  \right] 
+			+ 3 \left[ \partial_{\tau} \bu : \ElasticityTensor : \Stress \right]  \right] \dV \right]
+	\end{split}
+\end{equation}
+
+Sensitivity
+\begin{equation}
+	\begin{split}
+		\partial_{\tau} \cL &= \IntG \left[\grad \bu^a : \ElasticityTensor : \grad \bu \right] \left[\vel \cdot \tens{n}\right] \dA \\
+			&- \IntG \bu^a \cdot \tens{b} \left[\vel \cdot \tens{n}\right] \dA \\
+			&- \IntN \[ \grad \[ \bu^a \cdot \bar{\tens{t}} \] \cdot \tens{n} + \[ \bu^a \cdot \bar{\tens{t}} \] H \] \[ \vel \cdot \tens{n} \] \dA \\
+			&+ \frac{1}{p} \left[ \frac{1}{V} \ \overbrace{ \sigma_{\tau}^p } \right]^{\frac{1}{p} - 1}
+				\left[ \frac{1}{V} \IntG \sigma_{\tau}^p \left[ \vel \cdot \tens{n} \right] \dA \right]\\
+			&+ \frac{1}{p} \left[ \frac{1}{V} \ \overbrace{ \sigma_{\tau}^p } \right]^{\frac{1}{p} - 1} 
+			\left[ - \frac{\overbrace{ \sigma_{\tau}^p }}{\left[ V \right]^2}  \IntG \left[\vel \cdot \tens{n}\right] \dA \right] 
+	\end{split}
+\end{equation}
+%
+\subsection{Shape Response - Nonlinear Elasticity}
+%
+\begin{equation}
+\sigma_{\tau} = \sigma_{N}\of{\tau} = \frac{\sigma_{VM}}{\sigma_{a}}
+\end{equation}
+%
+The definition of stress response in SIMP is.
+\begin{equation}
+\cF^{PVM}\of{\tau, \bs u} = \left[ \frac{1}{\IntB \dV} \ \IntB \sigma_{\tau}^p \dV \right]^{\frac{1}{p}} - 1
+=  \frac{1}{V^{\frac{1}{p}}} \left\Vert \sigma_{\tau}^p \right\Vert_p - 1
+\end{equation}
+%
+Material derivative of response function with respect to $\tau$,
+\begin{equation}
+\begin{split}
+\partial_{\tau} \cF^{PVM} =& \frac{1}{p} \left[ \frac{1}{\IntB \dV} \ \IntB \sigma_{\tau}^p \dV \right]^{\frac{1}{p} - 1} \\
+& \left[ - \frac{1}{\left[ \IntB \dV \right]^2} {\color{red} \IntG \left[ \vel \cdot \tens{n} \right] \dA} \IntB \sigma_{\tau}^p \dV \right. \\
+& + \frac{1}{\IntB \dV} {\color{red} \IntG \sigma_{\tau}^p \left[ \vel \cdot \tens{n} \right] \dA }\\
+& \left. + \frac{1}{\IntB \dV} { \color{blue} \IntB p \sigma_{\tau}^{p-1} \frac{1}{\sigma_{a}} \frac{1}{2 \sigma_{VM}} 
+\partial_\tau \left[ - \frac{1}{2} \[ \tens{\sigma} : \bm{1} \]^2 + \frac{3}{2} \[ \tens{\sigma} \cdot \tens{\sigma} \] : \bm{1} \right] \dV } \right]
+\end{split}
+\end{equation}
+%
+The explicit derivative of the bracketed term gives:
+%
+\begin{equation}
+\begin{split}
+\partial_\tau \left[ - \frac{1}{2} \[ \tens{\sigma} : \bm{1} \]^2 + \frac{3}{2} \[ \tens{\sigma} \cdot \tens{\sigma} \] : \bm{1} \right]
+=& - \[ \partial_\tau \tens{\sigma} : \bm{1} \] \[ \tens{\sigma} : \bm{1} \] + 3 \[ \partial_\tau \tens{\sigma} \cdot \tens{\sigma} \] : \bm{1}
+\end{split}
+\end{equation}
+%
+The explicit derivative of the Cauchy stress is given by:
+%
+\begin{equation}
+\begin{split}
+\partial_\tau \tens{\sigma} =& \partial_\tau \( J^{-1} \tens{F} \cdot \tens{S} \cdot \tens{F}^T \) \\
+=& \partial_\tau \( J^{-1} \) \tens{F} \cdot \tens{S} \cdot \tens{F}^T + J^{-1} \partial_\tau \tens{F} \cdot \tens{S} \cdot \tens{F}^T + J^{-1} \tens{F} \cdot \partial_\tau \tens{S} \cdot \tens{F}^T + J^{-1} \tens{F} \cdot \tens{S} \cdot \partial_\tau \tens{F}^T
+\end{split}
+\end{equation}
+%
+The explicit derivative of the Jacobian is derived as:
+%
+\begin{equation}
+\begin{split}
+\partial_\tau \( J^{-1} \) 
+=& - \frac{1}{J^2} \partial_\tau J \\
+=& - \frac{1}{J^2} \partial_\tau \( \det{\tens{F}} \) \\
+=& - \frac{1}{J^2} \frac{\partial \det{\tens{F}}}{\partial \tens{F}} : \partial_\tau \tens{F} \\
+=& - \frac{1}{J^2} J \tens{F}^{-T} : \grad_X \partial_\tau \tens{u} \\
+=& - \frac{1}{J} \tens{F}^{-T} : \grad_X \partial_\tau \tens{u}
+\end{split}
+\end{equation}
+%
+Then we insert the solution back into the explicit derivative of the Cauchy stress:
+%
+\begin{equation}
+\begin{split}
+\partial_\tau \tens{\sigma}
+=& - \frac{1}{J} \[\tens{F}^{-T} : \grad_X \partial_\tau \tens{u}\] \tens{F} \cdot \tens{S} \cdot \tens{F}^T + J^{-1} \grad_X \partial_\tau \tens{u} \cdot \tens{S} \cdot \tens{F}^T \\
+&+ J^{-1} \tens{F} \cdot \[ \mathbb{L} : \partial_\tau \tens{E} \] \cdot \tens{F}^T + J^{-1} \tens{F} \cdot \tens{S} \cdot \grad_X^T \partial_\tau \tens{u}
+\end{split}
+\end{equation}
+%
+%------------------------------------------------------
+%
+\section{Numerical Aspects}
+
+\subsection{Discrete Shape Derivative}
+
+The continuum shape design sensitivity analysis is exploited to produce the total derivative of the response functional w.r.t. a continuous domain. To maintain the notation simple, we formulate a general response functional as follows
+%
+\begin{equation}
+\cA = \total{\cF}{t} = \IntG g \[\tens{n} \cdot \vel\] \dA = \IntG \tens{g}_n \cdot \vel \dA = \langle\tens{g}_n\:, \tens{\vel}\rangle_{\Gamma}.
+\label{eq:generaltotalder}
+\end{equation}
+%
+where we introduce the inner product $\langle\cdot,\cdot\rangle_{\Gamma}$ as a boundary integral over the product of its components. The term $\tens{g}_n$ is the local shape derivative of the response functional. The keyword \textit{local} indicates that the term is evaluated at a specific point in the domain. Upon domain discretization (using FEM), we aim to compute the shape gradients of the response functional at each node of the discrete domain, which in fact corresponds to a discrete version of the local shape derivative, $\tens{g}_n^I$, where $I$ indicates the $i$th node when considering a global node numbering. We therefore incorporate the approaches shown in \cite{wang_turteltaub_2015, park_coulomb_hahn_1993} to produce the nodal sensitivity vectors suitable for computer implementation.
+
+In \cite{park_coulomb_hahn_1993}, the finite element discretization is introduced to the response functional using the chain rule of differentiation
+%
+\begin{equation}
+\dot{\cF}^h = \sum_{I} \dot{\cF}^I = \sum_{I} \sens{\cF}{\tens{x}^I} \cdot \sens{\tens{x}^I}{t} = \sum_{I} \sens{\cF}{\tens{x}^I} \cdot \delta \tens{x}^I
+\label{eq:discretetotalder}
+\end{equation}
+%
+We define the design parametrization as the nodal positions themselves $\tens{x}^h = [\tens{x}^1, ..., \tens{x}^N]^T$ and the design perturbation is consequently obtained as $\tens{x}^I_t = \tens{x}^I + t \delta \tens{x}^I$. If we additionally denote the domain perturbation as $\tens{x}^I_t = \tens{x}^I + t \vel^I$, where $\vel^I$ stands for the design velocity at node $I$, we notice that 
+\begin{equation}
+\delta \tens{x}^I = \vel^I.
+\end{equation}
+This means that the nodal design velocity is equivalent to the design variation for each node $I$. This leads to
+%
+\begin{equation}
+\dot{\cF}^h = \sum_{I} \sens{\cF}{\tens{x}^I} \cdot \vel^I
+\end{equation}
+%
+Next, we conclude that for the specific case of design parametrization with finite element nodes the sought-after shape design sensitivity is represented by the partial derivative of a response functional w.r.t. the nodal position
+%
+\begin{equation}
+ \sens{\cF}{\tens{x}^I} = \tens{g}_n^I.
+\end{equation}
+%
+Consequently, we can rewrite \eqref{eq:discretetotalder} as
+%
+\begin{equation}
+\dot{\cF}^h = \sum_{I} \tens{g}_n^I \cdot \vel^I = \langle \tens{g}_n^I\:,\: \vel^I \rangle_{\sum_{I}}
+\label{eq:discretizedinnerproduct}
+\end{equation}
+%
+In order to represent \eqref{eq:generaltotalder} as \eqref{eq:discretizedinnerproduct} we introduce the discretization of the design velocity field
+%
+\begin{equation}
+\tens{\vel}^h = \sum_{I} \sens{\tens{x}^h}{\tens{x}^I} \ \sens{\tens{x}^I}{t} = \sum_{I} \sens{\tens{x}^h}{\tens{x}^I} \ \vel^I
+\end{equation}
+%
+where we incorporate a pointwise approximation of the geometry $\tens{x}^h = \sum_{J} M^J \tens{x}^J$ to obtain
+%
+\begin{equation}
+\tens{\vel}^h = \sum_{I} M^I \vel^I.
+\label{eq:discrvel}
+\end{equation}
+%
+Consequently, for each node $I$, we put \eqref{eq:discrvel} into discretized \eqref{eq:generaltotalder} to get
+%
+\begin{equation}
+\dot{\cF}^I = \IntGI \delta^{IJ} g \tens{n} \cdot \[ \sum_{J} M^J \vel^J \] \dA = \IntGI g \tens{n} \cdot \[ M^I \vel^I \] \dA
+\end{equation}
+%
+where $\Gamma^I := \{ \Gamma^e : \Gamma^e \in \cN^I$ \} and $\cN^I$ denotes the neighbourhood of node $I$. By introduction of Gaussian numerical integration scheme, we arrive at
+%
+\begin{equation}
+\begin{split}
+\dot{\cF}^I 
+=& \sum_{e \in \Gamma^I} \sum_{q = 1}^{n_q} g(\tens{\xi}^q) \ \tens{n}^I \cdot \[ M^I(\tens{\xi}^q)\ \vel^I \] \det{\tens{J}^e} w(\tens{\xi}^q)\\
+=& \[ \sum_{e \in \Gamma^I} \sum_{q = 1}^{n_q} g(\tens{\xi}^q) \  M^I(\tens{\xi}^q)\ \det{\tens{J}^e} w(\tens{\xi}^q) \] \tens{n}^I \cdot \vel^I\\
+=&\ g^I \tens{n}^I \cdot \vel^I\\
+=&\ \tens{g}_n^I \cdot \vel^I
+\end{split}
+\end{equation}
+%
+where $\tens{n}^e = \tens{n}^I$ the vertex normal vector is defines as an average of the element normals of elements adjacent to node $I$. The scalar quantity $g^I$ represents the shape sensitivity density for the $I$th node. It should be evaluated as a sum of elemental shape sensitivity densities of each boundary element from the neighbourhood of $I$.
+
+
+\subsection{Embedding Domain Integration}
+
+
+
+
+

@@ -1,0 +1,108 @@
+\chapter{Parameter Guideline}
+
+\section{Dealii Parameter File}
+
+\begin{itemize}
+	
+	\item \textbf{Base refinements}\\
+	(Integer) Default = 1. Recommended = \{1,2,3\}\\ 
+	If all base cells are to be refined in the tracking procedure, the number of base refinements should be equal to the smallest number of refinements that take place during the tracking procedure, but usually not more than 3. If this cannot be estimated, set the base refinements to 1. 
+	
+	\item \textbf{Weak material contribution}\\
+	(Real) Default = 1e-3. Recommended = [1e-4, 1e-1].\\ 
+	The weak material contribution has a crucial impact on validity of an optimization run. Very small values (<= 1e-5) lead to distorted and unrealistic designs due to large stiffness discontinuity. 
+	
+\end{itemize}
+
+\section{SNOpt Specs File}
+
+\begin{itemize}
+	
+	\item \textbf{Derivative option}
+	
+	(Integer) Default = 1. Recommended = 1.
+	
+	1 - user defined gradients will be used. In this case user needs to provide a procedure to compute gradients in the User Function definition.
+	
+	0 - numerical gradients will be computed.
+	
+	\item \textbf{Function precision}
+	
+	Default = 3.0e-13. Recommended = [1e-3, 1e-1].
+	
+	The relative function precision is intended to be a measure of the relative accuracy with which the nonlinear functions can be computed. It specifies the number of significant digits of the function values. Ideally, the function values should be normalized. If the function value is of an order smaller than 1, then the function precision should specify the \textit{absolute} precision.
+	
+	 The \textit{function precision} should to be adjusted carefully for each optimization problem. The default value is only intended for simple analytical problems, whereas FEM discretized problems considered here introduce a certain precision error. Too small \textit{function precision} value may lead to very small step sizes or even unchanging design. Too large \textit{function precision} value may lead to uncoverging design. 
+	 
+	 \item \textbf{Linesearch tolerance}
+	 
+	 Default = 0.9. Recommended = [0.90, 0.99].
+	 
+	 This controls the accuracy with which a steplength will be located along the direction of search each iteration. At the start of each linesearch a target directional derivative for the merit function is identified. This parameter determines the accuracy to which this target value is approximated.
+	 
+	 \begin{itemize}
+		 
+		 \item t must be a real value in the range [0.0, 1.0].
+		 \item The default value t = 0.9 requests just moderate accuracy in the linesearch.s
+		 \item If the nonlinear functions are expensive to evaluate, a less accurate search may be appropriate. If all gradients are known, try t = 0.99. (The number of major iterations might increase, but the total number of function evaluations may decrease enough to
+		 compensate.)
+		 
+	 \end{itemize}
+ 
+ 	\item \textbf{Major feasibility tolerance}
+ 	
+ 	Default = 1.0e-6. Recommended = [1.0e-6, 1.0e-4?].
+ 	
+ 	This specifies how accurately the \textit{nonlinear} constraints should be satisfied. In the iteration log printed as "Feasibl". The value should be selected based on the constraint function accuracy.
+ 	
+ 	Major feasibility tolerance is a convergence criterion for optimization termination and must be met together with \textit{Major optimality tolerance} in the same iteration for SNOpt to decide that the problem converged.
+ 	
+ 	\item \textbf{Major iterations limit}
+ 	
+ 	Default = 1000. Recommended = [30, 100].
+ 	
+ 	Maximum value of the major iterations allowed for the optimization run.
+ 	
+ 	\item \textbf{Major optimality tolerance}
+ 	
+ 	Default = 1.0e-6. Recommended = [1.0e-3, 5.0e-3].
+ 	
+ 	Final accuracy of the dual variables. This specifies the convergence criterion for optimization termination and must be met together with \textit{Major feasibility tolerance} in the same iteration for SNOpt to decide that the problem converged.
+ 	
+ 	\item \textbf{Major step limit}
+ 	
+ 	Default = 2.0. Recommended = [0.01, 0.1].
+ 	
+ 	This parameter limits the change in \textit{x} during a linesearch. Since in shape optimization large step size guesses (especially the first guess) may lead to infeasible BVPs, a much smaller value than the default is recommended. 
+ 	
+ 	\item \textbf{Minor feasibility tolerance}
+ 	
+ 	Default = 1.0e-6. Recommended = 1.0e-6.
+ 	
+ 	This specifies how accurately the \textit{linear} constraints should be satisfied. In practice, this means a feasibility of the constraints on design variables, like equality constraints to count in non-design variables or bounding box constraints.
+ 	
+ 	\item \textbf{Minor iterations limit}
+ 	
+ 	Default = 500. Recommended = [200, 500].
+ 	
+ 	In the early major iterations a number of minor iterations may reach values above 100. Since they are not expensive to evaluate, their limit should not be decisive on optimization termination due to infeasibility. Therefore, it is recommended to always choose a value large enough to let the minor iterations converge in each major iteration.
+ 	
+ 	\item \textbf{QPSolver}
+ 	
+ 	Default = Cholesky. Other options = QN, CG.
+ 	
+ 	\begin{itemize}
+ 	
+	 	\item The Cholesky QP solver is the most robust, but may require a significant amount of computation if the number of superbasics is large.
+	 	\item The quasi-Newton QP solver does not require the computation of the R at the start of each QP subproblem. It may be appropriate when the number of superbasics is large but relatively few major iterations are needed to reach a solution (e.g., if SNOPT is called with a Warm start).
+	 	\item The conjugate-gradient QP solver is appropriate for problems with large numbers of degrees of freedom (say, more than 2000 superbasics).
+ 	
+ 	\end{itemize}
+ 	
+ 	\item \textbf{Print frequency}
+ 	
+ 	Default = 100. Recommended = 1.
+ 	
+ 	If set to 1, one line of log for each minor iteration in the print file.
+	
+\end{itemize}

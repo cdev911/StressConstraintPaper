@@ -1,0 +1,27 @@
+
+
+subsection Base
+  # Used for energy harvesters - no refinement in the thickness direction
+  set Anisotropic refinement = false
+
+  # Point 1: x,y,(z) (hyper_rectangle)
+  set Base Point1            = -1,-1,-1
+
+  # Point 2: x,y,(z) (hyper_rectangle)
+  set Base Point2            = 1,1,1
+
+  # Subdivision in : x,y,(z) (hyper_rectangle)
+  set Base Subdivisions      = 1,1,1
+
+  # Number of global refinements
+  set Base refinements       = {__lambda__}
+
+  # Number of global refinements
+  set Base refinements       = {__mu__}
+  
+  # Desired narrow for mesh tracking.
+  set Desired narrow         = {__load__}
+
+  # Refine boundary neighbours? true | false
+  set Extended refinement    = true
+end

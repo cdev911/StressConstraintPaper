@@ -1,0 +1,283 @@
+\usepackage{amsmath,amssymb,amsfonts,amsbsy,bbm}
+\usepackage{mathptmx}
+\usepackage{setspace}
+\usepackage{bm}
+\usepackage{newtxtext,newtxmath}
+
+\usepackage{caption}
+
+\usepackage{ upgreek }
+
+\newcommand{\bs}{\boldsymbol}
+% Bold for tensors
+\newcommand{\tens}[1]{\mbox{\boldmath ${#1}$}}
+
+\DeclareCaptionType{mycapequ}[][List of equations]
+\captionsetup[mycapequ]{labelformat=empty}
+
+\DeclareMathAlphabet\mathbfcal{OMS}{cmsy}{b}{n}
+
+
+%-----------------------------General----------------------------------
+
+\renewcommand{\[}{\left[}
+\renewcommand{\]}{\right]}
+\renewcommand{\(}{\left(}
+\renewcommand{\)}{\right)}
+\newcommand{\leftcurly}{\left\lbrace}
+\newcommand{\rightcurly}{\right\rbrace}
+
+% --------------------------basics-------------------------------------
+\newcommand{\half}{\frac{1}{2}}
+
+\newcommand{\Grad}{\bs \nabla}
+\newcommand{\Div}{\bs \nabla \cdot }
+\newcommand{\grad}{\nabla}
+\newcommand{\gradsym}{\nabla^{sym}}
+\newcommand{\diver}{\text{div}\:}
+\newcommand{\curl}{\text{curl}\:}
+\newcommand{\Bzero}{\bs 0}
+
+% partial derivaitive sensitivity
+\newcommand{\sens}[2]{\frac{\partial{#1}}{\partial{#2}}}
+% partial derivaitive 2nd order
+\newcommand{\partsecorder}[2]{\frac{\partial^2{#1}}{\partial{#2}^2}}
+% partial derivative w.r.t. rho_e
+\newcommand{\drho}[1]{\frac{\partial{#1}}{\partial \rho_e}}
+% total partial derivative
+\newcommand{\total}[2]{\frac{\text{d}\,{#1}}{\text{d}\,{#2}}}
+% the first time derivative
+\newcommand{\dt}[1]{\frac{\partial{#1}}{\partial t}}
+% the second time derivative
+\newcommand{\dtt}[1]{\frac{\partial^2{#1}}{\partial t^2}}
+% Fraction with proper formatting
+\newcommand{\ddfrac}[2]{\frac{\displaystyle {#1}}{\displaystyle {#2}}}
+
+% Real vector space
+\newcommand{\Rv}[1]{\mathbb{R}^{#1}}
+% Real space
+\newcommand{\Real}{\mathbb{R}}
+% function of brackets
+\newcommand{\of}[1]{\left( {#1} \right)}
+
+\newcommand{\sgn}[1]{\text{sgn}\( #1 \)}
+
+
+%------------------------Tensor Calculus------------------------------------
+\newcommand{\UnitTensorSecond}{\mathbb{I} }
+\newcommand{\UnitTensorForth}{\mathbbm{1} }
+
+\newcommand{\dyad}{\otimes }
+
+
+%--------------------Math general - continuum--------------------------------
+
+\newcommand{\edd}{\mathcal{B}}
+\newcommand{\Domain}{\Omega}
+\newcommand{\Boundary}{\partial\Omega}
+\newcommand{\IntVol}[1]{\int_{\Domain}^{}\ {#1} \ dV}
+\newcommand{\IntSur}[1]{\int_{\Boundary}^{}\ {#1} \ dA}
+\newcommand{\IntSurDisp}[1]{\int_{\Boundary_u}^{}\ {#1} \ dA_u}
+\newcommand{\IntSurTraction}[1]{\int_{\Boundary_t}^{}\ {#1} \ dA_t}
+\newcommand{\IntSurPotential}[1]{\int_{\Boundary_\phi}^{}\ {#1} \ dA_\phi}
+\newcommand{\IntSurCharge}[1]{\int_{\Boundary_q}^{}\ {#1} \ dA_q}
+
+\newcommand{\IntB}{\int_{\cB}\ }
+
+% Nonlin
+\newcommand{\IntBo}{\int_{\cB_0}\ }
+\newcommand{\IntGo}{\int_{\Gamma_0}\ }
+\newcommand{\IntNo}{\int_{\Gamma^N_0}\ }
+
+\newcommand{\IntBs}{\int_{\cB_s}\ }
+\newcommand{\IntBp}{\int_{\cB_p}\ }
+
+\newcommand{\IntG}{\int_{\Gamma}\ }
+
+\newcommand{\IntGsu}{\int_{\Gamma_s^u}\ }
+\newcommand{\IntGpu}{\int_{\Gamma_p^u}\ }
+\newcommand{\IntGphi}{\int_{\Gamma^\varphi}\ }
+
+\newcommand{\IntGp}{\int_{\Gamma_p}\ }
+\newcommand{\IntGs}{\int_{\Gamma_s}\ }
+
+\newcommand{\IntD}{\int_{\Gamma^D}\ }
+\newcommand{\IntN}{\int_{\Gamma^N}\ }
+\newcommand{\IntGh}{\int_{\Gamma^h}\ }
+\newcommand{\IntGI}{\int_{\Gamma^I}\ }
+\newcommand{\IntGe}{\int_{\Gamma^e}\ }
+\newcommand{\dV}{\text{\:dV}}
+\newcommand{\dA}{\text{\:dA}}
+\newcommand{\vel}{\tens{\theta}}
+
+
+%-------------------Math general - discretized-------------------------------
+\usepackage{relsize}
+\DeclareMathOperator*{\assemble}{\mathlarger{\boldsymbol{\bA}} }
+
+%-------------------------Mechanical-------------------------------------------
+\newcommand{\CauchyStress}{\bs \sigma \ }
+\newcommand{\cauchyStress}{\sigma}
+
+\newcommand{\BodyForce}{\bs f}
+\newcommand{\bodyForce}{f}
+
+\newcommand{\Traction}{\bs t}
+\newcommand{\traction}{t}
+
+\newcommand{\PrescribedTraction}{\widetilde{\Traction }}
+\newcommand{\prescribedTraction}{\widetilde{\traction }}
+
+\newcommand{\Strain}{\bs \epsilon \ }
+\newcommand{\strain}{\epsilon}
+
+\newcommand{\Stress}{\bs \sigma \ }
+\newcommand{\stress}{\sigma}
+
+\newcommand{\Displacement}{\bs u \ }
+\newcommand{\displacement}{u}
+
+\newcommand{\PrescribedDisplacement}{\widetilde{\Displacement} \ }
+\newcommand{\prescribedDisplacement}{\widetilde{\displacement}}
+
+\newcommand{\ElasticityTensor}{\mathbfcal{C} \ }
+\newcommand{\elasticityTensor}{\mathcal{C} }
+
+\newcommand{\VirtualDisp}{\delta \bs u\ }
+\newcommand{\virtualDisp}{\delta u}
+
+\newcommand{\VirtualStrain}{\delta \Strain\ }
+\newcommand{\virtualStrain}{\delta \strain}
+
+\newcommand{\eps}{\varepsilon}
+
+%--------------------------------Electrical----------------------------------- 
+\newcommand{\ElectricDisp}{\bs D \ }
+\newcommand{\electricDisp}{D}
+
+\newcommand{\ElectricField}{\bs E\ }
+\newcommand{\electricField}{E}
+
+\newcommand{\ElectricPotential}{\phi \ } %Electric potential is scalar.
+\newcommand{\electricPotential}{\phi}
+
+\newcommand{\PrescribedPotential}{\widetilde{\ElectricPotential} \ }
+\newcommand{\prescribedPotential}{\widetilde{\electricPotential}}
+
+\newcommand{\SurfaceCharge}{q} %surface charge density is scalar
+\newcommand{\surfaceCharge}{q}
+
+\newcommand{\PrescribedSurfaceCharge}{\widetilde{\SurfaceCharge }}
+\newcommand{\prescribedSurfaceCharge}{\widetilde{\surfaceCharge }}
+
+\newcommand{\DielectricPermittivity}{\bs \varepsilon \ }
+\newcommand{\dielectricPermittivity}{\varepsilon }
+
+\newcommand{\VirtualPotential}{\delta \ElectricPotential }
+\newcommand{\virtualPotential}{\delta \electricPotential }
+
+\newcommand{\VirtualEleField}{\delta \ElectricField \ }
+\newcommand{\virtualEleField}{\delta \electricField }
+
+%----------------------Piezoelectric-----------------------------------------
+\newcommand{\PiezoTensor}{ \bs e \ }
+\newcommand{\piezoTensor}{e}
+
+
+%--------------------------bold alphabets--------------------------------------
+\newcommand{\ba}{{\bs a}}
+\newcommand{\bb}{{\bs b}}
+\newcommand{\bc}{{\bm c}}
+\newcommand{\bd}{{\bs d}}
+\newcommand{\be}{{\bs e}}
+\newcommand{\bg}{{\bs g}}
+\newcommand{\bh}{{\bs h}}
+\newcommand{\bbh}{{\bar{\bs h}}}
+\newcommand{\bi}{{\bs i}}
+\newcommand{\bt}{{\bs t}}
+\newcommand{\boldf}{{\bs f}}
+\newcommand{\bolds}{{\bs s}}
+%\newcommand{\bl}{{\bs l}}
+\newcommand{\bk}{{\bs k}}
+\newcommand{\bl}{{\bs l}}
+\newcommand{\boldm}{{\bs m}}
+\newcommand{\bn}{{\bs n}}
+\newcommand{\bp}{{\bs p}}
+\newcommand{\bq}{{\bs q}}
+\newcommand{\br}{{\bs r}}
+\newcommand{\bu}{{\bs u}}
+\newcommand{\bv}{{\bs v}}
+\newcommand{\bw}{{\bs w}}
+\newcommand{\bx}{{\bs x}}
+
+\newcommand{\bA}{{\bs A}}
+\newcommand{\bB}{{\bs B}}
+\newcommand{\bC}{{\bs C}}
+\newcommand{\bD}{{\bs D}}
+\newcommand{\bE}{{\bs E}}
+\newcommand{\bF}{{\bs F}}
+\newcommand{\bI}{{\bs I}}
+\newcommand{\bJ}{{\bs J}}
+\newcommand{\bK}{{\bs K}}
+\newcommand{\bL}{{\bs L}}
+\newcommand{\bM}{{\bs M}}
+\newcommand{\bN}{{\bs N}}
+\newcommand{\bP}{{\bs P}}
+\newcommand{\bQ}{{\bs Q}}
+\newcommand{\bR}{{\bs R}}
+\newcommand{\bS}{{\bs S}}
+\newcommand{\bT}{{\bs T}}
+\newcommand{\bU}{{\bs U}}
+\newcommand{\bX}{{\bs X}}
+
+%----------------caligraphic alphabets-------------------------------
+\newcommand{\cL}{\mathcal{L}}
+\newcommand{\cA}{\mathcal{A}}
+\newcommand{\cB}{\mathcal{B}}
+\newcommand{\cF}{\mathcal{F}}
+\newcommand{\cW}{\mathcal{W}}
+\newcommand{\cN}{\mathcal{N}}
+\newcommand{\cP}{\mathcal{P}}
+\newcommand{\cG}{\mathcal{G}}
+\newcommand{\cH}{\mathcal{H}}
+\newcommand{\cS}{\mathcal{S}}
+\newcommand{\cV}{\mathcal{V}}
+\newcommand{\cM}{\mathcal{M}}
+
+%----------------caligraphic bold alphabets-----------------------------
+\DeclareMathAlphabet\mathbfcal{OMS}{cmsy}{b}{n}
+\newcommand{\cbB}{{\bm{\mathbfcal{B}}}}
+
+%-------------------bold zero------------------------------------------------
+\newcommand{\bzero}{{\bs 0}}
+
+%----------------------bold greek letters-------------------------------------
+\newcommand{\bPhi}{{\bs \Phi}}
+\newcommand{\bmu}{{\bs \mu}}
+\newcommand{\brho}{{\bs \rho}}
+\newcommand{\bvtheta}{{\bs \vartheta}}
+\newcommand{\balpha}{{\bs \alpha}}
+\newcommand{\bgamma}{{\bs \gamma}}
+\newcommand{\bGamma}{{\bs \Gamma}}
+\newcommand{\bsigma}{{\bs \sigma}}
+\newcommand{\bomega}{{\bs \omega}}
+\newcommand{\blmbd}{{\bs \lambda}}
+\newcommand{\blmbdR}{{\bs \lambda}_\text{R}}
+\newcommand{\blmbdI}{{\bs \lambda}_\text{I}}
+\newcommand{\bxi}{{\bs \xi}}
+\newcommand{\bnu}{{\bs \nu}}
+
+
+\newcommand{\rhom}{\rho_\text{m}}
+\newcommand{\rhomin}{\rho_{\min}}
+\newcommand{\rhomax}{\rho_{\max}}
+
+\newcommand{\opb}{{\cal B}}
+\newcommand{\bnabla}{{\mbox{\boldmath $\nabla$ }\hspace*{-1mm}}} 
+
+\newcommand{\tabref}[1]{Tab.~\ref{#1}}
+\newcommand{\figref}[1]{Fig.~\ref{#1}}
+\newcommand{\secref}[1]{Sec.~\ref{#1}}
+\newcommand{\appref}[1]{App.~\ref{#1}}
+\newcommand{\chapref}[1]{Chap.~\ref{#1}}
+\newcommand{\eqnref}[1]{(\ref{#1})}

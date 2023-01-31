@@ -1,0 +1,64 @@
+#-----------------------------------------------------------------------
+# Submakefile :: mex
+#-----------------------------------------------------------------------
+
+snmexLIBS     = snmex$(VERSION)
+sqmexLIBS     = sqmex$(VERSION)
+
+snmexLIBS_A   = $(snmexLIBS:%=$(LIBDIR)/lib%.a)
+snmexLIBS_INS = $(snmexLIBS:%=$(libdir)/lib%.la)
+
+sqmexLIBS_A   = $(sqmexLIBS:%=$(LIBDIR)/lib%.a)
+sqmexLIBS_INS = $(sqmexLIBS:%=$(libdir)/lib%.la)
+
+#-----------------------------------------------------------------------
+
+all: snmex sqmex
+matlab: snmex sqmex
+clean: clean_mex
+veryclean: veryclean_mex
+distclean: veryclean_mex
+
+#-----------------------------------------------------------------------
+
+snmex: mod_dir snoptmex
+
+$(snmexLIBS_A): $(BLAS_LO) $(SNOPT_LO)
+	$(LINK_F) $(FCFLAGS) -o $@ $^
+
+snoptmex: $(snmexLIBS_A)
+	$(MEX) -v $(MEXFLAGS) $(MODINC) $(MEX_SRCDIR)/snmex.F90 \
+        $(MEX_SRCDIR)/iomex.f90 $(MEX_SRCDIR)/snoptmex.F90 \
+        FFLAGS='$$FFLAGS $(MODLOC)' LD='$(FC)' \
+	LDFLAGS='$$LDFLAGS $(blasLIB)' \
+        $(snmexLIBS_A) -output $@ -outdir $(MATDIR)
+	@echo "SNOPT mex files installed in ${MATDIR}"
+
+#-----------------------------------------------------------------------
+
+sqmex: mod_dir sqoptmex
+
+$(sqmexLIBS_A): $(BLAS_LO) $(SQOPT_LO)
+	$(LINK_F) $(FCFLAGS) -o $@ $^
+
+sqoptmex: $(sqmexLIBS_A)
+	$(MEX) -v $(MEXFLAGS) $(MODINC) $(MEX_SRCDIR)/snmex.F90 \
+        $(MEX_SRCDIR)/iomex.f90  $(MEX_SRCDIR)/sqoptmex.F90 \
+        FFLAGS='$$FFLAGS $(MODLOC)' LD='$(FC)' \
+	LDFLAGS='$$LDFLAGS $(blasLIB)' \
+        $(sqmexLIBS_A) -output $@ -outdir $(MATDIR)
+	@echo "SQOPT mex files installed in ${MATDIR}"
+
+#-----------------------------------------------------------------------
+
+clean_mex:
+	$(CLEAN) rm -f $(MEX_SRCDIR)/*.lo
+
+veryclean_mex: clean_mex
+	rm -f $(MODDIR)/*.mod
+	$(CLEAN) rm -f $(MATDIR)/snoptmex.*
+	$(CLEAN) rm -f $(MATDIR)/sqoptmex.*
+
+#-----------------------------------------------------------------------
+
+.PHONY: snmex sqmex clean_mex veryclean_mex

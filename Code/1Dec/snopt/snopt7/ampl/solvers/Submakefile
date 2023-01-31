@@ -1,0 +1,61 @@
+#-----------------------------------------------------------------------
+# Submakefile :: ampl/solvers
+#-----------------------------------------------------------------------
+
+AMPL_FILES  = asldate    atof       auxinfo    avltree    b_search   basename   \
+              bscanf     com2eval   comeval    con1ival   con2ival   con2val    \
+              conadj     conpval    conscale   conval     derprop    details    \
+              dtoa1      duthes     dynlink    f_read     fg_read    fg_write   \
+              fgh_read   fmain      fpecatch   fpinit     fullhes    func_add   \
+              funcadd1   g_fmt      genrowno   getenv     getstub    htcl       \
+              indic_cons jac0dim    jac2dim    jacdim     jacinc     jacinc1    \
+              libnamsave mach       mainexit   mip_pri    misc       mpec_adj   \
+              mypow      names      nl_obj     nqpcheck   obj2val    obj_adj    \
+              obj_prec   objconst   objval     objval_    op_type    pfg_read   \
+              pfghread   printf     pshvprod   punknown   qp_read    qpcheck    \
+              qsortv     readsol    repwhere   rops       rops2      sigcatch   \
+              sos_add    sphes      sscanf     stderr     studchk0   suf_sos    \
+              value      writesol   wrtsol_    ws_desc    wsu_desc   x2check    \
+              xectim     xp1known   xp2known
+AMPL_O     = $(AMPL_FILES:%=$(AMPL_OBJDIR)/%.o)
+
+#-----------------------------------------------------------------------
+
+clean: clean_ampl
+veryclean: veryclean_ampl
+distclean: distclean_ampl
+
+#-----------------------------------------------------------------------
+
+ampl_solver: ampl_objdir $(amplLIB)
+
+ampl_objdir: ampl_topobj
+	if [ ! -d $(AMPL_OBJDIR) ]; then mkdir $(AMPL_OBJDIR); fi
+
+#-----------------------------------------------------------------------
+
+$(libdir)/libamplsolver.a: $(AMPL_O)
+	ar cru $@ $(AMPL_O)
+	ranlib $@
+
+$(AMPL_SRCDIR)/details.c: $(AMPL_SRCDIR)/details.c0
+	sed "s!System_details!`uname -sr`!" $< > $@
+
+$(AMPL_OBJDIR)/%.o: $(AMPL_SRCDIR)/%.c
+	$(CC) $(CFLAGS) -I$(INCDIR) -c $< -o $@
+
+#-----------------------------------------------------------------------
+
+clean_ampl:
+	$(CLEAN) rm -f $(AMPL_OBJDIR)/*.o
+
+veryclean_ampl: clean_ampl
+	$(CLEAN) rm -f $(amplLIB)
+	rm -rf $(INCDIR)/arith.h $(INCDIR)/stdio1.h
+	rm -rf $(AMPL_SRCDIR)/details.c
+
+distclean_ampl: veryclean_ampl
+
+#-----------------------------------------------------------------------
+
+.PHONY: all_ampl ampl_solver clean_ampl veryclean_ampl distclean_ampl

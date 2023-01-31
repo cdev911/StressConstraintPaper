@@ -1,0 +1,267 @@
+# Listing of Parameters
+# ---------------------
+# Name of the analysis to prefix the output files.
+set Analysis name    = cdev2d
+
+# elasticityLin | elasticityNonLin | electroElasticityLin etc
+set BVP Type         = elasticityLin
+
+# Destination path to write the output files.
+set Destination path = ./results/
+
+# Do you want to output mesh?
+set Mesh Output      = false
+
+# Do you want to string output?
+set Verbose Output      = false
+
+# std | edd | opt ; i.e standard or embedded domain or optimization
+set Problem Type     = edd
+
+# Number of space dimensions.
+set dim              = 2
+
+
+subsection BVP
+  # Basis function polynomial degree
+  set Polynomial degree = 1
+
+  subsection Dirichlet BC
+    # List of Dirichlet IDs
+    set Dirichlet ID    = 1,1,2,2,4,4
+
+    # List of Dirichlet comp
+    set Dirichlet comp  = 0,1,0,1,0,1
+
+    # List of Dirichlet value
+    set Dirichlet value = 0,0,0,0,0,0
+  end
+
+  subsection Neumann BC
+    # List of Neumann IDs
+    set Neumann ID    = 3
+
+    # List of Dirichlet comp
+    set Neumann comp  = 1
+
+    # List of Neumann value
+    set Neumann value = -1
+
+  end
+
+  subsection Newton Raphson
+    # Max Newton Raphson Iteraions.
+    set Max Newton Iteration     = 1
+
+    # Number of Load Steps.
+    set Number of Load Steps     = 1
+
+    # Tolerance for error in Newton Raphson method.
+    set Tolerance Newton Raphson = 1e-6
+  end
+
+end
+
+
+subsection Base
+  # Point 1: x,y,(z) (hyper_rectangle)
+  set Base Point1      = -1,-1,-1
+
+  # Point 2: x,y,(z) (hyper_rectangle)
+  set Base Point2      = 1,1,1
+
+  # Number of global refinements
+  set Base refinements = 3
+  
+  # Desired narrow for mesh tracking.
+  set Desired narrow = 0.05
+
+
+end
+
+
+subsection Domain
+  # abaqus | hyper_rectangle | hyper_cube_with_hole
+  set Geometry name = hyper_rectangle
+
+  subsection Hyper Rectangle
+    # Point 1: x,y,(z) (hyper_rectangle)
+    set Hyper Rectangle Point1      = -0.79,-0.39,-0.39
+
+    # Point 2: x,y,(z) (hyper_rectangle)
+    set Hyper Rectangle Point2      = 0.79,0.39,0.39
+
+    # Subdivision in : x,y,(z) (hyper_rectangle)
+    set Hyper Rectangle Subdivisions = 2,1,1
+    
+    # Number of global refinements
+    set Hyper Rectangle refinements = 3
+  end
+
+  subsection Boundary
+    # List of boundary IDs to assign to a boundary, if two boundaries satisfy
+    # the condition only the first shall survive
+    set Boundary IDs   = 1,2,3,3,4
+
+    # List of boundary components to be considered while deciding the boundary
+    # ID
+    set Boundary comp  = 0,1,0,1,1
+
+    # List of coordinates of the boundary, each value correspond to the
+    # component prescribed above.
+    set Boundary coord = -0.79,0.39,0.79,0.0,-0.39
+
+    # List of tolerance for each value to satisfy
+    set Boundary tol   = 1e-4,1e-4,1e-4,0.1,1e-4
+  end
+
+end
+  
+subsection EDD BVP
+  # Number of quadrature points to consider for boundary cells
+  set Cut cell quadrature        = 10
+
+  # Penalty parameter for weak enforcement of essential boundary conditions
+  set Dirchlet Penalty           = 1e9
+
+  # Penalty for boundary cells gauss points outside domain
+  set Weak material contribution = 1e-3
+end
+
+
+subsection Material
+
+  # Lamé's first parameter
+  set lambda = 8108.0
+
+  # Lamé's second parameter, shear modulus sometimes denoted as G
+  set mu     = 337.8
+
+  # Density in t/mm3
+  set density = 7.8e-9
+end
+
+
+subsection Optimization
+  # shape | bubble | simp
+  set Optimization type = shape
+  
+  # SnOpt | AlMoM
+  set SnOptOptimizer type = AlMoM
+  
+  subsection SnOpt
+    # Format: <path><name>.spc
+    set Specs file name = ./SNOptSpecs
+  end
+
+  subsection AlMoM
+    # Armijo step length factor in backtracking algorithm.
+    set Armijo line search mu                   = 1e-10
+
+    # Initial value of penalty in aogmented lagrange function.
+    set Augmented lagrange penalty              = 1.0
+
+    # Initial step length for line search.
+    set Initial step length                     = 0.5
+
+    # Initial value of Lagrange multiplier corresponding to inequality
+    # constraint
+    set Lagrange multiplier initial value       = 1.0
+
+    # Max number of backtracking contractions
+    set Max number of contraction               = 5
+
+    # Format: <path><name>.spc
+    set Specs file name = ./SNOptSpecs
+    # Number of augmented lagrange iterations for given set of lagrange
+    # multiplier[1, 500]
+    set Number of augmented lagrange iterations = 3
+
+    # Number of times lagrange multiplier should be updated [1, 50]
+    set Number of lagrange multiplier updates   = 2
+
+    # Contraction factor for step length in backtracking algorithm.
+    set Step length contraction factor          = 0.5
+  end
+
+  subsection Node-based optimization
+  
+	# Bounding values for X {low, upp}
+    set Bounding box X values       = -0.79,0.79
+
+    # Bounding values for Y {low, upp}
+    set Bounding box Y values       = -0.39,0.39
+
+    # Bounding values for Z {low, upp}
+    set Bounding box Z values       = -1,1
+    
+    # List of non-design IDs
+    set Non-design ID   = 1,1,3,3
+
+    # List of non-design comp
+    set Non-design comp = 0,1,0,1
+
+    # Regularize sensitivities?: true or false
+    set Regularization  = true
+
+    # Number of repeated shape optimization runs with refined shape [0, 5]
+    set Number of shape refinements = 1
+    
+    subsection Regularization Options
+      # Apply dual descent smoothing?: true or false
+      set Dual Descent Smoothing          = true
+
+      # Apply inplane smoothing?: true or false
+      set Inplane Smoothing               = true
+
+      # Apply sensitivity weighting?: true or false
+      set Sensitivity Weighting           = false
+
+      # field | component
+      set Sensitivity Weighting Type      = 
+
+      # Sufficient decrease coefficient for dual descent smoothing: [0.0,
+      # 1.0]
+      set Sufficient Decrease Coefficient = 0.85
+    end
+
+    subsection Responses
+      # Which responses are the constraints?
+      set Constraints IDs           = 1
+
+      # Lower bounds for each constraint. Unbounded: -1e20
+      set Constraints LB          = 
+
+      # Upper bounds for each constraint. Unbounded: 1e20
+      set Constraints UB          = 0.85
+
+      # Which response is the objective?
+      set Objective ID            = 0
+
+      # l2_norm | magnitude
+      set Gradient normalization  = 
+
+      # compliance | volume ...
+      set Responses               = compliance,volume
+    end
+
+  end
+
+  subsection SIMP
+  end
+
+end
+
+subsection Solver
+  # Max number of iteration, actual max iter = no_of_rows * max_iter
+  set Max iterations   = 10
+
+  # Tolerance for iterative solver: actual_tol = _system_rhs.l2_norm() *
+  # solver_tol
+  set Solver Tolerance = 1e-9
+
+  # Name of solver: CG, Direct, Amesos_Mumps
+  set Solver name      = CG
+end
+
+

@@ -1,0 +1,94 @@
+\chapter{Optimization}
+
+\section{Coupled topology and shape optimization}
+%
+[Part of the coupled opt paper] \\
+%
+In the following, we introduce the pseudo density field to the inner domain by defining a hybrid function $\zeta$
+%
+\begin{equation}
+\zeta = \zeta \( \tens{x}, \rho\( \tens{x} \) \) =
+\begin{cases}
+\rho\( \tens{x} \), &\text{if} \ \ \tens{x} \in \cB \\
+10^{-3}, &\text{if} \ \ \tens{x} \in \Omega \setminus \cB
+\end{cases}
+\end{equation}
+%
+which is a slight enhancement of the characteristic function $\chi$ in which all the points $\tens{x}$ within the body $\cB$ are assigned a pseudo density $\rho$. The weak form of equilibrium is then given by
+%
+\begin{equation}
+\IntVol \zeta \[ \tens{\sigma} : \delta \tens{\epsilon} \] \dV - \IntVol \zeta \[ \tens{b}  \cdot \delta \tens{u} \] \dV - \IntN \bar{\tens{t}} \cdot \delta \tens{u} \dA = 0.
+\label{eq:weakformdens}
+\end{equation}
+%
+%
+Based on our experiments, the discretized version of the hybrid function $\zeta$ performs best when adapted in the following manner
+%
+\begin{equation}
+\bar{\zeta} = \bar{\zeta} \( \tens{x}^e , \rho \( \tens{x}^e \) \) =
+\begin{cases}
+\rho\( \tens{x}^e \), &\text{if} \ \ e \in \Omega_{\rm in} \\
+1, &\text{if} \ \ \tens{x}^e \in \cB \ \text{and} \ e \in \Omega_{\rm bnd}\\
+10^{-3}, &\text{if} \ \ \tens{x}^e \in \Omega^h \setminus \cB.
+\end{cases} 
+\label{eq:discretizedzeta}
+\end{equation}
+%
+\subsection{Augmented Lagrange function}
+%
+The augmented Lagrange formulation is given by
+%
+\begin{equation}
+\begin{split}
+\cL(\tens{x}, \tens{\rho}) = \cF(\tens{x}, \tens{\rho}) + \frac{1}{2c} \sum_i  \[ \theta \(\mu_i +  c \cG_i (\tens{x}, \tens{\rho}) \)^2 - \mu_i^2 \] &+ \sum_j \lambda_j \cH_j (\tens{x}, \tens{\rho}) + \frac{c}{2} \sum_j \cH_j^2 (\tens{x}, \tens{\rho}) \\
+\cG_i (\tens{x}, \tens{\rho}) &\geq 0 \\
+\cH_j (\tens{x}, \tens{\rho}) &= 0 
+\end{split}
+\end{equation} 
+%
+and the sensitivity is obtained as
+%
+\begin{equation}
+\begin{bmatrix} \grad_{\tens{x}} \cL(\tens{x}, \tens{\rho}) \\ \grad_{\tens{\rho}} \cL(\tens{x}, \tens{\rho}) \end{bmatrix}
+= 
+\begin{bmatrix} \grad_{\tens{x}} \cF(\tens{x}, \tens{\rho}) \\ \grad_{\tens{\rho}} \cF(\tens{x}, \tens{\rho}) \end{bmatrix}
++
+\sum_i \begin{bmatrix} \grad_{\tens{x}} \cG_i(\tens{x}, \tens{\rho}) \\ \grad_{\tens{\rho}} \cG_i(\tens{x}, \tens{\rho}) \end{bmatrix}
+[ \theta \( \mu_i + c \cG_i(\tens{x}, \tens{\rho}) \) ]
++
+\sum_j \begin{bmatrix} \grad_{\tens{x}} \cH_j(\tens{x}, \tens{\rho}) \\ \grad_{\tens{\rho}} \cH_J(\tens{x}, \tens{\rho}) \end{bmatrix}
+\( \lambda_j + c \cH_j (\tens{x}, \tens{\rho}) \)
+\end{equation} 
+%
+\subsection{Tracking of the densities}
+%
+[Part of the coupled opt paper] \\
+%
+Density filtering used for tracking \citep{bruns2001topology}:
+%
+\begin{equation}
+\rho\( \bar{\tens{x}} \)  = \int_{\cN_R ( \bar{\tens{x}} ) \cap \cB} f \( \bar{\tens{x}} - \tens{x} \) \rho \( \tens{x} \) \dV
+\end{equation}
+%
+where $\cN_R \( \bar{\tens{x}} \)$ is a neighbourhood region of $\bar{\tens{x}}$ within a radius $R$. In a discrete variant, for a new, $j$th finite element, its density is computed by
+%
+\begin{equation}
+\tilde{\rho}^{e_j} = \ddfrac{\sum_{e \in \cS_i} \rho^e w \( \tens{x}^e \) v^e}{\sum_{e \in \cS_i} w \( \tens{x}^e \) v^e}
+\end{equation}
+%
+where $\cS_j$ is a set of support elements of the $j$th element, i.e. $\cS_j = \{ e \ | \ e \in \cN \( e_j \)  \ \text{and} \ e \neq e_j \ \text{and} \ e \notin \Omega_{\rm out} \}$. The boundary elements are purposely included in $\cS_j$ and we use $\rho^e = 1$ for them. In this manner, we avoid a special case scenario when $\cS_j \cap \Omega_{\rm in} = \emptyset$ and the $j$th element is surrounded only by the boundary elements instead. By making sure that $\cS_j \cap \Omega_{\rm bnd} \neq \emptyset$, the starting density of the $j$th will be non-zero and, moreover, it would ensure a smooth density distribution in the proximity of the boundary. To maintain simplicity, the initial sensitivities of the new elements are computed in a similar fashion, i.e. utilizing the filtering scheme without density weighting
+%
+\begin{equation}
+\tilde{\frac{\partial \cF}{\partial \rho}^{e_j}} = \ddfrac{\sum_{e \in \cS_i} \frac{\partial \cF}{\partial \rho}^{e_i} w \( \tens{x}^e \)}{\sum\limits_{e \in \cS_i} w \( \tens{x}^e \)}.
+\end{equation}
+%
+\subsection{Shape projection}
+%
+The regularized and relaxed projection vector is given by
+%
+\begin{equation}
+\tilde{\mathbf{p}} = \theta \[ \alpha \[ \mathbf{K}^{-1} \mathbf{p} \] + \[ 1 - \alpha \] \mathbf{v}_N \]
+\end{equation}
+%
+where $\alpha$ is a dual descent coefficient, $\mathbf{v}_N$ is a nodal averaging vector, $\mathbf{p}$ is the raw projection vector, $\mathbf{K}^{-1} \mathbf{p}$ is a solution of the traction method BVP.
+%

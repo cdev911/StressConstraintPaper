@@ -1,0 +1,56 @@
+\chapter{Optimality criteria method}
+
+\section{Topology Optimization}
+
+
+\section{Shape Optimization}
+This notes is based on chapter 4 of \cite{hassani2012homogenization}. Also \cite{rozvany2014shape} is a good resource.
+
+\begin{subequations}
+	\begin{alignat}{3}
+		\!\min& \quad& F\of{\bx}& \qquad \text{Objective} \\
+		\text{s.t}& & G\of{\bx} \leq 0 & \qquad \text{Inequality Constraint} 
+	\end{alignat}
+\end{subequations}
+
+The Lagrangian function can be defined as 
+\begin{equation}
+	\!\min \quad L = F\of{\bx} + \lambda G\of{\bx}
+\end{equation}
+
+According to the Kuhn-Tucker theorem, if $\bx$ is a local minimum of $F\of{\bx}$ which satisfies the constraints, then there exist multipliers $\lambda$ such that
+
+\begin{subequations}
+	\begin{alignat}{4}
+		\Grad F\of{\bx} + \lambda \Grad G\of{\bx} &= 0  \qquad \text{Stationarity} &\\
+		\lambda G\of{\bx} &= 0  \qquad \text{Complementary slackness} &\\
+		\lambda &\geq 0  \qquad \text{Dual feasibility} &
+	\end{alignat}
+\end{subequations}
+
+Update scheme to minimize $L$ can be defined as
+\begin{equation}
+	\bx^{k+1} = \bx^k + \bnu
+\end{equation}
+We define a design update vector, 
+\begin{equation}
+	\bnu = - s \Grad L
+\end{equation}
+
+\begin{algorithm}
+	\caption{Bisection line search to update the lambda value. }
+	\begin{algorithmic}[1]
+		\State \textbf{Data}: $\lambda_l=0,\ \lambda_u=1000,\ s=0.1,\ \bx_0$
+		\While{$\lambda_u - \lambda_l \geq 1e^{-4} $}
+			\State $\lambda_m = \frac{\lambda_l + \lambda_u }{2}$
+			\State $\bnu = - s \[\Grad F\of{\bx} + \lambda_m \Grad G\of{\bx}\] $
+			\State $\bx^{k+1} = \bx^k + \bnu$
+			\If {$G\of{\bx^{k+1}} \geq 0$}
+				\State $\lambda_l = \lambda_m$;
+			\Else
+				\State $\lambda_u = \lambda_m$;
+			\EndIf
+		\EndWhile
+		\State \textbf{Return}: $\bx$ 
+	\end{algorithmic}
+\end{algorithm}

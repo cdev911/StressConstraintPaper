@@ -1,0 +1,541 @@
+\chapter{Boundary Value Problem}
+
+\section{Linear Elastic BVP}
+
+\subsection{Strong Form of Linear Elastic BVP}
+Consider a body defined by a domain $\Domain $ with boundary $\Boundary$. This body is subjected to the action of body forces $\BodyForce$\footnote{all the bold symbols refers to vector or tensor quantities}, surface tractions $\PrescribedTraction$ , and surface displacements $\PrescribedDisplacement$. The physical behavior of the linear elastic body is governed by the following equations:
+
+\subsubsection{Equation of equilibrium}
+At any given point in the body, the balance of linear momentum has to be satisfied.
+\begin{equation}
+  \Div \Stress + \BodyForce = \bzero
+  \qquad 
+  \stress_{ij,j} + \bodyForce_i = 0 
+  \qquad
+  \text{in } \ \Domain,
+  \label{eqn:balLinMom}
+\end{equation}
+where $\Stress$ is symmetric stress tensor.
+
+\subsubsection{Kinematic and Constitutive relations}
+The deformed state at a point of the body is described by the symmetric second order strain tensor $\Strain$. In the geometrically linear theory of elasticity, the strain tensor  is related
+to the displacement vector $\Displacement$ in terms of the relationships,
+\begin{equation}
+  \Strain = \half \left[ \Grad \Displacement + \left[ \Grad \Displacement \right]^\top \right] = \left[ \Grad \Displacement \right]^{sym}
+  \qquad 
+  \strain_{ij} = \half \left[ \displacement_{i,j}  + \displacement_{j,i} \right].
+  \label{eqn:linStrain}
+\end{equation}
+For a linear elastic material, stresses are expressed in terms of strains by the relationship,
+\begin{equation}
+  \Stress = \ElasticityTensor :\Strain 
+  \qquad 
+  \stress_{ij} = \elasticityTensor_{ijkl}\ \strain_{kl},
+  \label{eqn:linStress}
+\end{equation}
+where $\ElasticityTensor$ is the fourth order elastic constitutive tensor.
+
+\subsubsection{Boundary conditions}
+The boundary surface $\Boundary$ can be split into two non-overlapping parts depending on the boundary conditions. The part where traction is prescribed and is represented by $\Boundary_t$ and the part where displacements are specified is represented by $\Boundary_u$. The boundary conditions are given by the following
+expressions,
+\begin{equation}
+  \Stress \cdot \bn = \PrescribedTraction 
+  \qquad 
+  \stress_{ij} n_j = \prescribedTraction_i 
+  \qquad 
+  \text{on } \ \Boundary_t 
+  \label{eqn:linNeu}
+\end{equation}
+\begin{equation}
+  \Displacement = \PrescribedDisplacement 
+  \qquad
+  \displacement_i = \prescribedDisplacement_i 
+  \qquad 
+  \text{on } \ \Boundary_u 
+  \label{eqn:linDir}
+\end{equation}
+Collectively equations, \cref{eqn:balLinMom,eqn:linStrain,eqn:linStress,eqn:linNeu,eqn:linDir} represent the strong form of linear elastic BVP.
+
+\subsection{Weak Form of Linear Elastic BVP}
+To obtain the weak form the virtual displacement (virtual work) formulation is used. Let us define $\VirtualDisp$ to be the test function satisfying the homogeneous boundary conditions $\VirtualDisp = \bzero$ on the displacement part of the boundary $\Boundary_u$. Now, let us form a dot product of equation \cref{eqn:balLinMom} with $\VirtualDisp$ and integrate over the domain $\Domain$.
+\begin{equation*}
+  \IntVol{\VirtualDisp \cdot \left[ \Div \Stress + \BodyForce \right]} \overset{!}{=} 0
+\end{equation*}
+Multiplying the terms and using integration by parts to simplify the first term,
+\begin{equation*}
+  \IntVol{\Div \left[ \VirtualDisp \cdot \Stress \right]}
+  -
+  \IntVol{\Grad \VirtualDisp : \Stress} 
+  +
+  \IntVol{\VirtualDisp \cdot \BodyForce}
+\end{equation*}
+Apply Gauss divergence theorem to simplify the divergence in volume integral to surface integral. Further using the symmetry of stress tensor the gradient of virtual displacement is written as virtual strain.
+\begin{equation*}
+\IntSur{\left[ \VirtualDisp \cdot \Stress \right] \cdot \bn}
+-
+\IntVol{\VirtualStrain : \Stress} 
++
+\IntVol{\VirtualDisp \cdot \BodyForce}
+\end{equation*}
+Now use the boundary conditions specified in equations \cref{eqn:linDir,eqn:linNeu} and using the fact that the test function is $0$ on $\Boundary_u$. The equation simplifies to,
+\begin{equation*}
+\IntSurTraction{ \VirtualDisp \cdot \PrescribedTraction}
+-
+\IntVol{\VirtualStrain : \Stress} 
++
+\IntVol{\VirtualDisp \cdot \BodyForce}
+\end{equation*}
+Finally substituting \cref{eqn:linStress,eqn:linStrain} the weak form of linear elastic equation is stated in both tensoral notation and index notation below,
+\begin{equation}
+  \IntVol{\left[ \Grad \VirtualDisp \right]^{sym} : \ElasticityTensor : \left[ \Grad \Displacement \right]^{sym}} 
+  =
+  \IntSurTraction{ \VirtualDisp \cdot \PrescribedTraction}
+  +
+  \IntVol{\VirtualDisp \cdot \BodyForce}
+  \label{eqn:linWeakForm}
+\end{equation}
+\begin{equation}
+  \IntVol{\half \left[ \virtualDisp_{i,j}  + \virtualDisp_{j,i} \right] \ \elasticityTensor_{ijkl} \ \half \left[ \displacement_{k,l}  + \displacement_{l,k} \right] }
+  =
+  \IntSurTraction{ \virtualDisp_i \ \prescribedTraction_i}
+  +
+  \IntVol{\virtualDisp_i \ \bodyForce_i }
+  \label{eqn:linWeakFormIndex}
+\end{equation}
+
+
+% Nonlinear Elastic BVP
+\subsection{Nonlinear Elastic BVP}
+In the following we consider large displacement elasticity supporting nonlinear material models. Body $\cB$ can be represented in the material (undeformed) configuration $\cB_0$ or spatial (deformed) configuration $\cB_t$. 
+
+\subsubsection{Kinematics}
+
+Displacement:
+
+\begin{equation}
+\tens{u} \( \tens{X}, t \) = \tens{x} \( \tens{X}, t \) - \tens{X}
+\end{equation}
+
+Deformation map:
+
+\begin{equation}
+\tens{\varphi} \( \tens{X}, t \) = \tens{x} \( \tens{X}, t \)
+\end{equation}
+
+Deformation gradient:
+
+\begin{equation}
+\tens{F} = \grad_X \tens{\varphi} \( \tens{X}, t \) = \bm{1} + \grad_X \tens{u} \( \tens{X}, t \)
+\end{equation}
+
+Green-Lagrange strain:
+\begin{equation}
+\tens{E} = \frac{1}{2} \[ \tens{F}^T \tens{F} - \bm{1} \] = \frac{1}{2} \[ \grad_X^T \tens{u} + \grad_X \tens{u} + \grad_X^T \tens{u} \cdot \grad_X \tens{u} \]
+\end{equation}
+
+\subsection{Material laws}
+
+St Venant stored energy:
+
+\begin{equation}
+\varPsi^{VK} ( \tens{E} ) = \frac{1}{2} \lambda \[ \tens{E} : \bm{1} \]^2 + \mu \tens{E} : \tens{E}
+\end{equation}
+
+Second Piola Kirchhoff stress:
+
+\begin{equation}
+\tens{S} = \frac{\partial \varPsi^{VK}}{\partial \tens{E}} = \lambda \[ \tens{E} : \bm{1} \] \bm{1}  + 2 \mu \tens{E}
+\end{equation}
+
+Lagrangian elasticity tensor:
+
+\begin{equation}
+\mathbb{L} = \frac{\partial^2 \varPsi^{VK}}{\partial \tens{E}^2} = \lambda  \bm{1} : \bm{1} + 2 \mu \mathbb{I}^{sym}
+\end{equation}
+
+\subsubsection{Energy forms}
+
+Stored energy:
+
+\begin{equation}
+\cW_0^{int} = \frac{1}{2} \IntBo \tens{S} : \tens{E} \dV
+\end{equation}
+
+External energy:
+
+\begin{equation}
+\cW_0^{ext} = \IntNo \bar{\tens{T}} \cdot \tens{u} \dA
+\end{equation}
+
+First variation of the total energy
+
+\begin{equation}
+\delta \cW_0^{int} = \IntBo \tens{S} : \delta \tens{E} \dV
+\end{equation}
+
+\begin{equation}
+\delta \tens{E} = \[ \tens{F}^T \cdot \delta \tens{F} \]^{sym} = \[ \delta \tens{F}^T \cdot \tens{F} \]^{sym}
+\end{equation}
+
+\begin{equation}
+\delta \cW_0^{int} = \IntBo \tens{S} : \[ \delta \tens{F}^T \cdot \tens{F} \]^{sym} \dV = \IntBo \tens{S} : \[ \grad_X^T \delta \tens{\varphi} \cdot \tens{F} \]^{sym} \dV
+\end{equation}
+
+\begin{equation}
+\cW_0^{ext} = \IntNo \bar{\tens{T}} \cdot \delta \tens{\varphi} \dA
+\end{equation}
+
+\begin{equation}
+\delta \tens{u} = \delta \tens{\varphi}
+\end{equation}
+
+Linearisation:
+
+\begin{equation}
+\delta \cW_0^{int} = \IntBo \Delta \tens{E} : \mathbb{L} : \delta \tens{E} \dV + \IntBo \tens{S} : \Delta \delta \tens{E} \dV
+\end{equation}
+
+\begin{equation}
+\Delta \tens{E} = \[ \tens{F}^T \cdot \Delta \tens{F} \]^{sym} = \[ \Delta \tens{F}^T \cdot \tens{F} \]^{sym}
+\end{equation}
+
+\begin{equation}
+\begin{split}
+\Delta \delta \tens{E} &= \frac{\partial \[ \delta \tens{F}^T \cdot \tens{F} \]^{sym}}{\partial \tens{F}} : \Delta \tens{F}\\t
+&= \[ \delta \tens{F}^T \cdot \Delta \tens{F} \]^{sym} = \[ \Delta \tens{F}^T \cdot \delta \tens{F} \]^{sym}
+\end{split}
+\end{equation}
+
+% Electro-elasticity BVP
+\section{Electro-Elastic BVP}
+The piezoelectric material must respect the mechanical equilibrium equations and the relevant boundary conditions. Additionally, the Maxwell's equations governing the behavior of a dielectric continuum in the low frequency regime (no magnetic field generated) and the relevant boundary conditions must also be respected.
+
+Consider a piezoelectric body defined by a domain $\Domain $ with boundary $\Boundary$. The physical behavior of the piezoelectric body is governed by the following equations:
+
+\subsubsection{Equation of equilibrium}
+At any given point in the body, the balance of linear momentum has to be satisfied.
+\begin{align}
+  &\Div \Stress + \BodyForce = \bzero 
+  &\stress_{ij,j} + \bodyForce_i = 0 
+  \qquad
+  \text{in } \ \Domain,
+  \label{eqn:pizoBalLinMom}
+  \\
+  &\Div \ElectricDisp = 0
+  &\electricDisp_{i,i} = 0
+  \qquad
+  \text{in } \ \Domain,
+  \label{eqn:pizoBalEleGaussLaw}
+\end{align}
+where $\Stress$ is symmetric stress tensor and $\ElectricDisp$ is dielectric displacement vector.
+
+\subsubsection{Kinematic and Constitutive relations}
+The deformed state at a point of the body is described by the symmetric second order strain tensor $\Strain$. In the geometrically linear theory of elasticity, the strain tensor  is related
+to the displacement vector $\Displacement$ in terms of the relationships,
+\begin{equation}
+\Strain = \half \left[ \Grad \Displacement + \left[ \Grad \Displacement \right]^\top \right] 
+\qquad 
+\strain_{ij} = \half \left[ \displacement_{i,j}  + \displacement_{j,i} \right].
+\label{eqn:piezoStrain}
+\end{equation}
+Further, the application of electric potential $\electricPotential$ gives rise an electric field $\electricField$ which is expressed as,
+\begin{equation}
+  \ElectricField = -\Grad \ElectricPotential
+  \qquad
+  \electricField_i = -\electricPotential_{,i}
+  \label{eqn:piezoEleField}
+\end{equation}
+
+The constitutive equations incorporate the interaction between the electrical and the mechanical behavior of system. These equations couple the mechanical and the electrical variables. With the piezoelectric constitutive law the stress $\Stress$ and dielectric displacement $\ElectricDisp$ is defined as,
+\begin{equation}
+  \Stress = \ElasticityTensor : \Strain - \ElectricField \cdot \PiezoTensor
+  \qquad
+  \stress_{ij} = \elasticityTensor_{ijkl}\ \strain_{kl} - \electricField_k\ \piezoTensor_{kij}
+  \label{eqn:piezoStress}
+\end{equation}
+\begin{equation}
+  \ElectricDisp = \PiezoTensor : \Strain + \DielectricPermittivity \cdot \ElectricField
+  \qquad
+  \electricDisp_i = \piezoTensor_{ijk}\ \strain_{jk} + \dielectricPermittivity_{ij}\ \electricField_j
+  \label{eqn:piezoEleDisp}
+\end{equation}
+where $\ElasticityTensor$ is the fourth order elastic constitutive tensor, $\PiezoTensor$ is the third order piezoelectric tensor and $\DielectricPermittivity$ is the dielectric permittivity.
+The following symmetries hold for these tensor,
+\begin{align}
+  &\elasticityTensor_{ijkl} = \elasticityTensor_{jikl} = \elasticityTensor_{klij} \nonumber \\
+  &\dielectricPermittivity_{ij} = \dielectricPermittivity_{ji} \nonumber \\
+  &\piezoTensor_{ijk} = \piezoTensor_{ikj} \nonumber
+\end{align}
+
+\subsubsection{Boundary conditions}
+The boundary surface $\Boundary$ can be split into following region. The part where traction is prescribed and is represented by $\Boundary_t$, the part where displacements are specified is represented by $\Boundary_u$, the part where electric displacement is prescribed is represented by $\Boundary_q$ and the part where potential is prescribed is represented by $\Boundary_\phi$. Further the following relations must hold for different region of the boundary, $\Boundary_t \cup \Boundary_u = \Boundary \ $ and $\Boundary_t \cap \Boundary_u = \emptyset$, $\Boundary_q \cup \Boundary_\phi = \Boundary \ $ and $\Boundary_q \cap \Boundary_\phi = \emptyset$ .The boundary conditions are given by the following expressions,
+\begin{equation}
+  \Stress \cdot \bn = \PrescribedTraction 
+  \qquad 
+  \stress_{ij} n_j = \prescribedTraction_i 
+  \qquad 
+  \text{on } \ \Boundary_t 
+  \label{eqn:piezoMechNeu}
+\end{equation}
+\begin{equation}
+  \Displacement = \PrescribedDisplacement 
+  \qquad
+  \displacement_i = \prescribedDisplacement_i 
+  \qquad 
+  \text{on } \ \Boundary_u 
+  \label{eqn:piezoMechDir}
+\end{equation}
+\begin{equation}
+  \ElectricDisp \cdot \bn = \PrescribedSurfaceCharge
+  \qquad
+  \electricDisp_i n_i = \prescribedSurfaceCharge
+  \qquad 
+  \text{on } \ \Boundary_q 
+  \label{eqn:piezoEleNeu}
+\end{equation}
+\begin{equation}
+  \ElectricPotential = \PrescribedPotential 
+  \qquad
+  \electricPotential = \prescribedPotential
+  \qquad 
+  \text{on } \ \Boundary_\phi
+  \label{eqn:piezoEleDir}
+\end{equation}
+Collectively equations, \cref{eqn:pizoBalLinMom,eqn:pizoBalEleGaussLaw,eqn:piezoStrain,eqn:piezoEleField,eqn:piezoStress,eqn:piezoEleDisp,eqn:piezoMechNeu,eqn:piezoMechDir,eqn:piezoEleNeu,eqn:piezoEleDir} represent the strong form of electro-elastic BVP.
+
+\subsection{Weak form of Electro-Elastic BVP}
+The virtual work method is used to derive the weak form. In the electro-elastic problem we consider two test functions  $\VirtualDisp$ and $\VirtualPotential$ corrensponding to the two field variables. Virtual displacement $\VirtualDisp$ must satisfy the homogeneous boundary conditions $\VirtualDisp = \bzero$ on the displacement part of the boundary $\Boundary_u$. And, virtual potential $\VirtualPotential$ must satisfy the homogeneous boundary conditions $\VirtualPotential = 0$ on the potential part of the boundary $\Boundary_\phi$.
+
+Now, a scalar product of equation \cref{eqn:pizoBalLinMom} with $\VirtualDisp$ and equation \cref{eqn:pizoBalEleGaussLaw} with $\VirtualPotential$ is performed and both terms are integrated over the domain $\Domain$.
+\begin{equation*}
+  \IntVol{\VirtualDisp \cdot \left[ \Div \Stress + \BodyForce \right]}
+  +
+  \IntVol{\VirtualPotential \cdot \left[ \Div \ElectricDisp \right]} 
+  \overset{!}{=} 0
+\end{equation*}
+Performing integration by parts and simplifying leads to,
+\begin{equation*}
+  \IntVol{\Div \left[ \VirtualDisp \cdot \Stress \right]}
+  -
+  \IntVol{\Grad \VirtualDisp : \Stress} 
+  +
+  \IntVol{\VirtualDisp \cdot \BodyForce}
+  +
+  \IntVol{\Div \VirtualPotential \ElectricDisp}
+  -
+  \IntVol{\Grad \VirtualPotential \cdot \ElectricDisp}
+\end{equation*}
+Apply Gauss divergence theorem to simplify the divergence in volume integral to surface integral. Further using \cref{eqn:piezoStrain,eqn:piezoEleField} the equation simplifies to,
+\begin{equation*}
+\IntSur{\left[ \VirtualDisp \cdot \Stress \right] \cdot \bn}
+-
+\IntVol{\Grad \VirtualDisp : \Stress} 
++
+\IntVol{\VirtualDisp \cdot \BodyForce}
++
+\IntSur{\VirtualPotential \ElectricDisp \cdot \bn}
+-
+\IntVol{\Grad \VirtualPotential \cdot \ElectricDisp}
+\end{equation*}
+Now use the boundary conditions specified in equations \cref{eqn:piezoMechDir,eqn:piezoMechNeu,eqn:piezoEleDir,eqn:piezoEleNeu} and using the fact that the test function is $0$ on $\Boundary_u$ and $\Boundary_\phi$. The equation simplifies to,
+\begin{equation*}
+\IntSurTraction{ \VirtualDisp \cdot \PrescribedTraction}
+-
+\IntVol{\Grad \VirtualDisp : \Stress} 
++
+\IntVol{\VirtualDisp \cdot \BodyForce}
++
+\IntSurCharge{\VirtualPotential \PrescribedSurfaceCharge}
+-
+\IntVol{\Grad \VirtualPotential \cdot \ElectricDisp}
+\end{equation*}
+Now substituting for stress from \cref{eqn:piezoStress} and electric displacement from \cref{eqn:piezoEleDisp},
+\begin{multline}
+  \IntVol{\Grad \VirtualDisp : \ElasticityTensor : \Strain}
+  -
+  \IntVol{\Grad \VirtualDisp : \PiezoTensor \cdot \ElectricField}
+  +
+  \IntVol{\Grad \VirtualPotential \cdot \PiezoTensor : \Strain}
+  +
+  \IntVol{\Grad \VirtualPotential \cdot \DielectricPermittivity \cdot \ElectricField}
+  \\
+  =
+  \IntSurTraction{ \VirtualDisp \cdot \PrescribedTraction}
+  +
+  \IntVol{\VirtualDisp \cdot \BodyForce}
+  -
+  \IntSurCharge{\VirtualPotential \PrescribedSurfaceCharge}
+\end{multline}
+Finally writing strain in terms of displacement and electric field in terms of potential gives us the weak form of electro-elastic equation is stated in both tensoral notation and index notation below,
+\begin{multline}
+\IntVol{\Grad \VirtualDisp : \ElasticityTensor : \left[\Grad \Displacement\right]^{sym}}
++
+\IntVol{\Grad \VirtualDisp : \PiezoTensor \cdot \Grad \ElectricPotential}
++
+\IntVol{\Grad \VirtualPotential \cdot \PiezoTensor : \left[\Grad \Displacement\right]^{sym}}
+-
+\IntVol{\Grad \VirtualPotential \cdot \DielectricPermittivity \cdot \Grad \ElectricPotential}
+\\
+=
+\IntSurTraction{ \VirtualDisp \cdot \PrescribedTraction}
++
+\IntVol{\VirtualDisp \cdot \BodyForce}
+-
+\IntSurCharge{\VirtualPotential \PrescribedSurfaceCharge}
+\label{eqn:piezoWeakForm}
+\end{multline}
+\begin{multline}
+  \IntVol{\virtualDisp_{i,j} \ \elasticityTensor_{ijkl}\ \half \left[ \displacement_{k,l} + \displacement_{l,k} \right]}
+  +
+  \IntVol{\virtualDisp_{i,j}\ \piezoTensor_{ijk}\ \electricPotential_{,k}}
+  +
+  \IntVol{\virtualPotential_{,i}\ \piezoTensor_{ijk}\ \half \left[ \displacement_{j,k} + \displacement_{k,j} \right]}
+  -
+  \IntVol{\virtualPotential_{,i}\ \dielectricPermittivity_{ij}\  \electricPotential_{,j}}
+  \\
+  =
+  \IntSurTraction{\virtualDisp_i \ \prescribedTraction_i}
+  +
+  \IntVol{\virtualDisp_i \ \bodyForce_i}
+  -
+  \IntSurCharge{\virtualPotential \ \PrescribedSurfaceCharge}
+\end{multline}
+
+% Bimorph energy harvester - eigenvalue problem
+\section{Bimorph Energy Harvester - Eigenvalue Problem}
+
+\begin{multline}
+\IntBs \chi \: \gradsym \delta \tens{u} : \tens{E}_s : \gradsym \tens{u} \dV 
++ \IntBs \chi \: \lambda \: \rho_s \: \delta \tens{u} \cdot \tens{u} \dV
+\\ 
++ \IntBp \chi \: \gradsym \delta \tens{u} : \tens{E}_p : \gradsym \tens{u} \dV 
++ \IntBp \chi \: \gradsym \delta \tens{u} : \[ \grad \varphi \cdot \tens{P} \] \dV
++ \IntBp \chi \: \lambda \: \rho_p \: \delta \tens{u} \cdot \tens{u} \dV
+\\
++ \IntBp \chi \: \grad \delta \varphi \cdot \[ \tens{P} : \gradsym \tens{u} \] \dV
+- \IntBp \chi \: \grad \delta \varphi \cdot \tens{D} \cdot \grad \varphi \dV
+\\
+- \IntGsu \beta^u_s \: \delta \tens{u} \cdot \[ \tens{u} - \tens{\bar{u}} \] \dA 
+- \IntGpu \beta^u_p \: \delta \tens{u} \cdot \[ \tens{u} - \tens{\bar{u}} \] \dA 
+- \IntGphi \beta^{\varphi}_p \: \delta \varphi \[ \varphi - \bar{\varphi} \] \dA 
+\\
+- \IntGsu \delta \tens{u} \cdot \[ \tens{E}_s : \gradsym \tens{u} \] \tens{n} \dA
+\\
+- \IntGpu \delta \tens{u} \cdot \[ \tens{E}_p : \gradsym \tens{u} \] \tens{n} \dA
+- \IntGpu \delta \tens{u} \cdot \[ \grad \varphi \cdot \tens{P} \] \tens{n} \dA
+\\
+- \IntGphi \delta \varphi \[ \tens{P} : \gradsym \tens{u} \] \tens{n} \dA
++ \IntGphi \delta \varphi \[ \tens{D} \cdot \grad \varphi \] \tens{n} \dA
+= 0
+\end{multline}
+
+
+\section{Embedded Domain Technique}
+
+
+\subsection{Embedded Domain Discritization}
+In embedding domain formulation the domain of integration is changed prior to its spatial discretization into finite elements. The key advantage of this approach is the use of an integration domain that is then independent of the actual (and for the application in structural optimization: varying) configuration $\Domain$. To this end, we consider $\Domain$ to be a subset of a regularly-shaped embedding domain $\edd$. Introducing a characteristic function $\upchi$ such that any integral over the domain can be transformed into,
+\begin{equation}
+\IntVol{\of{\dots}} = \int_{\edd}^{}\ \upchi{\of{\dots}} \ dV
+\end{equation}
+where $\upchi$ is defined as,
+\begin{equation}
+\upchi = \upchi \of{\bx} = 
+\begin{cases}
+1 & \text{if } \bx \in \Domain \\
+0 & \text{if } \bx \in \edd \setminus \Domain
+\end{cases}
+\end{equation}
+
+\subsection{Finite Element Discretization}
+This section focus on the numerical solution of the weak by finite element method. In finite element methid the geometry of the problem is discretized with finite elements and the unknown field values (deformation, strains, stresses) are approximated by means of element wise polynomial shape functions. The body is subdivided into $n_e$ finite elements as depicted in figure \ref{fig:discritization}, this is stated mathematically as,
+\begin{align}
+  &\Domain \approx \Domain^h = \bigcup^{n_{el} - 1}_{e=0} \Domain^e \nonumber 
+  \\
+  &\Boundary \approx \Boundary^h = \bigcup^{n_{be} - 1}_{e=0} \Boundary^e
+  \nonumber
+\end{align}
+
+\begin{figure}
+  \centering
+  \includegraphics{figures/subdivision}
+  \decoRule
+  \caption[Discritization of domain into finite elements]{Discritization into finite elements.}
+  \label{fig:discritization}
+\end{figure}
+
+The element wise polynomial shape function $\bN$ are usually defined in the local coordinates $\bxi$ on a reference domain $\Domain_\square$. For each element a transformation has to be performed which relates the global coordinates $\bX$ with the local coordinates $\bxi$ on the reference element. The transformation is illustrated in figure \ref{fig:elementMapping} and is stated mathematically as,
+
+\begin{figure}
+  \centering
+  \includegraphics{figures/elementMapping}
+  \decoRule
+  \caption[Discritization of domain into finite elements]{Discritization into finite elements.}
+  \label{fig:elementMapping}
+\end{figure}
+
+\begin{equation*}
+\bX^e = \sum_{i=0}^{n_{dof} -1} \bN_i\of{\bxi} X_i.
+\end{equation*}
+Next, the jacobian matrix $\bJ$ which gives the gradient of $\bX^e$ with respect to $\bxi$ are defined as
+\begin{equation*}
+  \bJ^e = \frac{\partial \bX^e}{\partial \bxi} = \sum_{i=0}^{n_{dof} -1} \Grad_{\bxi} \bN_i X_i.
+\end{equation*}
+Further the gradient of shape function with respect to the coordinates is given by,
+\begin{equation*}
+  \Grad_{\bX} \bN_i = \frac{\partial \bN_i}{\partial \bxi} \cdot \frac{\partial \bxi}{\partial \bX^e} = \frac{\partial \bN_i}{\partial \bxi} \cdot \left[ \bJ^e \right]^{-1}
+\end{equation*}.
+
+Now the kinematic quantities are approximated,
+\begin{equation*}
+  \Displacement = \sum_{i=0}^{n_{dof} -1} \bN_i\of{\bxi} \displacement_i.
+\end{equation*}
+\begin{equation*}
+\VirtualDisp = \sum_{i=0}^{n_{dof} -1} \bN_i\of{\bxi} \virtualDisp_i.
+\end{equation*}
+\begin{equation*}
+\Grad_{\bX}\Displacement = \sum_{i=0}^{n_{dof} -1} \Grad_{\bX} \bN_i\of{\bxi} \displacement_i = \sum_{i=0}^{n_{dof} -1} \Grad_{\bxi} \cdot \left[ \bJ^e \right]^{-i} \bN_i\of{\bxi} \displacement_i.
+\end{equation*}
+\begin{equation*}
+\Grad_{\bX} \VirtualDisp = \sum_{i=0}^{n_{dof} -1} \Grad_{\bX} \bN_i\of{\bxi} \virtualDisp_i = \sum_{i=0}^{n_{dof} -1} \Grad_{\bxi} \cdot \left[ \bJ^e \right]^{-i} \bN_i\of{\bxi} \virtualDisp_i.
+\end{equation*}
+
+
+\subsection{Discritization of linear elasticity}
+Starting from the weak form in equation \cref{eqn:linWeakForm} and applying the approximations defined earlier in this section gives us,
+\begin{equation}
+  \begin{split}
+    \IntVol{\left[ \sum_{I=0}^{n_{dof} -1} \Grad_{\bX} \bN_I\of{\bxi} \virtualDisp_I \right]^{sym} : \ElasticityTensor : \left[ \sum_{J=0}^{n_{dof} -1} \Grad_{\bX} \bN_J\of{\bxi} \displacement_J \right]^{sym}} 
+    \\ =
+    \IntSurTraction{ \sum_{I=0}^{n_{dof} -1} \bN_I\of{\bxi} \virtualDisp_I \cdot \PrescribedTraction}
+    +
+    \IntVol{\sum_{I=0}^{n_{dof} -1} \bN_I\of{\bxi} \virtualDisp_I \cdot \BodyForce}
+  \end{split}
+\end{equation}
+
+\begin{equation}
+\begin{split}
+\sum_{I=0}^{n_{dof} -1} \virtualDisp_I \sum_{J=0}^{n_{dof} -1} \displacement_J \left[
+\IntVol{\left[ \Grad_{\bX} \bN_I\of{\bxi}  \right]^{sym} : \ElasticityTensor : \left[  \Grad_{\bX} \bN_J\of{\bxi}  \right]^{sym}} \right]
+\\ = \sum_{I=0}^{n_{dof} -1} \virtualDisp_I \left[ 
+\IntSurTraction{  \bN_I\of{\bxi}  \cdot \PrescribedTraction}
++
+\IntVol{ \bN_I\of{\bxi} \cdot \BodyForce} \right]
+\end{split}
+\end{equation}
+
+Since the virtual displacement appearing on both sides of the equation cancels out and we are left with the system of linear equations.
+\begin{equation}
+  \begin{split}
+    \sum_{I=0}^{n_{dof} -1} \sum_{J=0}^{n_{dof} -1} \underbrace{ \left[
+    \IntVol{\left[ \Grad_{\bX} \bN_I\of{\bxi}  \right]^{sym} : \ElasticityTensor : \left[  \Grad_{\bX} \bN_J\of{\bxi}  \right]^{sym}} \right] }_{:= \bK_{IJ}} \ \underbrace{ \displacement_J }_{:=\bU_J}
+    \\ = \sum_{I=0}^{n_{dof} -1} \underbrace{ \left[ 
+    \IntSurTraction{  \bN_I\of{\bxi}  \cdot \PrescribedTraction}
+    +
+    \IntVol{ \bN_I\of{\bxi} \cdot \BodyForce} \right] }_{:=\bF_I}
+  \end{split}
+\end{equation}
+
+
+\subsection{Discritization of electro-elasticity}
+Starting from the weak form in equation \cref{eqn:piezoWeakForm} and applying the approximations defined earlier in this section gives us,

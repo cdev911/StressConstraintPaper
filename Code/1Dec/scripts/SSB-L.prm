@@ -1,0 +1,345 @@
+# Listing of Parameters
+# ---------------------
+# Name of the analysis to prefix the output files.
+set Analysis name    = {__name__}
+
+# elasticityLin | elasticityNonLin | electroElasticityLin | normalModes |
+# bimporphPiezoStatic
+set BVP Type         = elasticityLin
+
+# Destination path to write the output files.
+set Destination path = ./results/
+
+# Do you want to output mesh?
+set Mesh Output      = false
+
+# std | edd | opt ; i.e standard or embedded domain or optimization
+set Problem Type     = opt
+
+# Do you want to string output?
+set Verbose Output   = false
+
+# Number of space dimensions.
+set dim              = 2
+
+
+subsection Base
+  # Used for energy harvesters - no refinement in the thickness direction
+  set Anisotropic refinement = false
+
+  # Point 1: x,y,(z) (hyper_rectangle)
+  set Base Point1            = -1,-1,-1
+
+  # Point 2: x,y,(z) (hyper_rectangle)
+  set Base Point2            = 1,1,1
+
+  # Subdivision in : x,y,(z) (hyper_rectangle)
+  set Base Subdivisions      = 1,1,1
+
+  # Number of global refinements
+  set Base refinements       = 4
+
+  # Desired narrow for mesh tracking.
+  set Desired narrow         = 0.05
+
+  # Refine boundary neighbours? true | false
+  set Extended refinement    = false
+end
+
+subsection Domain
+  # abaqus | hyper_rectangle | graded_hyper_rectangle | hyper_cube_with_hole |
+  # hook
+  set Geometry name = hyper_rectangle
+
+  subsection Hyper Rectangle
+    # Point 1: x,y,(z) (hyper_rectangle)
+    set Hyper Rectangle Point1       = -0.8,-0.4
+
+    # Point 2: x,y,(z) (hyper_rectangle)
+    set Hyper Rectangle Point2       = 0.8,0.4
+
+    # Subdivision in : x,y,(z) (hyper_rectangle)
+    set Hyper Rectangle Subdivisions = 2,1
+
+    # Number of global refinements
+    set Hyper Rectangle refinements  = 4
+  end
+  
+  subsection Boundary
+    # List of boundary IDs to assign to a boundary, if two boundaries satisfy
+    # the condition only the first shall survive
+    set Boundary IDs   = 1,1,2,2,3,3
+
+    # List of boundary components to be considered while deciding the boundary
+    # ID
+    set Boundary comp  = 0,1,0,1,0,1
+
+    # List of coordinates of the boundary, each value correspond to the
+    # component prescribed above.
+    set Boundary coord = -0.8,-0.4,0.8,-0.4,0.0,0.4
+
+    # List of tolerance for each value to satisfy
+    set Boundary tol   = 1e-4,0.05,1e-4,0.05,0.05,1e-4
+  end
+
+end
+
+
+subsection BVP
+  # Basis function polynomial degree
+  set Polynomial degree = 1
+
+  subsection Dirichlet BC
+    # List of Dirichlet IDs
+    set Dirichlet ID    = 1,1,2,2
+
+    # List of Dirichlet comp
+    set Dirichlet comp  = 0,1,0,1
+
+    # List of Dirichlet value
+    set Dirichlet value = 0,0,0,0
+  end
+
+  subsection Neumann BC
+    # List of Neumann IDs
+    set Neumann ID    = 3
+
+    # List of Dirichlet comp
+    set Neumann comp  = 1
+
+    # List of Neumann value
+    set Neumann value = {__load__}
+  end
+
+  subsection Newton Raphson
+    # Max Newton Raphson Iteraions.
+    set Max Newton Iteration     = 500
+
+    # Number of Load Steps.
+    set Number of Load Steps     = 64
+
+    # Do you want to output each Newton Raphson iteration?
+    set Output Newton Raphson    = false
+
+    # Tolerance for error in Newton Raphson method.
+    set Tolerance Newton Raphson = 1e-6
+  end
+end
+
+subsection EDD BVP
+  # Number of quadrature points to consider for boundary cells
+  set Cut cell quadrature        = 10
+
+  # Penalty parameter for weak enforcement of essential boundary conditions
+  set Dirchlet Penalty           = 1e9
+
+  # Penalty for boundary cells gauss points outside domain
+  set Weak material contribution = 1e-4
+end
+
+subsection Material
+  subsection Elastic isotropic
+    # Used material properties from Step-44.
+    # shear modulus mu=80.194e6 and Poisson ration nu=0.4999 for the neo-Hookean material.
+    # Further Lamé's parameters were calculated from. https://www.efunda.com/formulae/solid_mechanics/mat_mechanics/calc_elastic_constants.cfm#calc
+    # Lamé's first parameter
+    set lambda = {__lambda__} #MPa 
+
+    # Lamé's second parameter, shear modulus sometimes denoted as G
+    set mu     = {__mu__} # in MPa
+  
+    # Name of Material law: StVenant, NeoHooke
+    set Material Law = NeoHooke
+  end
+
+end
+
+subsection Solver
+  # Max number of iteration, actual max iter = no_of_rows * max_iter
+  set Max iterations            = 100
+
+  # Name of direct solver(use only direct sovler): Direct, Amesos_Mumps,
+  # Amesos_Umfpack
+  set Postprocessor Solver name = Amesos_Umfpack
+
+  # Tolerance for iterative solver: actual_tol = _system_rhs.l2_norm() *
+  # solver_tol
+  set Solver Tolerance          = 1e-9
+
+  # Name of solver: CG, Direct, Amesos_Mumps, Amesos_Umfpack
+  set Solver name               = Amesos_Umfpack
+end
+
+
+subsection Optimization
+  # min | max
+  set Objective type      = min
+
+  # shape | bubble | simp
+  set Optimization type   = bubble
+
+  # SnOpt | AlMoM
+  set SnOptOptimizer type = AlMoM
+
+
+  subsection AlMoM
+
+    # Tolerance for the design change between two consecutive AL subproblems
+    # (stopping criterion)
+    set Design change tolerance                   = 5e-3
+
+    # Constraint violation tolerance (stopping criterion)
+    set Constraint violation tolerance            = 1e-4
+
+    # Convergence tolerance of an augmented lagrange subproblem (stopping
+    # criterion)
+    set AL subproblem convergence tolerance       = 5e-3
+
+    # Initial value of penalty in augmented lagrange function.
+    set Augmented lagrange penalty                = 1.0
+
+    # Initial value of Lagrange multiplier corresponding to inequality
+    # constraint
+    set Lagrange multiplier initial value         = 1.0
+    
+    # Armijo step length factor in backtracking algorithm.
+    set Armijo line search mu                     = 1e-6
+
+    # Initial step length for line search.
+    set Initial step length                       = 0.5
+
+    # Contraction factor for step length in backtracking algorithm.
+    set Step length contraction factor            = 0.5
+    
+    # Number of times lagrange multiplier should be updated [1, 50]
+    set Max number of lagrange multiplier updates = 50
+    
+    # Maximum number of augmented lagrange subproblem iterations
+    set Max number of AL subproblem iterations    = 500
+
+    # Max number of backtracking contractions
+    set Max number of contraction                 = 8
+
+  end
+
+  subsection Node-based optimization
+    # Bounding values for X
+    set Bounding box X values       = -0.8,0.8
+
+    # Bounding values for Y 
+    set Bounding box Y values       = -0.4,0.4
+
+    # Bounding values for Z 
+    set Bounding box Z values       = -1,1
+
+    # List of non-design IDs
+    set Non-design ID               = 1,1,2,2,3,3
+
+    # List of non-design comp
+    set Non-design comp             = 0,1,0,1,0,1
+
+    # Number of repeated shape optimization runs with refined shape [0, 5]
+    set Number of shape refinements = 0
+
+    # Regularize sensitivities?: true or false
+    set Regularization              = true
+
+    # none | x | y | z
+    set Sensitivity projection      = none
+
+
+    subsection Regularization Options
+      # Apply dual descent smoothing?: true or false
+      set Dual Descent Smoothing          = true
+
+      # Apply sensitivity weighting?: true or false
+      set Sensitivity Weighting           = false
+
+      # field | component
+      set Sensitivity Weighting Type      = component
+
+      # Sufficient decrease coefficient for dual descent smoothing: [0.0,
+      # 1.0]
+      set Sufficient Decrease Coefficient = 0.85
+
+
+      subsection Traction Method
+        # Normal smoothing constant
+        set Normal smoothing constant  = 0.1
+
+        # Normal spring constant (stiffness)
+        set Normal spring constant     = 1
+
+        # Penalty constant (geometrical constraints)
+        set Penalty constant           = 1e9
+
+        # Tangent smoothing constant
+        set Tangent smoothing constant = 0.1
+
+        # Tangent spring constant (stiffness)
+        set Tangent spring constant    = 1
+
+        # Apply regularization using traction method?: true or false
+        set Traction Method            = true
+      end
+
+    end
+
+    subsection Responses
+      # RHS of equality constraint.
+      set Constraints EQ         = 
+
+      # Which responses are the constraints?
+      set Constraints IDs        = 1
+
+      # Which responses are the constraints?
+      set LB Constraints IDs     = 
+      
+      # Lower bounds for each constraint. Unbounded: -1e20
+      set Constraints LB         = 
+
+      # Which responses are the constraints?
+      set UB Constraints IDs     = 1
+      
+      # Upper bounds for each constraint. Unbounded: 1e20
+      set Constraints UB         = 0.8
+
+      # Which responses are the constraints?
+      set EQ Constraints IDs     = 
+
+      # l2_norm | magnitude
+      set Gradient normalization = magnitude
+
+
+      # Which response is the objective?
+      set Objective ID           = 0
+
+      # compliance | volume ...
+      set Responses              = compliance, volume
+
+    end
+
+  end
+  subsection Bubble
+    # Seed for the abaqus mesh.
+    set Abaqus mesh seed    = 1
+
+    # Radius of topological patch [1e-4, 999]
+    set Bubble patch radius = 0.1
+
+    # Response type to determine topological patch: compliance_analytical |
+    # compliance_simp ...
+    set Bubble responses    = compliance_simp
+
+    # Along which axis do you want to mirror?
+    set Mirror axis         = 0
+
+    # What is the center of the mirror along which axis do you want to
+    # mirror?
+    set Mirror center coord = 0.0
+
+    # Do you want to mirror the topological patch?
+    set Mirror patch        = false
+  end
+end
+

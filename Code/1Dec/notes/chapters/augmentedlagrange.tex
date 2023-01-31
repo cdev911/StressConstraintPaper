@@ -1,0 +1,77 @@
+\chapter{Augmented Lagrange Optimizer}
+
+\section{Optimization Problem Setup}
+A general optimization problem in our framework can we defined as.
+
+\begin{subequations}
+	\begin{alignat}{6}
+		\!\min& \quad& F\of{x}& & \qquad& \text{Objective}& \\
+		\text{s.t}& & G_i\of{x} = p_i G_i^0\of{x} & \quad i \in \{1,\dots,n_{eq} \} & & \text{Equality Constraint}& \\
+		& & H_j\of{x} \leq p_j H_j^0\of{x} & \quad j \in \{1,\dots,n_{ub} \} & & \text{Upper bound Constraint}& \\
+		& & I_k\of{x} \geq p_k I_k^0\of{x} & \quad k \in \{1,\dots,n_{lb} \} & & \text{Lower bound Constraint}&
+	\end{alignat}
+\end{subequations}
+Here, $G_i^0\of{x}$, $H_j^0\of{x}$ and $I_k^0\of{x}$ are the initial response values. Further, $p_i$, $p_j$ and $p_k$ are fractions. In our framework the rhs of the constraints are fractions of the initial response values.
+
+The problem is now modified to have $0$ on the rhs of constraints. Also the lower bound constraint are converted to upper bound constraint. Finally the functions are normalized with initial response values.
+
+\begin{subequations}
+	\begin{alignat}{6}
+	\!\min& \quad& \frac{F\of{x}}{F^0\of{x}}& & \qquad& \text{Objective}& \\
+	\text{s.t}& & \frac{G_i\of{x}}{p_i G_i^0\of{x}} - 1 = 0 & \quad i \in \{1,\dots,n_{eq} \} & & \text{Equality Constraint}& \\
+	& & \frac{H_j\of{x}}{p_j H_j^0\of{x}} \leq 0 & \quad j \in \{1,\dots,n_{ub} \} & & \text{Upper bound Constraint}& \\
+	& & 1 - \frac{I_k\of{x} }{p_k I_k^0\of{x}} \leq 0 & \quad k \in \{1,\dots,n_{lb} \} & & \text{Lower bound Constraint}&
+	\end{alignat}
+\end{subequations}
+
+Now I am just simplifying notations.
+
+\begin{subequations}
+	\begin{alignat}{6}
+	\!\min& \quad& \cF\of{x} & & \qquad& \text{Objective}& \\
+	\text{s.t}& & \cG_i\of{x} = 0 & \quad i \in \{1,\dots,n_{eq} \} & & \text{Equality Constraint}& \\
+	& & \cH_j\of{x} \leq 0 & \quad j \in \{1,\dots,n_{ieq} \} & & \text{Inequality Constraint}& 
+	\end{alignat}
+\end{subequations}
+
+\section{Algorithm}
+Augmented Lagrange function for the $k$\textsuperscript{th} iteration:
+
+\begin{equation}
+\begin{split}
+	\cM^k\of{x,\lambda^k, \mu^k} =& \cF\of{x} \\
+		+& \sum_{i=1}^{n_{eq}} \left[ \lambda_i \cG_i\of{x} 
+		+ \frac{c}{2} \left[\cG_i\of{x}\right]^2 \right]\\
+		+& \frac{1}{2c} \sum_{j=1}^{n_{ieq}} \left[ \left[ \max \of{0,\mu_j + c \cH_j\of{x}} \right]^2 
+		+ \left[ \mu_j \right]^2 \right] 
+\end{split}
+\end{equation}
+
+Gradient
+\begin{equation}
+\begin{split}
+	\grad \cM^k\of{x,\lambda^k, \mu^k} =& \grad \cF\of{x} \\
+	+& \sum_{i=1}^{n_{eq}} \left[ \lambda_i  
+	+ c \cG_i\of{x} \right]\grad \cG_i\of{x}\\
+	+& \sum_{j=1}^{n_{ieq}} \left[ \max \of{0,\mu_j + c \cH_j\of{x}} \right] \grad \cH_j\of{x}
+\end{split}
+\end{equation}
+
+\section{Updating multipliers}
+\begin{equation*}
+	\begin{split}
+			c^{k+1} &= 2 c^{k} \qquad \text{Old Version} \\
+			c^{k+1}_i &= c^{k}_i \left[ 1 + \frac{f^{k+1}_i}{f^k_i} \right] \left[ 1 + f^{k+1}_i \right] \qquad \text{New Version} \\
+			c^0 &= \overline{c} \qquad \text{Old Version} \\
+			c^0_i &= \overline{c} f_{obj} \qquad \text{New Version} 
+	\end{split}
+\end{equation*}
+
+\begin{equation*}
+	\begin{split}
+		\lambda_i^{k+1} &= \lambda_i^k + c^k \cG_i \\
+		\mu_j^{k+1} &= \max \of{0, \mu_j^k + c^k \cH_j} \\
+		\lambda_i^{0} &= c^0 \cG_i \qquad \text{Initial values}\\
+		\mu_j^{0} &= \max \of{0, c^0 \cH_j}  \qquad \text{Initial values}
+	\end{split}
+\end{equation*}

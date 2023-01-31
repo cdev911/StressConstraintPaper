@@ -1,0 +1,460 @@
+\chapter{Regularization}
+
+\section{Sensitivity Normalization}
+
+FEM discretization of the general sensitivity from \eqref{eq:bimderivative} is given by
+
+\section{Traction Method}
+
+In the following chapter, we adapt the traction method, originally introduced by Azegami, to the needs of embedding domain discretization. The key modification with respect to the original traction method (using Robin condition) concerns the integration domain and neglection of the elasticity energy at the cost of a simple smoothing energy. The energy terms, which consist of the smeared spring energy and the smoothing energy are formulated exclusively as boundary integrals. This, in the context of embedding domain discretization, enables to define the design update BVP directly on the $dim-1$ dimensional embedding domain and not on the $dim$ dimensional embedded domain that is used for the actual BVP of the optimization problem. This, in general, means significantly smaller number of degrees of freedom (equivalent to the number of design variables) in the design update BVP of the traction method as compared to the number of degrees of freedom in the embedding domain BVP. Before the adapted version of the traction method will be introduced, we should recall the original approach to the traction method which utilizes the Robin condition. We express the design update problem as energy minimization problem, whereby the original traction method using Robin condition is given by
+%
+\begin{equation}
+\Pi_t = \Pi_{int} + \Pi_{ext} \ \ \mapsto \ \text{Min}
+\end{equation}
+%
+\subsection{Internal Energy}
+%
+The internal energy functional consists of the elastic strain energy and a smeared normal spring energy
+%
+\begin{equation}
+\Pi_{int} = \Pi_{el} + \Pi_{sp,N}
+\end{equation}
+%
+whereby the elastic energy is defined over the body
+\begin{equation}
+\Pi_{el} = \IntB \frac{1}{2} \grad^{sym} \tens{u} : \tens{E} : \grad^{sym} \tens{u} \dV
+\end{equation}
+%
+and the spring energy over the boundary
+%
+\begin{equation}
+\Pi_{sp,N} = \IntG \frac{1}{2} \[ \tens{u} \cdot \tens{N} \]^2 \dA.
+\end{equation}
+%
+The external energy is equivalent to the continuum sensitivity expression as given in eq. \eqref{eq:generaltotalder}. As this point it should be mentioned that in the discretized formulation the discrete shape gradient serves directly as external load for the design update BVP. No additional integration of the traction vector is performed, since it would further exaggerate the issue of mesh size dependency of the sensitivity magnitudes.
+
+In the following, we present an adapted version of the traction method for the case of embedding domain discretization. The integral energy functional is given:
+%
+\begin{equation}
+\Pi_{int} = \Pi_{sp} + \Pi_{sm}
+\end{equation}
+%
+where both the spring and the smoothing energy are divided into normal to surface and tangent to surface contributions. The spring energy is defined as follows
+%
+\begin{equation}
+\begin{split}
+\Pi_{sp} =& \ \Pi_{sp,N} + \Pi_{sp,T}\\
+=& \IntG \frac{c_{sp,N}}{2} \[ \tens{u}_N \] ^2 \dA\\
+&+ \IntG \frac{c_{sp,T}}{2} \[ \tens{u}_T \] ^2 \dA.\\
+=& \IntG \frac{c_{sp,N}}{2} \[ \[ \tens{u} \cdot \tens{N} \] \tens{N} \] ^ {2} \dA\\
+&+ \IntG \frac{c_{sp,T}}{2} \[ \tens{u} - \[ \tens{u} \cdot \tens{N} \] \tens{N} \] ^2 \dA.
+\end{split}
+\end{equation}
+%
+Before the introduction of the smoothing energy however, we should elaborate more on the laplace operator and the way it is adopted into our design update problem. In most common cases the laplace operator is applied to a scalar field, in i.e. Poisson's, diffusion or wave propagation equation. From a physics point of view, it has a diffusive character. It takes the well-known form
+%
+\begin{equation}
+\Delta u = \diver \[ \nabla u \]
+\end{equation}
+%
+For a scalar field problem, defined over a two dimensional, $\xi_i, \xi_j$-parametrized surface embedded within a three dimensional space $\Gamma \subset \Real^3$, the Laplace-Beltrami operator is defined by  \cite{dziuk_elliott_2013}
+%
+\begin{equation}
+\Delta_{\Gamma} u = \diver_{\Gamma} \[ \nabla_{\Gamma} u \] = \frac{1}{\sqrt{\det{\tens{G}}}} \ \sens{}{\xi_i} \[ \sqrt{\det{\tens{G}}} \: G^{ij} \sens{u}{\xi_j} \]
+\end{equation}
+%
+where $\diver_{\Gamma}$ and $\grad_{\Gamma}$ are respectively the surface divergence and the surface gradient operators. $\tens{G}$ denotes the covariant metric tensor and $G^{ij}$ i,j-th component of the contravariant metric tensor. 
+
+In the following, for our regularization procedure we employ the vector laplacian, which is in fact an entirely different operator in case an arbitrary coordinate system is considered. In practice, the vector laplacian is addressed in the Hemholtz equation, hence, for practical considerations, its definition is in fact simple extension of the scalar laplace operator and follows an assumption that the cartesian coordinate system is exploited. Still, for the sake of clarity, we first introduce the generalized definition of the vector laplacian of a vector field $\tilde{\tens{u}}$ defined in an arbitrary coordinate system \cite{farr_1954}
+%
+\begin{equation}
+\Delta \tilde{\tens{u}} = \grad \[ \diver \tilde{\tens{u}} \] - \curl \curl \tilde{\tens{u}}.
+\end{equation}
+%
+At this point, we decide to adopt the cartesian coordinate system. Hence, the vector laplacian of a vector field $\tens{u}$ reduces to
+%
+\begin{equation}
+\Delta \tens{u} = \partsecorder{\tens{u}}{x} + \partsecorder{\tens{u}}{y} + \partsecorder{\tens{u}}{z} = \diver \[ \grad \tens{u} \].
+\end{equation}
+%
+We now propose a smoothing procedure based on the following boundary value problem 
+%
+\begin{equation}
+\begin{split}
+\Delta \tens{u} &= \tens{u} \ \ \ \text{on} \ \Gamma\\
+\tens{u} &= \tens{0} \ \ \ \text{on} \ \partial \Gamma
+\end{split}
+\end{equation}
+%
+where, as opposed to Poisson's equation, we consider a vector field instead of a scalar field. The reason is that the proposed equation is not solved on its own but rather it is a part of the design update BVP, which in our case solves for vector-valued sensitivities. Another reason is that the division of the smoothing into the normal to shape and tangential to shape contributions let us keep the formulation simple when the vector laplacian is employed. Consequently, we split the vector field into the normal to shape and tangential to shape contributions
+%
+\begin{equation}
+\Delta \tens{u} = \Delta \[ \tens{u}_N + \tens{u}_T \] = \Delta \tens{u}_N + \Delta \tens{u}_T.
+\end{equation}
+%
+The motivation to split the smoothing energy into normal and tangential contributions lies in ability to selectively control the amount of normal smoothing and in-plane regularization during the design update step. In principle, the normal smoothing affects the design space and limits the number of potential solutions to the optimization problem, whereas the tangent smoothing is targeted towards optimal distribution of the finite element nodes (design variables) within the design domain without affecting the actual shape. By combining a suitable choice of tangent spring and tangent smoothing constants one has the ability to influence the in-plane distribution of the nodes without affecting the final solution.
+
+We deduce the energy forms of the normal and tangential smoothing
+%
+\begin{equation}
+\begin{split}
+\Pi_{sm} =& \ \Pi_{sm,N} + \Pi_{sm,T}\\ 
+=& \IntG \frac{c_{sm,N}}{2}  \grad{\tens{u}_N} : \grad{\tens{u}_N} \dA\\
+&+ \IntG \frac{c_{sm,T}}{2} \[ \grad{\tens{u}} : \grad{\tens{u}} - \grad{\tens{u}_N} : \grad{\tens{u}_N} \] \dA\\
+\approx & \IntG \frac{c_{sm,N}}{2} \[ \tens{N} \grad{\tens{u}} \] \cdot \[ \tens{N} \grad{\tens{u}} \] \dA\\
+&+ \IntG \frac{c_{sm,T}}{2} \[ \grad{\tens{u}} : \grad{\tens{u}} - \[ \tens{N} \grad{\tens{u}} \] \cdot \[ \tens{N} \grad{\tens{u}} \] \] \dA
+\end{split}
+\label{eq:smoothing_energy}
+\end{equation}
+%
+in which we introduced the constants $c_{sm,N}$, $c_{sm,T}$ in order to control the intensity of the smoothing. The smoothing energy forms as presented in previous equation as approximated terms are only valid under the assumption that the gradient of the normal vector $\tens{N}$ is zero. This assumption is definitely not true when continuum formulation is considered. For the finite element approximation, however, this assumption is valid within a single element domain provided the polynomial degree of the chosen finite element is not greater than 1\footnote{In such a case the continuum element is flat. Consequently, this means the normal vector of the element is the same at each point within this element.}.
+%
+For the needs of implementation into a finite element program, we derive the correponding first and second order G\^ateaux variations of the energy forms of the design update BVP. 
+%
+\subsubsection{Normal spring}
+%
+At first, we note that the normal spring energy can be simplified to
+%
+\begin{equation}
+\Pi_{sp,N} = \IntG \frac{c_{sp,N}}{2} \[ \tens{u} \cdot \tens{N} \] ^ {2} \dA
+\end{equation}
+%
+The first and second G\^ateaux derivative of the normal spring energy are given by
+%
+\begin{equation}
+\delta \Pi_{sp,N} (\tens{u}, \delta \tens{u}) = \IntG c_{sp,N} \[ \tens{u} \cdot \tens{N} \] \[ \delta \tens{u} \cdot \tens{N} \] \dA
+\end{equation}
+%
+\begin{equation}
+\delta^2 \Pi_{sp,N} (\tens{u}, \delta \tens{u}) = \IntG c_{sp,N} \[ \delta \tens{u} \cdot \tens{N} \] \[ \delta \tens{u} \cdot \tens{N} \] \dA
+\end{equation}
+%
+Next, we introduce the FEM discretization to the first and second G\^ateaux derivatives of the normal spring
+%
+\begin{equation}
+\begin{split}
+\delta \Pi_{sp,N}^h (\tens{u}, \delta \tens{u}) =& \assemble_{e}^{n_{el}} \IntGe c_{sp,N} \[ \tens{u}^e \cdot \tens{N} \] \[ \delta \tens{u}^e \cdot \tens{N} \] \dA\\
+=& \assemble_{e}^{n_{el}} \sum_{i}^{n_{el}} \delta u^i \IntGe c_{sp,N} \[ \tens{u}^e \cdot \tens{N} \] \[ \tens{\cN}^i \cdot \tens{N} \] \dA,
+\end{split}
+\end{equation}
+%
+\begin{equation}
+\begin{split}
+\delta^2 \Pi_{sp,N}^h (\tens{u}, \delta \tens{u}) =& \assemble_{e}^{n_{el}} \IntGe c_{sp,N} \[ \delta \tens{u}^e \cdot \tens{N} \] \[ \delta \tens{u}^e \cdot \tens{N} \] \dA\\
+=& \assemble_{e}^{n_{el}} \sum_{i}^{n_{el}} \sum_{j}^{n_{el}} \delta u^i \delta u^j \IntGe c_{sp,N} \[ \tens{\cN}^i \cdot \tens{N} \] \[ \tens{\cN}^j \cdot \tens{N} \] \dA.
+\end{split}
+\end{equation}
+%
+Consequently, we obtain the expression for the internal force at $i$-th degree of freedom
+%
+\begin{equation}
+r^i_{sp,N} = \IntGe c_{sp,N} \[ \tens{u}^e \cdot \tens{N} \] \[ \tens{\cN}^i \cdot \tens{N} \] \dA
+\end{equation}
+%
+and the $i,j$-th value of the elemental tangent matrix
+%
+\begin{equation}
+K^{ij}_{sp,N} = \IntGe c_{sp,N} \[ \tens{\cN}^i \cdot \tens{N} \] \[ \tens{\cN}^j \cdot \tens{N} \] \dA
+\end{equation}
+%
+\subsubsection{Tangent spring}
+%
+The tangent spring is defined as difference of the total spring and normal spring contribution. The G\^ateaux derivatives are given by
+%
+%
+\begin{equation}
+\begin{split}
+\delta \Pi_{sp,T} (\tens{u}, \delta \tens{u}) =& \IntG c_{sp,T} \ \tens{u}_T \cdot \[ \delta \tens{u} - \[ \delta \tens{u} \cdot \tens{N} \] \tens{N} \] \dA\\
+=& \IntG c_{sp,T} \ \tens{u}_T \cdot  \delta \tens{u} \dA
+\end{split}
+\end{equation}
+%
+\begin{equation}
+\delta^2 \Pi_{sp,T} (\tens{u}, \delta \tens{u}) = \IntG c_{sp,T} \ \[ \delta \tens{u} - \[ \delta \tens{u} \cdot \tens{N} \] \tens{N} \] \cdot \delta \tens{u} \dA
+\end{equation}
+%
+where, during simplification, the fact that the normal and the tangent directions are perpendicular was employed, i.e. $\tens{u}_T \cdot \tens{N} = 0$. By introducing finite element discretization we obtain
+%
+\begin{equation}
+\begin{split}
+\delta \Pi_{sp,T}^h (\tens{u}, \delta \tens{u}) =& \assemble_{e}^{n_{el}} \IntGe c_{sp,T} \ \tens{u}_T^e \cdot \delta \tens{u}^e \dA\\
+=& \assemble_{e}^{n_{el}} \sum_{i}^{n_{el}} \delta u^i \IntGe c_{sp,T} \ \tens {u}_T^e \cdot  \tens{\cN}^i \dA,
+\end{split}
+\end{equation}
+%
+\begin{equation}
+\begin{split}
+\delta^2 \Pi_{sp,T}^h (\tens{u}, \delta \tens{u}) =& \assemble_{e}^{n_{el}} \IntGe c_{sp,T} \ \[ \delta \tens{u}^e - \[ \delta \tens{u}^e \cdot \tens{N} \] \tens{N} \] \cdot \delta \tens{u}^e \dA\\
+=& \assemble_{e}^{n_{el}} \sum_{i}^{n_{el}} \sum_{j}^{n_{el}} \delta u^i \delta u^j \IntGe c_{sp,T} \ \[ \tens{\cN}^j - \[ \tens{\cN}^j \cdot \tens{N} \] \tens{N} \] \cdot \tens{\cN}^i \dA\\
+=& \assemble_{e}^{n_{el}} \sum_{i}^{n_{el}} \sum_{j}^{n_{el}} \delta u^i \delta u^j \IntGe c_{sp,T} \ \[ \tens{\cN}^i \cdot \tens{\cN}^j - \[ \tens{\cN}^i \cdot \tens{N} \] \[ \tens{\cN}^j \cdot \tens{N} \] \] \dA.
+\end{split}
+\end{equation}
+%
+The corresponding internal force value at the $i$-th degree of freedom reads
+%
+\begin{equation}
+r^i_{sp,T} = \IntGe c_{sp,T} \ \tens {u}_T^e \cdot  \tens{\cN}^i \dA
+\end{equation}
+%
+and the $i,j$-th component of the elemental tangent matrix is given by
+%
+\begin{equation}
+K^{ij}_{sp,T} = \IntGe c_{sp,T} \ \[ \tens{\cN}^i \cdot \tens{\cN}^j - \[ \tens{\cN}^i \cdot \tens{N} \] \[ \tens{\cN}^j \cdot \tens{N} \] \] \dA.
+\end{equation}
+%
+\subsubsection{Normal smoothing}
+%
+The simplified form of the normal smoothing energy in \eqref{eq:smoothing_energy} enables a straightforward derivation of the G\^ateaux derivatives
+%
+\begin{equation}
+\delta \Pi(\tens{u}, \delta \tens{u}) = \IntG c_{sm,N} \[ \tens{N} \grad{\tens{u}} \] \cdot \[ \tens{N} \grad{ \delta \tens{u}} \] \dA,
+\end{equation}
+%
+\begin{equation}
+\delta^2 \Pi(\tens{u}, \delta \tens{u}) = \IntG c_{sm,N} \[ \tens{N} \grad{  \delta \tens{u}} \] \cdot \[ \tens{N} \grad{ \delta \tens{u}} \] \dA.
+\end{equation}
+%
+We employ finite element discretization to obtain
+%
+\begin{equation}
+\begin{split}
+\delta \Pi_{sm,N}^h (\tens{u}, \delta \tens{u}) =& \assemble_{e}^{n_{el}} \IntGe c_{sm,N} \[ \tens{N} \grad{\tens{u}}^e \] \cdot \[ \tens{N} \grad{ \delta \tens{u}}^e \] \dA\\
+=& \assemble_{e}^{n_{el}} \sum_{i}^{n_{el}} \delta u^i \IntGe c_{sm,N} \[ \tens{N} \grad{\tens{u}}^e \] \cdot \[ \tens{N} \grad{ \tens{\cN}}^i \] \dA,
+\end{split}
+\end{equation}
+%
+\begin{equation}
+\begin{split}
+\delta^2 \Pi_{sp,T}^h (\tens{u}, \delta \tens{u}) =& \assemble_{e}^{n_{el}} \IntGe c_{sm,N} \[ \tens{N} \grad{ \delta \tens{u}}^e \] \cdot \[ \tens{N} \grad{ \delta \tens{u}}^e \] \dA\\
+=& \assemble_{e}^{n_{el}} \sum_{i}^{n_{el}} \sum_{j}^{n_{el}} \delta u^i \delta u^j \IntGe c_{sm,N} \[ \tens{N} \grad{ \tens{\cN}}^i \] \cdot \[ \tens{N} \grad{ \tens{\cN}}^j \] \dA.
+\end{split}
+\end{equation}
+%
+The internal force value at $i$-th degree of freedom of the element $e$ reads
+%
+\begin{equation}
+r^i_{sm,N} = \IntGe c_{sm,N} \[ \tens{N} \grad{\tens{u}}^e \] \cdot \[ \tens{N} \grad{ \tens{\cN}}^i \] \dA,
+\end{equation}
+%
+and the $i,j$-th component of the tangent matrix is given by
+\begin{equation}
+K^{ij}_{sm,N} = \IntGe c_{sm,N} \[ \tens{N} \grad{ \tens{\cN}}^i \] \cdot \[ \tens{N} \grad{ \tens{\cN}}^j \] \dA.
+\end{equation}
+%
+\subsubsection{Tangent smoothing}
+%
+For the G\^ateaux derivatives of the tangent smoothing energy we make use of the derived expressions for the normal smoothing in the previous equations. Therefore, we additionally only need to provide derived expressions for the total smoothing contribution. We obtain
+%
+\begin{equation}
+\delta \Pi(\tens{u}, \delta \tens{u}) = \IntG c_{sm,T} \[ \grad{\tens{u}} : \grad{\delta \tens{u}} - \[ \tens{N} \grad{\tens{u}} \] \cdot \[ \tens{N} \grad{ \delta \tens{u}} \] \] \dA,
+\end{equation}
+%
+\begin{equation}
+\delta^2 \Pi(\tens{u}, \delta \tens{u}) = \IntG c_{sm,T} \[ \grad{\delta \tens{u}} : \grad{\delta \tens{u}} - \[ \tens{N} \grad{  \delta \tens{u}} \] \cdot \[ \tens{N} \grad{ \delta \tens{u}} \] \] \dA.
+\end{equation}
+%
+By introducing finite element discretization we get
+%
+\begin{equation}
+\begin{split}
+\delta \Pi_{sm,T}^h (\tens{u}, \delta \tens{u}) =& \assemble_{e}^{n_{el}} \IntGe c_{sm,T} \[ \grad{\tens{u}^e} : \grad{\delta \tens{u}^e} - \[ \tens{N} \grad{\tens{u}}^e \] \cdot \[ \tens{N} \grad{ \delta \tens{u}}^e \] \] \dA\\
+=& \assemble_{e}^{n_{el}} \sum_{i}^{n_{el}} \delta u^i \IntGe c_{sm,T} \[ \grad{\tens{u}^e} : \grad{ \tens{\cN}^i} - \[ \tens{N} \grad{\tens{u}}^e \] \cdot \[ \tens{N} \grad{ \tens{\cN}}^i \] \] \dA,
+\end{split}
+\end{equation}
+%
+\begin{equation}
+\begin{split}
+\delta^2 \Pi_{sm,T}^h (\tens{u}, \delta \tens{u}) =& \assemble_{e}^{n_{el}} \IntGe c_{sm,T} \[ \grad{\delta \tens{u}^e} : \grad{\delta \tens{u}^e} - \[ \tens{N} \grad{ \delta \tens{u}}^e \] \cdot \[ \tens{N} \grad{ \delta \tens{u}}^e \] \] \dA\\
+=& \assemble_{e}^{n_{el}} \sum_{i}^{n_{el}} \sum_{j}^{n_{el}} \delta u^i \delta u^j \IntGe c_{sm,T} \[ \grad{\tens{\cN}^i} : \grad{ \tens{\cN}^j} - \[ \tens{N} \grad{ \tens{\cN}}^i \] \cdot \[ \tens{N} \grad{ \tens{\cN}}^j \] \] \dA.
+\end{split}
+\end{equation}
+%
+The internal force value at $i$-th degree of freedom of the element $e$ reads
+%
+\begin{equation}
+r^i_{sm,T} = \IntGe c_{sm,T} \[ \grad{\tens{u}^e} : \grad{ \tens{\cN}^i} - \[ \tens{N} \grad{\tens{u}}^e \] \cdot \[ \tens{N} \grad{ \tens{\cN}}^i \] \] \dA,
+\end{equation}
+%
+and the $i,j$-th component of the tangent matrix is given by
+\begin{equation}
+K^{ij}_{sm,T} = \IntGe c_{sm,T} \[ \grad{\tens{\cN}^i} : \grad{ \tens{\cN}^j} - \[ \tens{N} \grad{ \tens{\cN}}^i \] \cdot \[ \tens{N} \grad{ \tens{\cN}}^j \] \] \dA.
+\end{equation}
+%
+\subsection{Geometric Constraints}
+%
+\subsubsection{Bounding Box Constraint}
+%
+The geometric constraints in a form of bounding box constraints on the design nodes are imposed directly in the design update BVP via penalty functional $\cP$. The energy form of the design update BVP is now given by
+%
+\begin{equation}
+\Pi_t = \Pi_{int} + \beta \[ \Pi_{ext} \ + \cP \] \ \mapsto \ \text{Min}
+\end{equation}
+%
+\begin{equation}
+\cP = \sum_{c}^{n_c} \IntG p(g_c) \dA
+\end{equation}
+%
+where the state of each individual penalty function $p(g_c)$ is determined by the value of the constraint violation measure $g_c$
+%
+\begin{equation}
+p\( g_c \) =
+\begin{cases} 
+\displaystyle \frac{p_c}{2} \: g_c^2 &\text{if  } g_c > 0\\
+0 &\text{else.}
+\end{cases}
+\label{eq:constr_viol}
+\end{equation}
+%
+For the bounding box constraints we distinguish between the upper bound limits $h_a^u$ and lower bound limits $h_a^l$ where $a$ stands for a coordinate direction on which the limit is imposed. The constraint violation measures for upper and lower bounds are in the form
+%
+\begin{equation}
+g_a^u = \[ \[ \tens{X} + \tens{u} \] \cdot \tens{E}_a - h_a^u \]
+\end{equation}
+%
+\begin{equation}
+g_a^l = - \[ \[ \tens{X} + \tens{u} \] \cdot \tens{E}_a - h_a^l \]
+\end{equation}
+%
+where $\tens{E}_a$ is the basis vector corresponding to $a$-th coordinate direction. We can rewrite the bounding box measure in a more general form
+%
+\begin{equation}
+g_a^{u/l} = f^{u/l} \[ \[ \tens{X} + \tens{u} \] \cdot \tens{E}_a - h_a^{u/l} \]
+\end{equation}
+%
+where $f^{u/l} = 1$ if $h^{u/l} = h^u$ and $f^{u/l} = -1$ if $h^{u/l} = h^l$ is a flag which indicates whether the bounding box constraint corresponds to an upper or a lower bound. In the further derivation the superscript $u/l$ is dropped for improved readability except for the $f^{u/l}$ flag.
+
+In the following, we subdivide the penalty functional $\cP$ into penalty functionals corresponding to each single bounding box constraint
+%
+\begin{equation}
+\cP_a = \IntG \frac{p_a}{2} \[ f^{u/l} \[ \tens{X} + \tens{u} \] \cdot \tens{E}_a - h_a \]^2 \dA
+\end{equation}
+%
+The G\^ateaux derivatives of the penalty functionals assigned to a single bounding box constraint read
+%
+\begin{equation}
+\delta \cP_a = \IntG f^{u/l} p_a \: g_a\( \tens{u} \) \: \delta \tens{u} \cdot \tens{E}_a \dA
+\end{equation}
+%
+\begin{equation}
+\begin{split}
+\delta^2 \cP_a =& \IntG \[f^{u/l}\]^2 p_a \[ \delta \tens{u} \cdot \tens{E}_a \]^2 \dA\\
+=& \IntG p_a \[ \delta \tens{u} \cdot \tens{E}_a \]^2 \dA
+\end{split}
+\end{equation}
+%
+By introduction of the finite element discretization we obtain
+%
+\begin{equation}
+\delta \cP_a^h = \assemble_{e}^{n_{el}} \sum_{i}^{n_{el}}  \delta u^i \IntGe f^{u/l} p_a \: g_a\(\tens{u}^e\) \: \tens{\cN}^i \cdot \tens{E}_a \dA
+\end{equation}
+%
+\begin{equation}
+\delta^2 \cP_a^h = \assemble_{e}^{n_{el}} \sum_{i}^{n_{el}} \sum_{j}^{n_{el}} \delta u^i \delta u^j \IntGe p_a \[ \tens{\cN}^i \cdot \tens{E}_a \] \[ \tens{\cN}^j \cdot \tens{E}_a \] \dA
+\end{equation}
+%
+Finally, the internal force value corresponding to the $i$-th degree of freedom of element $e$ reads
+%
+\begin{equation}
+r_a^i = \IntGe f^{u/l} p_a \: g_a\(\tens{u}^e\) \: \tens{\cN}^i \cdot \tens{E}_a \dA
+\end{equation}
+%
+\begin{equation}
+K_a^{ij} = \IntGe p_a \[ \tens{\cN}^i \cdot \tens{E}_a \] \[ \tens{\cN}^j \cdot \tens{E}_a \] \dA
+\end{equation}
+%
+%
+\subsubsection{Shape Move Limit Constraint}
+%
+The geometric constraint to control the movement of shape is introduced. The energy form of the design update BVP is now given by
+%
+%
+\begin{equation}
+\Pi_t = \Pi_{int} + \beta \[ \Pi_{ext} \ + \cP + \cP_{ml} \] \ \mapsto \ \text{Min}
+\end{equation}
+%
+\begin{equation}
+\cP_{ml} = \sum_{c}^{n_c} \IntG p(g_c) \dA
+\end{equation}
+%
+where the state of each individual penalty function $p(g_c)$ is determined by the value of the constraint violation measure $g_c$
+%
+
+\begin{equation}
+	p\( g_c \) =
+	\begin{cases} 
+	\displaystyle \frac{p_c}{2} \: g_c^2 &\text{if  } g_c > 0\\
+	0 &\text{else.}
+	\end{cases}
+	\label{eq:constr_ml}
+\end{equation}
+%
+\begin{equation}
+	g_c = \left\Vert \tens{u} \right\Vert_2 - \overline{u}
+\end{equation}
+%
+here $\overline{u}$ is the allowed shape change.
+%
+So the Penalty when the violation is active is
+%
+\begin{equation}
+	\cP_{ml} = \sum_{c}^{n_c} \IntG \frac{p_c}{2} \: \[\left\Vert \tens{u} \right\Vert_2 - \overline{u}\]^2 \dA
+\end{equation}
+%
+The G\^ateaux derivatives of the penalty functionals are
+%
+\begin{equation}
+	\delta \cP_{ml} = \IntG \frac{ p_c g_c}{\left\Vert \tens{u} \right\Vert_2} \tens{u}\cdot \delta\tens{u} \dA
+\end{equation}
+%
+\begin{equation}
+	\delta^2 \cP_{ml} = \IntG p_c \delta \tens{u} \cdot \delta\tens{u} \dA
+\end{equation}
+%
+By introduction of the finite element discretization we obtain
+%
+\begin{equation}
+\delta \cP_{ml}^h = \assemble_{e}^{n_{el}} \sum_{i}^{n_{el}}  \delta u^i \IntGe \frac{ p_c g_c}{\left\Vert \tens{u} \right\Vert_2} \tens{u}\cdot \tens{\cN}^i \dA
+\end{equation}
+%
+\begin{equation}
+\delta^2 \cP_{ml}^h = \assemble_{e}^{n_{el}} \sum_{i}^{n_{el}} \sum_{j}^{n_{el}} \delta u^i \delta u^j \IntGe p_c \tens{\cN}^i \cdot \tens{\cN}^j \dA
+\end{equation}
+%
+Finally, the internal force value corresponding to the $i$-th degree of freedom of element $e$ reads
+%
+\begin{equation}
+r_{ml}^i = \IntGe \frac{ p_c g_c}{\left\Vert \tens{u} \right\Vert_2} \tens{u}\cdot \tens{\cN}^i \dA
+\end{equation}
+%
+\begin{equation}
+K_{ml}^{ij} = \IntGe p_c \tens{\cN}^i \cdot \tens{\cN}^j \dA
+\end{equation}
+%
+%
+\subsection{Geometrical smoothing}
+%
+[Part of the coupled opt paper] \\
+%
+While the traction method deals with sensitivity regularization, it does not address the irregularities of the geometry itself, for instance, the ear formation problem. To account for that, we additionally introduce a geometric smoothing strategy, in which the final design update is given as a weighted sum of the regularized design update and a nodal averaging vector in the following form 
+%
+\begin{equation}
+\bar{\tens{u}}_{\rm upd} = \alpha \tens{u}_{\rm upd} + \[1 - \alpha\] \tens{u}_{\rm avg}
+\end{equation}
+%
+where $\alpha \in \[ 0, 1 \]$ is a weighting parameter, $\bar{\tens{u}}_{\rm upd}$ is the final design update vector, $\tens{u}_{\rm upd}$ is the regularized design update vector and $\tens{u}_{\rm avg}$ is the nodal averaging vector, for the $I$th node defined as
+%
+\begin{equation}
+\tens{u}_{\rm avg}^I = \frac{1}{| \cN\( \tens{v}^I \) |} \sum_{\tens{v}^J \in \cN\( \tens{v}^I \)} \[\tens{v}^J - \tens{v}^I\].
+\end{equation}
+%
+The weighting parameter $\alpha \in \[ 0, 1 \]$ is automatically determined such that the following conditions are met
+%
+\begin{equation}
+\cos \( \bar{\tens{u}}_{\rm upd}, -\grad_{\tens{x}} \cL \) \geq 0,
+\end{equation}
+\begin{equation}
+\cos \( \bar{\tens{u}}_{\rm upd}, -\grad_{\tens{x}} \cL \) \geq \eta \cos \( \tens{u}_{\rm upd}, -\grad_{\tens{x}} \cL \)
+\end{equation}
+%
+where $\grad_{\tens{x}} \cL$ is the raw augmented Lagrange sensitivity (steepest descent direction) and $\eta$ is the user defined sufficient decrease parameter, usually in the range $\eta \in \[ 0.85, 0.95 \]$.
+%

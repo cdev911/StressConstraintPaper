@@ -1,0 +1,6 @@
+<map id="StructuralOptimization::OutputDataHandler&lt; dim, DoFHandlerType &gt;" name="StructuralOptimization::OutputDataHandler&lt; dim, DoFHandlerType &gt;">
+<area shape="rect" id="node1" title="Common interface class to pass data to dealii data_out.add_data_vector. This function specifically de..." alt="" coords="5,85,184,141"/>
+<area shape="rect" id="node2" href="$classStructuralOptimization_1_1OutputDataHandler.html" title=" " alt="" coords="381,5,559,61"/>
+<area shape="rect" id="node3" href="$classStructuralOptimization_1_1OutputDataHandler.html" title=" " alt="" coords="381,85,559,141"/>
+<area shape="rect" id="node4" href="$classStructuralOptimization_1_1OutputDataHandler.html" title=" " alt="" coords="369,165,571,221"/>
+</map>

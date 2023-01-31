@@ -1,0 +1,67 @@
+#-----------------------------------------------------------------------
+# Submakefile :: ampl
+#-----------------------------------------------------------------------
+
+ifeq ($(amplBLD),yes)
+  ampl_module   = solvers
+  amplLIB       = $(libdir)/libamplsolver.a
+else
+  ampl_module   =
+  amplLIB       = $(amplDIR)/amplsolver.a
+endif
+
+ampl_module    += snopt
+ampl_modules    = $(ampl_module:%=$(AMPL_TOPSRC)/%)
+
+AMPL_SRCDIR     = $(AMPL_TOPSRC)/solvers
+AMPL_OBJDIR     = $(AMPL_TOPOBJ)/solvers
+
+ampl_c_SRCDIR   = $(AMPL_TOPSRC)/snopt
+ampl_c_OBJDIR   = $(AMPL_TOPOBJ)/snopt
+
+ampl_cpp_SRCDIR = $(AMPL_TOPSRC)/snopt-cpp
+ampl_cpp_OBJDIR = $(AMPL_TOPOBJ)/snopt-cpp
+
+#-----------------------------------------------------------------------
+
+all: all_ampl
+ampl: install_snopt all_ampl
+clean: clean_ampl
+veryclean: veryclean_ampl
+distclean: distclean_ampl
+
+#-----------------------------------------------------------------------
+
+all_ampl: $(LIBDIR) ampl_topobj ampl_headers \
+          ampl_solver ampl_snopt_c ampl_snopt_cpp
+ampl_solver:
+ampl_snopt_c:
+ampl_snopt_cpp:
+
+ampl_headers: $(INCDIR) $(INCDIR)/arith.h $(INCDIR)/stdio1.h
+
+ampl_topobj: $(top_builddir)
+	if [ ! -d $(AMPL_TOPOBJ) ]; then mkdir $(AMPL_TOPOBJ); fi
+
+
+ifeq ($(f2cBLD),yes)
+else
+$(INCDIR)/arith.h: $(AMPL_SRCDIR)/arithchk.c $(AMPL_SRCDIR)/fpinit.c
+	$(CC) $(CFLAGS) -DASL_NO_FPINITMT -c $(AMPL_SRCDIR)/fpinit.c
+	$(CC) $(CFLAGS) $<  fpinit.o -lm ||\
+	$(CC) -DNO_LONG_LONG $(CFLAGS) $< fpinit.o -lm
+	./a.out > $@
+	rm -f a.out arithchk.o fpinit.o
+endif
+
+$(INCDIR)/stdio1.h: $(AMPL_SRCDIR)/stdio1.h0
+	cat $^ > $@
+
+#-----------------------------------------------------------------------
+
+include $(patsubst %,%/Submakefile,$(ampl_modules))
+
+#-----------------------------------------------------------------------
+
+.PHONY: all_ampl ampl_topobj ampl_solver \
+        clean_ampl veryclean_ampl distclean_ampl

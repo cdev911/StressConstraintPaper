@@ -1,0 +1,39 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 11.00
+# Visual Studio 2010
+Project("{6989167D-11E4-40FE-8C1A-2192A86A7E90}") = "sqopt", "sqopt.vfproj", "{760F601D-2C8B-4EDD-9463-F4FD1E7E3F5C}"
+EndProject
+Project("{6989167D-11E4-40FE-8C1A-2192A86A7E90}") = "sqoptmex", "sqoptmex.vfproj", "{AC764B90-9980-45EB-8B17-A9243B8BC8AA}"
+	ProjectSection(ProjectDependencies) = postProject
+		{760F601D-2C8B-4EDD-9463-F4FD1E7E3F5C} = {760F601D-2C8B-4EDD-9463-F4FD1E7E3F5C}
+	EndProjectSection
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Win32 = Debug|Win32
+		Debug|x64 = Debug|x64
+		Release|Win32 = Release|Win32
+		Release|x64 = Release|x64
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{760F601D-2C8B-4EDD-9463-F4FD1E7E3F5C}.Debug|Win32.ActiveCfg = Release|x64
+		{760F601D-2C8B-4EDD-9463-F4FD1E7E3F5C}.Debug|Win32.Build.0 = Release|x64
+		{760F601D-2C8B-4EDD-9463-F4FD1E7E3F5C}.Debug|x64.ActiveCfg = Debug|x64
+		{760F601D-2C8B-4EDD-9463-F4FD1E7E3F5C}.Debug|x64.Build.0 = Debug|x64
+		{760F601D-2C8B-4EDD-9463-F4FD1E7E3F5C}.Release|Win32.ActiveCfg = Release|Win32
+		{760F601D-2C8B-4EDD-9463-F4FD1E7E3F5C}.Release|Win32.Build.0 = Release|Win32
+		{760F601D-2C8B-4EDD-9463-F4FD1E7E3F5C}.Release|x64.ActiveCfg = Release|x64
+		{760F601D-2C8B-4EDD-9463-F4FD1E7E3F5C}.Release|x64.Build.0 = Release|x64
+		{AC764B90-9980-45EB-8B17-A9243B8BC8AA}.Debug|Win32.ActiveCfg = Debug|Win32
+		{AC764B90-9980-45EB-8B17-A9243B8BC8AA}.Debug|Win32.Build.0 = Debug|Win32
+		{AC764B90-9980-45EB-8B17-A9243B8BC8AA}.Debug|x64.ActiveCfg = Debug|x64
+		{AC764B90-9980-45EB-8B17-A9243B8BC8AA}.Debug|x64.Build.0 = Debug|x64
+		{AC764B90-9980-45EB-8B17-A9243B8BC8AA}.Release|Win32.ActiveCfg = Release|Win32
+		{AC764B90-9980-45EB-8B17-A9243B8BC8AA}.Release|Win32.Build.0 = Release|Win32
+		{AC764B90-9980-45EB-8B17-A9243B8BC8AA}.Release|x64.ActiveCfg = Release|x64
+		{AC764B90-9980-45EB-8B17-A9243B8BC8AA}.Release|x64.Build.0 = Release|x64
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+EndGlobal

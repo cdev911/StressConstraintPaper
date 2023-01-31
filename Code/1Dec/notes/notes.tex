@@ -1,0 +1,70 @@
+\documentclass[a4paper,12pt]{report}
+
+\usepackage[margin=1in]{geometry}
+%\usepackage[backend=bibtex,style=numeric,bibstyle=numeric]{biblatex}
+% Math symbols
+\usepackage[round]{natbib}
+\bibliographystyle{plainnat}
+\usepackage{amsmath,amsthm,amssymb,amstext}
+\usepackage[english]{babel}
+\usepackage{import}
+
+\usepackage{graphicx} % for images
+\usepackage{url}
+\usepackage{xcolor} % to color equations
+
+%pdf navigation
+\usepackage[bookmarks=true]{hyperref} 
+\usepackage{bookmark}
+\hypersetup{colorlinks=true,allcolors=blue}
+\usepackage{hypcap}
+
+\usepackage{cleveref}% load last
+
+% https://www.overleaf.com/project/5cb26d7fbcf13c490e3def5f
+\usepackage{algorithm}
+\usepackage[]{algpseudocode}
+
+% macros defined me us to reduce typing
+\include{macros}
+
+\newcommand{\decoRule}{\rule{.8\textwidth}{.4pt}} % New command for a rule to be used under figures
+
+% Title Page
+\title{Notes related to code.}
+\author{Chaitanya Dev and Gabriel Stankiewicz}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% CREATES A HEADER AND FOOTER FOR EACH PAGE.  
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\usepackage{fancyhdr}
+
+\fancypagestyle{plain}{}
+\renewcommand{\headrulewidth}{1.0pt}
+\renewcommand{\footrulewidth}{1.0pt} % To add line for footer default line thickness is 0
+\fancyhead{}
+% \fancyhead[L]{Some thing}
+\fancyfoot{}
+\fancyfoot[R]{\thepage}
+
+\begin{document}
+\maketitle
+\tableofcontents
+\import{chapters/}{chapter1}
+\import{chapters/}{bvp}
+\import{chapters/}{optimization}
+\import{chapters/}{sensitivityanalysis}
+\import{chapters/}{localstressconstraint}
+\import{chapters/}{regularization}
+\import{chapters/}{homogenization}
+\import{chapters/}{augmentedlagrange}
+\import{chapters/}{optimalitycriteriamethod}
+\import{chapters/}{parameter_guideline}
+\import{chapters/}{cdev_wip_notes}
+
+\bibliography{reference}{}
+\bibliographystyle{plain}
+
+%\printbibliography[heading=bibintoc]
+
+\end{document}          
